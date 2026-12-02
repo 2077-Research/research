@@ -1,0 +1,9 @@
+[Unit]
+Description=Check and recover the 2077 Research Ghost service
+After=network-online.target mysql.service
+Wants=network-online.target
+Requires=mysql.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/ghost-2077-healthcheck

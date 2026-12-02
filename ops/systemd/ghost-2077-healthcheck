@@ -1,0 +1,26 @@
+#!/bin/sh
+
+set -eu
+
+service='ghost_ghost-2077.service'
+health_url='http://127.0.0.1:2368/ghost/api/admin/site/'
+
+if systemctl is-active --quiet "$service" && curl -fsS --max-time 10 "$health_url" >/dev/null; then
+	exit 0
+fi
+
+logger -t ghost-2077-healthcheck 'Ghost is unhealthy; restarting the service'
+systemctl restart "$service"
+
+attempt=0
+while [ "$attempt" -lt 8 ]; do
+	if curl -fsS --max-time 10 "$health_url" >/dev/null; then
+		logger -t ghost-2077-healthcheck 'Ghost recovered successfully'
+		exit 0
+	fi
+	attempt=$((attempt + 1))
+	sleep 2
+done
+
+logger -t ghost-2077-healthcheck 'Ghost did not recover after restart'
+exit 1
