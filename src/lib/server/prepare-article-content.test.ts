@@ -5,12 +5,18 @@ describe('prepareArticleContent', () => {
 	it('sanitizes HTML and generates stable, unique section links', () => {
 		const result = prepareArticleContent(`
 			<script>alert('nope')</script>
+			<a href="javascript:alert('nope')" onclick="alert('nope')">Unsafe link</a>
+			<img src="https://example.com/image.png" onerror="alert('nope')">
 			<h1>Execution Engines</h1>
 			<h2 id="benchmarks">Benchmarks</h2>
 			<h2>Benchmarks</h2>
 		`);
 
 		expect(result.content).not.toContain('<script');
+		expect(result.content).not.toContain('javascript:');
+		expect(result.content).not.toContain('onclick');
+		expect(result.content).not.toContain('onerror');
+		expect(result.content).toContain('src="https://example.com/image.png"');
 		expect(result.content).toContain('<h1 id="execution-engines" class="shareable-block">');
 		expect(result.content).toContain('<h2 id="benchmarks" class="shareable-block">');
 		expect(result.content).toContain('<h2 id="benchmarks-2" class="shareable-block">');

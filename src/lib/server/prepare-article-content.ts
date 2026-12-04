@@ -1,5 +1,5 @@
-import DOMPurify from 'isomorphic-dompurify';
 import { parseFragment, serialize } from 'parse5';
+import sanitizeHtml from 'sanitize-html';
 
 type HtmlNode = {
 	nodeName?: string;
@@ -18,7 +18,7 @@ type TableOfContentsItem = {
 };
 
 export const SANITIZE_OPTIONS = {
-	ALLOWED_TAGS: [
+	allowedTags: [
 		'h1',
 		'h2',
 		'h3',
@@ -50,20 +50,22 @@ export const SANITIZE_OPTIONS = {
 		'br',
 		'hr'
 	],
-	ALLOWED_ATTR: [
-		'href',
-		'src',
-		'alt',
-		'class',
-		'id',
-		'target',
-		'rel',
-		'role',
-		'aria-label',
-		'aria-describedby',
-		'width',
-		'height'
-	]
+	allowedAttributes: {
+		'*': [
+			'href',
+			'src',
+			'alt',
+			'class',
+			'id',
+			'target',
+			'rel',
+			'role',
+			'aria-label',
+			'aria-describedby',
+			'width',
+			'height'
+		]
+	}
 };
 
 const SHAREABLE_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'p', 'blockquote', 'figure', 'pre', 'li']);
@@ -128,7 +130,7 @@ function permalinkNode(id: string, parentNode: HtmlNode): HtmlNode {
 }
 
 export function sanitizeArticleHtml(html: string) {
-	return String(DOMPurify.sanitize(html, SANITIZE_OPTIONS));
+	return sanitizeHtml(html, SANITIZE_OPTIONS);
 }
 
 export function prepareArticleContent(html: string) {
