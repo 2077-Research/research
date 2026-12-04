@@ -15,6 +15,7 @@
 			{ href: '/about', text: 'About', isExternal: false },
 			{ href: '/work-with-us', text: 'Work with us', isExternal: false },
 			{ href: '/privacy-notice', text: 'Privacy', isExternal: false },
+			{ href: '/terms', text: 'Terms', isExternal: false },
 			{ href: '/security', text: 'Security', isExternal: false }
 		],
 		socials: [{ href: 'https://x.com/2077research', text: 'Twitter', isExternal: true }]

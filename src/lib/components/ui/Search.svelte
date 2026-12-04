@@ -130,7 +130,11 @@
 	};
 </script>
 
-<button class="relative w-[390px] max-md:hidden" onclick={handleOpenDialog}>
+<button
+	class="relative w-[390px] max-md:hidden"
+	aria-label="Open research search"
+	onclick={handleOpenDialog}
+>
 	<span
 		class="h-[38px] bg-neutral-80 rounded-[38px] border-neutral-80 transition ps-10 pe-4 text-sm text-neutral-60 cursor-pointer w-full flex items-center !font-ibm"
 	>
@@ -139,7 +143,11 @@
 	<Search class="size-4 absolute top-1/2 -translate-y-1/2 left-3 pointer-events-none" />
 </button>
 
-<button class="md:hidden flex items-center justify-center" onclick={handleOpenDialog}>
+<button
+	class="md:hidden flex items-center justify-center"
+	aria-label="Open research search"
+	onclick={handleOpenDialog}
+>
 	<Search class="size-6" />
 </button>
 
@@ -151,6 +159,7 @@
 			<div class="px-4 md:px-5 pt-4">
 				<div class="relative w-full flex-shrink-0">
 					<input
+						aria-label="Search 2077 Research"
 						class="h-[45px] bg-neutral-80 rounded-[38px] border-neutral-60 focus-within:outline-neutral-60 transition ps-10 pe-4 md:text-sm text-base placeholder:text-neutral-60 w-full font-ibm"
 						placeholder="Search 2077Research"
 						bind:value={query}

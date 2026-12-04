@@ -38,12 +38,6 @@
 			'Stores your analytics choice in local storage',
 			'Until browser storage is cleared'
 		],
-		[
-			'darkMode',
-			'2077 Research',
-			"Stores the site's display preference in local storage",
-			'Until browser storage is cleared'
-		],
 		['_ga', 'Google Analytics', 'Distinguishes visitors for aggregated analytics', 'Up to 2 years'],
 		['_ga_*', 'Google Analytics', 'Persists analytics session state', 'Up to 2 years']
 	];

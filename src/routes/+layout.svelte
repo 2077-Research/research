@@ -40,9 +40,9 @@
 
 <div>
 	<Nav />
-	<div class="transition-colors duration-300">
+	<main class="transition-colors duration-300">
 		{@render children()}
-	</div>
+	</main>
 	<div class="flex flex-col grow items-center">
 		<Footer />
 		<CookieConsent />

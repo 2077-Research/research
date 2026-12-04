@@ -46,16 +46,16 @@
 
 <svelte:window on:scroll={handleScroll} />
 
-<div
+<header
 	class={cn(
 		'fixed top-0 pt-4 pb-4 md:pt-4 w-full z-[99999999] transition',
 		addBackgroundColor && 'bg-background'
 	)}
 >
-	<div class="container flex items-center justify-between">
+	<nav class="container flex items-center justify-between" aria-label="Primary navigation">
 		<div class="flex items-center gap-[45px] max-md:justify-between w-full">
 			<!-- Logo -->
-			<a href="/" class="ml-1"><Research /></a>
+			<a href="/" class="ml-1" aria-label="2077 Research home"><Research /></a>
 
 			<!-- Desktop Navigation -->
 			<div class="items-center gap-10 hidden lg:flex font-mono text-sm">
@@ -86,13 +86,17 @@
 		<div class="lg:hidden">
 			{@render mobileMenu()}
 		</div>
-	</div>
-</div>
+	</nav>
+</header>
 
 <!-- Mobile Menu Snippet -->
 {#snippet mobileMenu()}
 	<div class="lg:hidden ml-6">
-		<button class="flex items-center justify-center" onclick={() => (mobileMenuOpen = true)}>
+		<button
+			class="flex items-center justify-center"
+			aria-label="Open navigation menu"
+			onclick={() => (mobileMenuOpen = true)}
+		>
 			<Menu class="size-6" />
 		</button>
 	</div>
@@ -101,14 +105,22 @@
 	{#if mobileMenuOpen}
 		<div
 			class="fixed inset-0 bg-background/90 backdrop-blur-sm z-[99999999999]"
+			role="dialog"
+			aria-modal="true"
+			aria-label="Navigation menu"
 			in:fade={{ duration: 200 }}
 			out:fade={{ duration: 150 }}
 		>
 			<div class="flex flex-col gap-4 p-4">
 				<!-- Header with Close Button -->
 				<div class="flex justify-between items-center">
-					<a href="/"><Research /></a>
-					<Button variant="ghost" class="w-fit p-1" onclick={() => (mobileMenuOpen = false)}>
+					<a href="/" aria-label="2077 Research home"><Research /></a>
+					<Button
+						variant="ghost"
+						class="w-fit p-1"
+						aria-label="Close navigation menu"
+						onclick={() => (mobileMenuOpen = false)}
+					>
 						<X class="size-6" />
 					</Button>
 				</div>
