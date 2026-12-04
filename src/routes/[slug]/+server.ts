@@ -1,5 +1,5 @@
-import { getGhostArticleBySlug } from '$lib/services/article.service';
-import { escapeHtml } from '$lib/utils/html';
+import { getGhostArticleBySlug } from '#lib/services/article.service';
+import { escapeHtml } from '#lib/utils/html';
 import type { RequestHandler } from '@sveltejs/kit';
 import { error } from '@sveltejs/kit';
 

@@ -14,23 +14,10 @@
 
 		<script lang="ts" nonce="%sveltekit.nonce%">
 			document.documentElement.classList.add('dark');
-			localStorage.setItem('darkMode', 'true');
 		</script>
 
-		<script lang="ts" nonce="%sveltekit.nonce%">
-			document.addEventListener('DOMContentLoaded', () => {
-				const linkPrism = document.createElement('link');
-				linkPrism.rel = 'stylesheet';
-				linkPrism.href = '/prism.css';
-				document.head.appendChild(linkPrism);
-
-				const linkTheme = document.createElement('link');
-				linkTheme.rel = 'stylesheet';
-				const isDark = document.documentElement.classList.contains('dark');
-				linkTheme.href = isDark ? '/themes/prism-one-dark.css' : '/themes/prism-light.css';
-				document.head.appendChild(linkTheme);
-			});
-		</script>
+		<link rel="stylesheet" href="%sveltekit.assets%/prism.css" />
+		<link rel="stylesheet" href="%sveltekit.assets%/themes/prism-one-dark.css" />
 
 		<!-- <link
 			rel="preload"
@@ -43,6 +30,5 @@
 
 	<body data-sveltekit-preload-data="hover">
 		<div style="display: contents">%sveltekit.body%</div>
-		<script src="/prism.js" defer nonce="%sveltekit.nonce%"></script>
 	</body>
 </html>

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { getArticles } from '$lib/stores/articles.svelte';
-	import type { ArticleMetadata } from '$lib/types/article';
+	import { getArticles } from '#lib/stores/articles.svelte';
+	import type { ArticleMetadata } from '#lib/types/article';
 	import Badge from './badge/badge.svelte';
 
 	const {

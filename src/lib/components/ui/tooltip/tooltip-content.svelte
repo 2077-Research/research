@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Tooltip as TooltipPrimitive } from 'bits-ui';
-	import { cn, flyAndScale } from '$lib/utils/ui-components.js';
+	import { cn, flyAndScale } from '#lib/utils/ui-components.js';
 
 	type $$Props = TooltipPrimitive.ContentProps;
 

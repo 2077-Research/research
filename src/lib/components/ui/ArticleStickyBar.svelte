@@ -3,7 +3,7 @@
 	import ShareArrow from './icons/ShareArrow.svelte';
 	import TextSize from './icons/TextSize.svelte';
 
-	import { cn } from '$lib/utils/ui-components';
+	import { cn } from '#lib/utils/ui-components';
 	import type { Snippet } from 'svelte';
 	import ReadingCustomize from './ReadingCustomize.svelte';
 

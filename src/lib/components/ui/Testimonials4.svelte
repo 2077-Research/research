@@ -1,7 +1,7 @@
 <script lang="ts">
-	import * as Carousel from '$lib/components/ui/carousel/index.js';
-	import { sanitizeTitle } from '$lib/utils/sanitise';
-	import { cn } from '$lib/utils/ui-components';
+	import * as Carousel from '#lib/components/ui/carousel/index.js';
+	import { sanitizeTitle } from '#lib/utils/sanitise';
+	import { cn } from '#lib/utils/ui-components';
 	import { AnimateSharedLayout, Motion } from 'svelte-motion';
 	import type { CarouselAPI } from './carousel/context';
 

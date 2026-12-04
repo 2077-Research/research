@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Slider as SliderPrimitive } from 'bits-ui';
-	import { cn } from '$lib/utils/ui-components.js';
+	import { cn } from '#lib/utils/ui-components.js';
 
 	type $$Props = SliderPrimitive.Props;
 

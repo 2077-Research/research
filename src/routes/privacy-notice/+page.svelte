@@ -1,6 +1,6 @@
 <script>
-	import PrivacyNoticeContent from '$lib/components/legal/PrivacyNoticeContent.svelte';
-	import ScrollToTopButton from '$lib/components/ui/ScrollToTopButton.svelte';
+	import PrivacyNoticeContent from '#lib/components/legal/PrivacyNoticeContent.svelte';
+	import ScrollToTopButton from '#lib/components/ui/ScrollToTopButton.svelte';
 </script>
 
 <svelte:head>

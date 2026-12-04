@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn, flyAndScale } from '$lib/utils/ui-components.js';
+	import { cn, flyAndScale } from '#lib/utils/ui-components.js';
 	import { Dialog as DialogPrimitive } from 'bits-ui';
 	import * as Dialog from './index.js';
 

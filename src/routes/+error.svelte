@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 </script>
 
 <div class="flex flex-col items-center justify-center min-h-[70vh] text-center px-4">
-	<h1 class="text-9xl font-bold mb-4 font-powerGroteskBold">{$page.status}</h1>
+	<h1 class="text-9xl font-bold mb-4 font-powerGroteskBold">{page.status}</h1>
 	<p class="text-xl mb-8 font-mono text-neutral-40">
-		{#if $page.status === 404}
+		{#if page.status === 404}
 			Oops! Looks like this page is on a different chain.
-		{:else if $page.status === 403}
+		{:else if page.status === 403}
 			Oops! Looks like you don't have access to this page.
 		{:else}
 			Oops! Looks like something went wrong.

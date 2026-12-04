@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Button as ButtonPrimitive } from 'bits-ui';
 	import { type Events, type Props, buttonVariants } from './index';
-	import { cn } from '$lib/utils/ui-components';
+	import { cn } from '#lib/utils/ui-components';
 
 	type $$Props = Props;
 	type $$Events = Events;

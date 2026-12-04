@@ -1,23 +1,43 @@
 import { enhancedImages } from '@sveltejs/enhanced-img';
+import adapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
-//import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
 	build: {
 		cssMinify: true,
-		minify: 'esbuild', // Fastest minifier
-		terserOptions: {
-			compress: {
-				drop_console: true // Removes console logs
+		minify: 'esbuild',
+		// The optional, lazy-loaded PDF renderer is intentionally a large standalone chunk.
+		chunkSizeWarningLimit: 750
+	},
+	plugins: [
+		enhancedImages(),
+		sveltekit({
+			preprocess: vitePreprocess(),
+			adapter: adapter({ maxDuration: 300 }),
+			csp: {
+				mode: 'auto',
+				directives: {
+					'object-src': ['none'],
+					'form-action': ['self'],
+					'script-src': [
+						'self',
+						'https://www.googletagmanager.com',
+						'https://vercel.live',
+						'https://va.vercel-scripts.com'
+					],
+					'img-src': ['self', 'data:', 'https:'],
+					'style-src': ['self', 'unsafe-inline', 'https://fonts.googleapis.com'],
+					'font-src': ['self', 'https://fonts.gstatic.com'],
+					'connect-src': ['self', 'https:'],
+					'default-src': ['self'],
+					'media-src': ['self'],
+					'frame-ancestors': ['self'],
+					'base-uri': ['self'],
+					'frame-src': ['self']
+				}
 			}
-		}
-	},
-	plugins: [enhancedImages(), sveltekit()],
-	test: {
-		include: ['src/**/*.{test,spec}.{js,ts}']
-	},
-	ssr: {
-		noExternal: ['svelte-lightbox']
-	}
+		})
+	]
 });

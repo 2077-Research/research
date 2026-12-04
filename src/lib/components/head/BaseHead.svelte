@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import { sanitizeTitle } from '$lib/utils/sanitise';
+	import { page } from '$app/state';
+	import { sanitizeTitle } from '#lib/utils/sanitise';
 
-	const pageUrl = `${$page.url.origin}${$page.url.pathname}`;
-	const image = `${$page.url.origin}/preview-image.jpg`;
+	const pageUrl = `${page.url.origin}${page.url.pathname}`;
+	const image = `${page.url.origin}/preview-image.jpg`;
 	const title = '2077 Research: Cutting-Edge Crypto Research';
 	const description =
 		'2077 Research delivers high-signal research and insights on crypto protocols, scaling, interoperability, privacy, infrastructure, DeFi, and more.';

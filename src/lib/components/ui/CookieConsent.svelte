@@ -30,7 +30,11 @@
 		script.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`;
 		document.head.appendChild(script);
 
-		void import('@vercel/analytics/sveltekit').then(({ injectAnalytics }) => injectAnalytics());
+		const vercelAnalytics = document.createElement('script');
+		vercelAnalytics.id = 'vercel-analytics';
+		vercelAnalytics.defer = true;
+		vercelAnalytics.src = '/_vercel/insights/script.js';
+		document.head.appendChild(vercelAnalytics);
 	}
 
 	function saveConsent(value: Consent) {

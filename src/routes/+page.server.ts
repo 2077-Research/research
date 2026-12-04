@@ -1,5 +1,5 @@
-import { getGhostArticleBySlug } from '$lib/services/article.service';
-import { fetchGhostArticles, fetchGhostArticlesFilters } from '$lib/services/ghost.service';
+import { getGhostArticleBySlug } from '#lib/services/article.service';
+import { fetchGhostArticles, fetchGhostArticlesFilters } from '#lib/services/ghost.service';
 
 const FEATURED_ARTICLE_SLUG = 'block-stm_vs_sealevel';
 

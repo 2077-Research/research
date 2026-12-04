@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Footer from '$lib/components/ui/Footer.svelte';
-	import Nav from '$lib/components/ui/Nav.svelte';
-	import CookieConsent from '$lib/components/ui/CookieConsent.svelte';
-	import { Toaster } from '$lib/components/ui/sonner';
+	import Footer from '#lib/components/ui/Footer.svelte';
+	import Nav from '#lib/components/ui/Nav.svelte';
+	import CookieConsent from '#lib/components/ui/CookieConsent.svelte';
+	import { Toaster } from '#lib/components/ui/sonner';
 	import '../app.css';
 
 	const { children } = $props();

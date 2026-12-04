@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from '$lib/utils/ui-components.js';
+	import { cn } from '#lib/utils/ui-components.js';
 	import { Dialog as DialogPrimitive } from 'bits-ui';
 	import { fade } from 'svelte/transition';
 

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import type { ArticleMetadata } from '$lib/types/article';
-	import { getAuthorsText } from '$lib/utils/authors';
-	import { formatCategorySlug } from '$lib/utils/format';
+	import { page } from '$app/state';
+	import type { ArticleMetadata } from '#lib/types/article';
+	import { getAuthorsText } from '#lib/utils/authors';
+	import { formatCategorySlug } from '#lib/utils/format';
 	import { format } from 'date-fns';
 	import { ArrowRight } from 'lucide-svelte';
 	import Badge from './badge/badge.svelte';
@@ -25,9 +25,7 @@
 		hideAuthors = false
 	}: $$Props = $props();
 
-	const currentPageCategory = $derived(
-		$page.url.pathname.match(/\/category\/([^/]+)/)?.[1] ?? null
-	);
+	const currentPageCategory = $derived(page.url.pathname.match(/\/category\/([^/]+)/)?.[1] ?? null);
 
 	const displayCategory = $derived.by(() => {
 		if (!article.categories.length) return null;

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Article } from '$lib/types/article';
-	import { serializeJsonLd } from '$lib/utils/html';
+	import type { Article } from '#lib/types/article';
+	import { serializeJsonLd } from '#lib/utils/html';
 
 	const { article }: { article: Article } = $props();
 

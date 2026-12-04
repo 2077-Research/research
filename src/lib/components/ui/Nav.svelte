@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import { cn } from '$lib/utils/ui-components';
+	import { page } from '$app/state';
+	import { cn } from '#lib/utils/ui-components';
 	import { ArrowUpRight, Menu, X } from 'lucide-svelte';
 	import { fade } from 'svelte/transition';
 	import Button from './button/button.svelte';
@@ -60,7 +60,7 @@
 			<!-- Desktop Navigation -->
 			<div class="items-center gap-10 hidden lg:flex font-mono text-sm">
 				{#each links as link}
-					{@const isActive = $page.url.pathname === link.href}
+					{@const isActive = page.url.pathname === link.href}
 					<a
 						href={link.href}
 						class={cn(
@@ -116,7 +116,7 @@
 				<!-- Mobile Menu Links -->
 				<div class="flex flex-col gap-6 items-center pt-10 font-mono">
 					{#each links as link}
-						{@const isActive = $page.url.pathname === link.href}
+						{@const isActive = page.url.pathname === link.href}
 						<a
 							class={cn(
 								'flex items-center gap-1 group',

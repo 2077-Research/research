@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { cn } from '$lib/utils/ui-components.js';
+	import { cn } from '#lib/utils/ui-components.js';
 	import { type Variant, badgeVariants } from './index.js';
 
 	let className: string | undefined | null = undefined;

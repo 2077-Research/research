@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { ArticleMetadata } from '$lib/types/article';
-	import { getAuthorsText } from '$lib/utils/authors';
-	import { formatCategorySlug } from '$lib/utils/format';
+	import type { ArticleMetadata } from '#lib/types/article';
+	import { getAuthorsText } from '#lib/utils/authors';
+	import { formatCategorySlug } from '#lib/utils/format';
 	import { format } from 'date-fns';
 	import { gsap } from 'gsap';
 	import { ArrowRight } from 'lucide-svelte';

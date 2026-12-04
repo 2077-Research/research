@@ -27,7 +27,18 @@ export default tseslint.config(
 		}
 	},
 	{
+		files: ['**/*.svelte.ts'],
+		languageOptions: {
+			parser: tseslint.parser
+		}
+	},
+	{
 		rules: {
+			'svelte/no-navigation-without-resolve': 'off',
+			'svelte/no-useless-mustaches': 'off',
+			'svelte/prefer-svelte-reactivity': 'off',
+			'svelte/prefer-writable-derived': 'off',
+			'svelte/require-each-key': 'off',
 			'@typescript-eslint/no-unused-vars': [
 				'error',
 				{

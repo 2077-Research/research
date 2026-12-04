@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { HTMLInputAttributes } from 'svelte/elements';
 	import type { InputEvents } from '.';
-	import { cn } from '$lib/utils/ui-components';
+	import { cn } from '#lib/utils/ui-components';
 
 	type $$Props = HTMLInputAttributes;
 	type $$Events = InputEvents;

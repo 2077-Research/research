@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import type { ArticleMetadata } from '$lib/types/article';
+	import { page } from '$app/state';
+	import type { ArticleMetadata } from '#lib/types/article';
 
-	import { cn } from '$lib/utils/ui-components';
+	import { cn } from '#lib/utils/ui-components';
 	import { ArrowDown } from 'lucide-svelte';
 	import { tick, untrack } from 'svelte';
 	import { slide } from 'svelte/transition';
@@ -64,7 +64,7 @@
 	});
 
 	$effect(() => {
-		const highlightParam = $page.url.searchParams.get('highlight');
+		const highlightParam = page.url.searchParams.get('highlight');
 		selectedCategory = highlightParam || '';
 	});
 

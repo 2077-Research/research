@@ -1,12 +1,12 @@
 <script lang="ts">
-	import BaseHead from '$lib/components/server/BaseHead.svelte';
-	import FeaturedArticles from '$lib/components/ui/FeaturedArticles.svelte';
-	import PopularReads from '$lib/components/ui/PopularReads.svelte';
-	import RecentCategoryArticles from '$lib/components/ui/RecentCategoryArticles.svelte';
-	import ScrollToTopButton from '$lib/components/ui/ScrollToTopButton.svelte';
-	import Testimonials4 from '$lib/components/ui/Testimonials4.svelte';
-	import { setArticles } from '$lib/stores/articles.svelte';
-	import type { Article } from '$lib/types/article';
+	import BaseHead from '#lib/components/head/BaseHead.svelte';
+	import FeaturedArticles from '#lib/components/ui/FeaturedArticles.svelte';
+	import PopularReads from '#lib/components/ui/PopularReads.svelte';
+	import RecentCategoryArticles from '#lib/components/ui/RecentCategoryArticles.svelte';
+	import ScrollToTopButton from '#lib/components/ui/ScrollToTopButton.svelte';
+	import Testimonials4 from '#lib/components/ui/Testimonials4.svelte';
+	import { setArticles } from '#lib/stores/articles.svelte';
+	import type { Article } from '#lib/types/article';
 	import { ArrowRight } from 'lucide-svelte';
 	import { onMount } from 'svelte';
 	import type { PageData } from './$types';

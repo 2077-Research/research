@@ -1,6 +1,6 @@
-import { dev } from '$app/environment';
-import { fetchGhostArticles } from '$lib/services/ghost.service';
-import { formatCategorySlug, unformatCategorySlug } from '$lib/utils/format';
+import { dev } from '$app/env';
+import { fetchGhostArticles } from '#lib/services/ghost.service';
+import { formatCategorySlug, unformatCategorySlug } from '#lib/utils/format';
 import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 

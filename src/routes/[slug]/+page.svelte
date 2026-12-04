@@ -1,22 +1,22 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import ArticleHead from '$lib/components/server/ArticleHead.svelte';
-	import ArticleStickyBar from '$lib/components/ui/ArticleStickyBar.svelte';
-	import { Badge } from '$lib/components/ui/badge';
-	import Farcaster from '$lib/components/ui/icons/Farcaster.svelte';
-	import LinkedIn from '$lib/components/ui/icons/LinkedIn.svelte';
-	import Mail from '$lib/components/ui/icons/Mail.svelte';
-	import Reddit from '$lib/components/ui/icons/Reddit.svelte';
-	import Telegram from '$lib/components/ui/icons/Telegram.svelte';
-	import Whatsapp from '$lib/components/ui/icons/Whatsapp.svelte';
-	import TwitterIcon from '$lib/components/ui/icons/X.svelte';
-	import RelatedArticles from '$lib/components/ui/RelatedArticles.svelte';
-	import ScrollToTopButton from '$lib/components/ui/ScrollToTopButton.svelte';
-	import TableOfContents from '$lib/components/ui/TableOfContents.svelte';
-	import type { Article } from '$lib/types/article';
-	import { formatCategorySlug } from '$lib/utils/format';
-	import { downloadPDF } from '$lib/utils/pdf-generator';
-	import { cn } from '$lib/utils/ui-components';
+	import { page } from '$app/state';
+	import ArticleHead from '#lib/components/head/ArticleHead.svelte';
+	import ArticleStickyBar from '#lib/components/ui/ArticleStickyBar.svelte';
+	import { Badge } from '#lib/components/ui/badge';
+	import Farcaster from '#lib/components/ui/icons/Farcaster.svelte';
+	import LinkedIn from '#lib/components/ui/icons/LinkedIn.svelte';
+	import Mail from '#lib/components/ui/icons/Mail.svelte';
+	import Reddit from '#lib/components/ui/icons/Reddit.svelte';
+	import Telegram from '#lib/components/ui/icons/Telegram.svelte';
+	import Whatsapp from '#lib/components/ui/icons/Whatsapp.svelte';
+	import TwitterIcon from '#lib/components/ui/icons/X.svelte';
+	import RelatedArticles from '#lib/components/ui/RelatedArticles.svelte';
+	import ScrollToTopButton from '#lib/components/ui/ScrollToTopButton.svelte';
+	import TableOfContents from '#lib/components/ui/TableOfContents.svelte';
+	import type { Article } from '#lib/types/article';
+	import { formatCategorySlug } from '#lib/utils/format';
+	import { downloadPDF } from '#lib/utils/pdf-generator';
+	import { cn } from '#lib/utils/ui-components';
 	import { error } from '@sveltejs/kit';
 	import { FileDown, Link, Link2, Printer, Share, Share2, X } from 'lucide-svelte';
 	import ArrowLeft from 'lucide-svelte/icons/arrow-left';
@@ -56,7 +56,7 @@
 		return str.endsWith('.') ? str.slice(0, -1) : str;
 	}
 
-	const baseUrl = new URL($page.url.href);
+	const baseUrl = new URL(page.url.href);
 	baseUrl.hash = '';
 	const encodedUrl = encodeURIComponent(baseUrl.toString());
 	const twitterShareURL = $derived(

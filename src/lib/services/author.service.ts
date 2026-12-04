@@ -1,7 +1,7 @@
-import type { Author } from '$lib/types/author';
-import { cache, isCacheValid } from '$lib/utils/cache';
-import { ghostAPI } from '$lib/utils/ghost';
-import { transformArticle } from '$lib/utils/transform-article';
+import type { Author } from '#lib/types/author';
+import { cache, isCacheValid } from '#lib/utils/cache';
+import { ghostAPI } from '#lib/utils/ghost';
+import { transformArticle } from '#lib/utils/transform-article';
 
 const fikunmiContributor = {
 	username: 'fikunmi',

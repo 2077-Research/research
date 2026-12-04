@@ -1,11 +1,11 @@
-import { env } from '$env/dynamic/public';
+import { PUBLIC_GHOST_URL } from '$app/env/public';
 import { json } from '@sveltejs/kit';
 
 async function contentIsHealthy() {
-	if (!env.PUBLIC_GHOST_URL) return false;
+	if (!PUBLIC_GHOST_URL) return false;
 
 	try {
-		const healthUrl = new URL('/ghost/api/admin/site/', env.PUBLIC_GHOST_URL);
+		const healthUrl = new URL('/ghost/api/admin/site/', PUBLIC_GHOST_URL);
 		const response = await fetch(healthUrl, {
 			headers: { 'user-agent': '2077-research-healthcheck' },
 			signal: AbortSignal.timeout(5_000)

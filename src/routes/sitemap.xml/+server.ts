@@ -1,4 +1,4 @@
-import { fetchGhostArticles } from '$lib/services/ghost.service';
+import { fetchGhostArticles } from '#lib/services/ghost.service';
 import type { RequestHandler } from '@sveltejs/kit';
 
 interface SitemapArticle {

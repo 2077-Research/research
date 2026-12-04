@@ -1,6 +1,4 @@
-import type { Article } from '$lib/types/article';
-import html2canvas from 'html2canvas';
-import { jsPDF } from 'jspdf';
+import type { Article } from '#lib/types/article';
 
 const headingStyles = {
 	H1: { fontSize: 20, marginTop: 10, marginBottom: 4 },
@@ -13,6 +11,10 @@ export async function downloadPDF(article: Article, print = false) {
 	try {
 		const content = document.getElementById('content-container');
 		if (!content) return;
+		const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
+			import('html2canvas'),
+			import('jspdf')
+		]);
 
 		// Create PDF document
 		const pdf = new jsPDF({

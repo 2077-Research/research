@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { TeamMember } from '$lib/types/team';
-	import { cn } from '$lib/utils/ui-components';
+	import type { TeamMember } from '#lib/types/team';
+	import { cn } from '#lib/utils/ui-components';
 	import { Plus } from 'lucide-svelte';
 	const { full_name, picture_url, summary, role }: TeamMember = $props();
 

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import * as Carousel from '$lib/components/ui/carousel/index.js';
-	import type { ArticleMetadata } from '$lib/types/article';
+	import * as Carousel from '#lib/components/ui/carousel/index.js';
+	import type { ArticleMetadata } from '#lib/types/article';
 	import { format } from 'date-fns';
 	import Badge from './badge/badge.svelte';
 

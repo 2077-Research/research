@@ -1,4 +1,4 @@
-import { getGhostArticleBySlug } from '$lib/services/article.service.js';
+import { getGhostArticleBySlug } from '#lib/services/article.service.js';
 import { error, isHttpError } from '@sveltejs/kit';
 
 export async function load({ params }) {

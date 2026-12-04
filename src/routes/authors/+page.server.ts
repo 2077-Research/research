@@ -1,4 +1,4 @@
-import { fetchAuthorsGhost } from '$lib/services/author.service';
+import { fetchAuthorsGhost } from '#lib/services/author.service';
 import { error } from '@sveltejs/kit';
 
 export async function load() {

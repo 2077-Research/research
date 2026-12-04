@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { fetchGhostArticles } from '$lib/services/ghost.service';
-	import { getArticles, setArticles } from '$lib/stores/articles.svelte';
-	import type { ArticleMetadata } from '$lib/types/article';
+	import { fetchGhostArticles } from '#lib/services/ghost.service';
+	import { getArticles, setArticles } from '#lib/stores/articles.svelte';
+	import type { ArticleMetadata } from '#lib/types/article';
 	import { onMount } from 'svelte';
 	import ArticleCard from './ArticleCard.svelte';
 

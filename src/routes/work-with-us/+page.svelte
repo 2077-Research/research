@@ -1,20 +1,20 @@
 <script lang="ts">
-	import BaseHead from '$lib/components/server/BaseHead.svelte';
-	import Accordion from '$lib/components/ui/accordion/accordion.svelte';
-	import Abcde from '$lib/components/ui/icons/partners/ABCDE.svelte';
-	import Azuki from '$lib/components/ui/icons/partners/Azuki.svelte';
-	import Cio from '$lib/components/ui/icons/partners/Cio.svelte';
-	import EigenLayer from '$lib/components/ui/icons/partners/EigenLayer.svelte';
-	import FastCompany from '$lib/components/ui/icons/partners/FastCompany.svelte';
-	import Fuel from '$lib/components/ui/icons/partners/Fuel.svelte';
-	import Light from '$lib/components/ui/icons/partners/Light.svelte';
-	import MegaEth from '$lib/components/ui/icons/partners/MegaEth.svelte';
-	import Metalex from '$lib/components/ui/icons/partners/Metalex.svelte';
-	import Pymnts from '$lib/components/ui/icons/partners/Pymnts.svelte';
-	import Spire from '$lib/components/ui/icons/partners/Spire.svelte';
-	import Starknet from '$lib/components/ui/icons/partners/Starknet.svelte';
-	import ScrollToTopButton from '$lib/components/ui/ScrollToTopButton.svelte';
-	import Testimonials3 from '$lib/components/ui/Testimonials3.svelte';
+	import BaseHead from '#lib/components/head/BaseHead.svelte';
+	import Accordion from '#lib/components/ui/accordion/accordion.svelte';
+	import Abcde from '#lib/components/ui/icons/partners/ABCDE.svelte';
+	import Azuki from '#lib/components/ui/icons/partners/Azuki.svelte';
+	import Cio from '#lib/components/ui/icons/partners/Cio.svelte';
+	import EigenLayer from '#lib/components/ui/icons/partners/EigenLayer.svelte';
+	import FastCompany from '#lib/components/ui/icons/partners/FastCompany.svelte';
+	import Fuel from '#lib/components/ui/icons/partners/Fuel.svelte';
+	import Light from '#lib/components/ui/icons/partners/Light.svelte';
+	import MegaEth from '#lib/components/ui/icons/partners/MegaEth.svelte';
+	import Metalex from '#lib/components/ui/icons/partners/Metalex.svelte';
+	import Pymnts from '#lib/components/ui/icons/partners/Pymnts.svelte';
+	import Spire from '#lib/components/ui/icons/partners/Spire.svelte';
+	import Starknet from '#lib/components/ui/icons/partners/Starknet.svelte';
+	import ScrollToTopButton from '#lib/components/ui/ScrollToTopButton.svelte';
+	import Testimonials3 from '#lib/components/ui/Testimonials3.svelte';
 	import { CheckSquare2, Copy } from 'lucide-svelte';
 
 	const partners = [

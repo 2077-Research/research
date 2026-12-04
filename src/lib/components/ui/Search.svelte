@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import * as Dialog from '$lib/components/ui/dialog';
-	import { cn } from '$lib/utils/ui-components';
+	import { browser } from '$app/env';
+	import * as Dialog from '#lib/components/ui/dialog';
+	import { cn } from '#lib/utils/ui-components';
 	import { algoliasearch, type RankingInfo } from 'algoliasearch';
 	import { format } from 'date-fns';
 	import DOMPurify from 'dompurify';

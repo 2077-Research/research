@@ -1,7 +1,7 @@
-import { cache, isCacheValid } from '$lib/utils/cache';
-import { ghostAPI } from '$lib/utils/ghost';
-import { transformArticle } from '$lib/utils/transform-article';
-import type { ArticleMetadata } from '$lib/types/article';
+import { cache, isCacheValid } from '#lib/utils/cache';
+import { ghostAPI } from '#lib/utils/ghost';
+import { transformArticle } from '#lib/utils/transform-article';
+import type { ArticleMetadata } from '#lib/types/article';
 
 export const fetchGhostArticles = async (
 	category?: string,

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from '$lib/utils/ui-components';
+	import { cn } from '#lib/utils/ui-components';
 	import { AlignLeft, X } from 'lucide-svelte';
 
 	const {

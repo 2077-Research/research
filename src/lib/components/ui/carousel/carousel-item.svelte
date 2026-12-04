@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { getEmblaContext } from './context.js';
-	import { cn } from '$lib/utils/ui-components.js';
+	import { cn } from '#lib/utils/ui-components.js';
 
 	type $$Props = HTMLAttributes<HTMLDivElement>;
 	let className: $$Props['class'] = undefined;

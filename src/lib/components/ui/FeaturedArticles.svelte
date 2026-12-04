@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as Carousel from '$lib/components/ui/carousel/index.js';
-	import type { ArticleMetadata } from '$lib/types/article';
+	import * as Carousel from '#lib/components/ui/carousel/index.js';
+	import type { ArticleMetadata } from '#lib/types/article';
 	import FeaturedCard from './FeaturedCard.svelte';
 
 	export let articles: ArticleMetadata[];

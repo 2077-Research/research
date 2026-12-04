@@ -1,13 +1,13 @@
 <script lang="ts">
-	import BaseHead from '$lib/components/server/BaseHead.svelte';
-	import Badge from '$lib/components/ui/badge/badge.svelte';
-	import Grid from '$lib/components/ui/icons/Grid.svelte';
-	import List from '$lib/components/ui/icons/List.svelte';
-	import X from '$lib/components/ui/icons/X.svelte';
-	import ScrollToTopButton from '$lib/components/ui/ScrollToTopButton.svelte';
-	import type { ArticleMetadata } from '$lib/types/article';
-	import { formatCategorySlug } from '$lib/utils/format';
-	import { cn } from '$lib/utils/ui-components';
+	import BaseHead from '#lib/components/head/BaseHead.svelte';
+	import Badge from '#lib/components/ui/badge/badge.svelte';
+	import Grid from '#lib/components/ui/icons/Grid.svelte';
+	import List from '#lib/components/ui/icons/List.svelte';
+	import X from '#lib/components/ui/icons/X.svelte';
+	import ScrollToTopButton from '#lib/components/ui/ScrollToTopButton.svelte';
+	import type { ArticleMetadata } from '#lib/types/article';
+	import { formatCategorySlug } from '#lib/utils/format';
+	import { cn } from '#lib/utils/ui-components';
 	import { format } from 'date-fns';
 	import { ArrowRight } from 'lucide-svelte';
 	import type { PageData } from './$types';

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn, flyAndScale } from '$lib/utils/ui-components.js';
+	import { cn, flyAndScale } from '#lib/utils/ui-components.js';
 	import { Popover as PopoverPrimitive } from 'bits-ui';
 
 	type $$Props = PopoverPrimitive.ContentProps;

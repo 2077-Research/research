@@ -1,8 +1,8 @@
-import { getGhostArticleBySlug } from '$lib/services/article.service.js';
+import { getGhostArticleBySlug } from '#lib/services/article.service.js';
 import { describe, expect, it, vi } from 'vitest';
 import { load } from './+page.server';
 
-vi.mock('$lib/services/article.service.js', () => ({
+vi.mock('#lib/services/article.service.js', () => ({
 	getGhostArticleBySlug: vi.fn()
 }));
 

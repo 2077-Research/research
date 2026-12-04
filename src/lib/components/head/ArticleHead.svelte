@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import type { Article } from '$lib/types/article';
-	import { sanitizeTitle } from '$lib/utils/sanitise';
+	import { page } from '$app/state';
+	import type { Article } from '#lib/types/article';
+	import { sanitizeTitle } from '#lib/utils/sanitise';
 	import ArticleJsonLd from './ArticleJsonLd.svelte';
 
 	const { article }: { article?: Article } = $props();
 
-	const pageUrl = `${$page.url.origin}${$page.url.pathname}`;
+	const pageUrl = `${page.url.origin}${page.url.pathname}`;
 
 	const sanitizedTitle = $derived(article ? sanitizeTitle(article.title) : '');
 	const sanitizedSummary = $derived(article ? sanitizeTitle(article.summary) : '');
 	const sanitizedThumb = $derived(
 		article
-			? sanitizeTitle(new URL(article.thumb_url || '/preview-image.jpg', $page.url.origin).href)
+			? sanitizeTitle(new URL(article.thumb_url || '/preview-image.jpg', page.url.origin).href)
 			: ''
 	);
 	const sanitizedUrl = $derived(article ? sanitizeTitle(pageUrl) : '');

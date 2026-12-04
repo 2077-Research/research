@@ -1,4 +1,4 @@
-import type { ArticleMetadata } from '$lib/types/article';
+import type { ArticleMetadata } from '#lib/types/article';
 
 let articles: ArticleMetadata[] = $state([]);
 

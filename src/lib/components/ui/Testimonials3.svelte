@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as Carousel from '$lib/components/ui/carousel/index.js';
-	import { cn } from '$lib/utils/ui-components';
+	import * as Carousel from '#lib/components/ui/carousel/index.js';
+	import { cn } from '#lib/utils/ui-components';
 	import { AnimateSharedLayout } from 'svelte-motion';
 
 	interface Testimonial {

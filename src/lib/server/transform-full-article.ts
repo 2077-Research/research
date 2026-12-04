@@ -1,6 +1,6 @@
-import { prepareArticleContent, sanitizeArticleHtml } from '$lib/server/prepare-article-content';
-import { calculateReadingTime } from '$lib/utils/calculate-read-time';
-import { CATEGORIES_COLOR, TAGS_COLOR } from '$lib/utils/tag-accent-colors';
+import { prepareArticleContent, sanitizeArticleHtml } from '#lib/server/prepare-article-content';
+import { calculateReadingTime } from '#lib/utils/calculate-read-time';
+import { CATEGORIES_COLOR, TAGS_COLOR } from '#lib/utils/tag-accent-colors';
 import type { PostOrPage } from '@tryghost/content-api';
 
 export function transformToFullArticle(articleData: PostOrPage) {

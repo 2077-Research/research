@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { ArticleMetadata } from '$lib/types/article';
-	import { getAuthorsText } from '$lib/utils/authors';
+	import type { ArticleMetadata } from '#lib/types/article';
+	import { getAuthorsText } from '#lib/utils/authors';
 	import { ArrowRight } from 'lucide-svelte';
 	import Badge from './badge/badge.svelte';
 
