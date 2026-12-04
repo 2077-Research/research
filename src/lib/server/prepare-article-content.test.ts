@@ -49,6 +49,16 @@ describe('prepareArticleContent', () => {
 		expect(first.content).toContain(`href="#${id}"`);
 	});
 
+	it('normalizes percent-encoded heading IDs into working fragment links', () => {
+		const result = prepareArticleContent(
+			'<h1 id="what%E2%80%99s-new%E2%80%93today">What’s New–Today</h1>'
+		);
+
+		expect(result.content).toContain('id="what-s-new-today"');
+		expect(result.content).toContain('href="#what-s-new-today"');
+		expect(result.tableOfContents[0]?.id).toBe('what-s-new-today');
+	});
+
 	it('preserves accessible forward and return links for footnotes', () => {
 		const result = prepareArticleContent(`
 			<p>Research note<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>.</p>

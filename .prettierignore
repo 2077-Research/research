@@ -5,6 +5,7 @@ yarn.lock
 
 # Generated database snapshots
 migrations/meta/
+test-results/
 
 # Vendored Prism bundles and themes
 static/prism.js

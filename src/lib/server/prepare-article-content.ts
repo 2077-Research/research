@@ -84,6 +84,15 @@ function slugifyHeading(title: string): string {
 		.replace(/(^-|-$)/g, '');
 }
 
+function normalizeHeadingId(id: string, title: string) {
+	if (!id.includes('%')) return id;
+	try {
+		return slugifyHeading(decodeURIComponent(id)) || slugifyHeading(title);
+	} catch {
+		return slugifyHeading(title);
+	}
+}
+
 function attribute(node: HtmlNode, name: string) {
 	return node.attrs?.find((item) => item.name === name)?.value;
 }
@@ -223,7 +232,10 @@ export function prepareArticleContent(html: string) {
 		if (node.tagName === 'h1' || node.tagName === 'h2') {
 			const title = textContent(node).replace(/#/g, '').trim();
 			if (title) {
-				const id = uniqueId(attribute(node, 'id') || slugifyHeading(title));
+				const existingId = attribute(node, 'id');
+				const id = uniqueId(
+					existingId ? normalizeHeadingId(existingId, title) : slugifyHeading(title)
+				);
 				setAttribute(node, 'id', id);
 
 				const item = { id, title, children: [] };
