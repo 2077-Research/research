@@ -1,6 +1,58 @@
 import { expect, test } from '@playwright/test';
 
-test('home page has expected h1', async ({ page }) => {
+test('public pages expose their primary content', async ({ page }) => {
+	for (const [path, heading] of [
+		['/', /crypto research/i],
+		['/privacy-notice', /privacy and cookie notice/i],
+		['/terms', /terms of use/i],
+		['/security', /report a security issue/i]
+	] as const) {
+		const response = await page.goto(path);
+		expect(response?.status()).toBe(200);
+		await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
+		await expect(page.locator('main')).toHaveCount(1);
+	}
+});
+
+test('privacy notice can be closed and stays closed', async ({ page }) => {
 	await page.goto('/');
-	await expect(page.locator('h1')).toBeVisible();
+	const close = page.getByRole('button', {
+		name: 'Close privacy choices and reject analytics'
+	});
+	await expect(close).toBeVisible();
+	await close.click();
+	await expect(close).toBeHidden();
+	await page.reload();
+	await expect(close).toBeHidden();
+	expect(await page.evaluate(() => localStorage.getItem('2077-cookie-consent'))).toBe('rejected');
+});
+
+test('article survives repeat navigation and exposes a collapsible table of contents', async ({
+	page
+}) => {
+	const articlePath = '/block-stm_vs_sealevel';
+	for (let visit = 0; visit < 2; visit += 1) {
+		const response = await page.goto(articlePath);
+		expect(response?.status()).toBe(200);
+		await expect(page.locator('#article-page article')).toBeVisible();
+		await expect(page.locator('#content-container')).not.toBeEmpty();
+	}
+
+	await page.reload();
+	await expect(page.locator('#article-page article')).toBeVisible();
+	await expect(page.locator('#content-container')).not.toBeEmpty();
+
+	const toc = page.locator('aside[aria-label="Table of contents"] details');
+	await expect(toc).toBeVisible();
+	await expect(toc.locator('a').first()).toHaveAttribute('href', /^#/);
+	await toc.locator('summary').click();
+	await expect(toc).not.toHaveAttribute('open', '');
+});
+
+test('interactive controls have accessible names', async ({ page }) => {
+	await page.goto('/');
+	const buttons = page.getByRole('button');
+	for (let index = 0; index < (await buttons.count()); index += 1) {
+		await expect(buttons.nth(index)).toHaveAccessibleName(/\S/);
+	}
 });

@@ -1,16 +1,9 @@
 # 2077 Research Website
 
-## Notes
-
-- ElevenLabs player in dev will not appear and a 'Url not allowed.' error will appear
-  - This is normal
-  - Testing in development will cost real credits
-  - The generations cannot be transferred to prod
-
 ## Prerequisites
 
-- Node.js v18 or higher
-- pnpm v8 or higher
+- Node.js 22
+- pnpm 10
 
 ## Development
 
@@ -19,3 +12,19 @@ pnpm i         # Install dependencies
 pnpm dev       # Start development server
 pnpm build     # Build for production
 ```
+
+Copy `.env.example` to `.env` and supply the public Ghost Content API URL and key.
+Algolia search credentials are optional and must be search-only credentials.
+
+## Verification
+
+```sh
+pnpm check
+pnpm lint
+pnpm test:unit
+pnpm build
+PLAYWRIGHT_BASE_URL=https://research.2077.xyz pnpm test:integration
+```
+
+See [OPERATIONS.md](./OPERATIONS.md) for deployment, rollback, monitoring, backup,
+restoration, and secret-rotation procedures.

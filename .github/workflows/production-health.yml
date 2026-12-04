@@ -24,8 +24,12 @@ jobs:
           https://research.2077.xyz/healthcheck
 
       - name: Check a representative article
-        run: >-
-          curl --fail-with-body --silent --show-error
-          --output /dev/null --max-time 20
-          --retry 2 --retry-all-errors
-          https://research.2077.xyz/block-stm_vs_sealevel
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error \
+            --header 'Accept: text/html' \
+            --user-agent 'Mozilla/5.0 2077-healthcheck' \
+            --max-time 20 --retry 2 --retry-all-errors \
+            https://research.2077.xyz/block-stm_vs_sealevel |
+            grep --quiet 'id="article-page"'
