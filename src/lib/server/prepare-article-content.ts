@@ -1,5 +1,4 @@
 import { parseFragment, serialize } from 'parse5';
-import sanitizeHtml from 'sanitize-html';
 
 type HtmlNode = {
 	nodeName?: string;
@@ -17,56 +16,57 @@ type TableOfContentsItem = {
 	children: TableOfContentsItem[];
 };
 
-export const SANITIZE_OPTIONS = {
-	allowedTags: [
-		'h1',
-		'h2',
-		'h3',
-		'h4',
-		'p',
-		'a',
-		'strong',
-		'em',
-		'ul',
-		'ol',
-		'li',
-		'img',
-		'pre',
-		'code',
-		'blockquote',
-		'table',
-		'tbody',
-		'thead',
-		'tr',
-		'td',
-		'th',
-		'figure',
-		'figcaption',
-		'article',
-		'div',
-		'span',
-		'sup',
-		'section',
-		'br',
-		'hr'
-	],
-	allowedAttributes: {
-		'*': [
-			'href',
-			'src',
-			'alt',
-			'class',
-			'id',
-			'target',
-			'rel',
-			'role',
-			'aria-label',
-			'aria-describedby',
-			'width',
-			'height'
-		]
-	}
-};
+const ALLOWED_TAGS = new Set([
+	'h1',
+	'h2',
+	'h3',
+	'h4',
+	'p',
+	'a',
+	'strong',
+	'em',
+	'ul',
+	'ol',
+	'li',
+	'img',
+	'pre',
+	'code',
+	'blockquote',
+	'table',
+	'tbody',
+	'thead',
+	'tr',
+	'td',
+	'th',
+	'figure',
+	'figcaption',
+	'article',
+	'div',
+	'span',
+	'sup',
+	'section',
+	'br',
+	'hr'
+]);
+
+const ALLOWED_ATTRIBUTES = new Set([
+	'href',
+	'src',
+	'alt',
+	'class',
+	'id',
+	'target',
+	'rel',
+	'role',
+	'aria-label',
+	'aria-describedby',
+	'width',
+	'height'
+]);
+
+const DROP_WITH_CONTENT = new Set(['script', 'style', 'iframe', 'object', 'embed', 'template']);
+const SAFE_LINK_PROTOCOLS = new Set(['http:', 'https:', 'mailto:', 'tel:']);
+const SAFE_MEDIA_PROTOCOLS = new Set(['http:', 'https:']);
 
 const SHAREABLE_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'p', 'blockquote', 'figure', 'pre', 'li']);
 
@@ -93,6 +93,53 @@ function setAttribute(node: HtmlNode, name: string, value: string) {
 	const existing = node.attrs.find((item) => item.name === name);
 	if (existing) existing.value = value;
 	else node.attrs.push({ name, value });
+}
+
+function hasSafeUrl(value: string, attributeName: string) {
+	const compact = [...value.trim()]
+		.filter((character) => {
+			const code = character.charCodeAt(0);
+			return code > 0x20 && (code < 0x7f || code > 0x9f);
+		})
+		.join('');
+	const protocol = compact.match(/^([a-z][a-z\d+.-]*):/i)?.[1]?.toLowerCase();
+	if (!protocol) return true;
+	return (attributeName === 'src' ? SAFE_MEDIA_PROTOCOLS : SAFE_LINK_PROTOCOLS).has(`${protocol}:`);
+}
+
+function sanitizeChildren(parent: HtmlNode) {
+	const children: HtmlNode[] = [];
+
+	for (const node of parent.childNodes ?? []) {
+		if (!node.tagName) {
+			children.push(node);
+			continue;
+		}
+
+		if (DROP_WITH_CONTENT.has(node.tagName)) continue;
+
+		sanitizeChildren(node);
+		if (!ALLOWED_TAGS.has(node.tagName)) {
+			for (const child of node.childNodes ?? []) {
+				child.parentNode = parent;
+				children.push(child);
+			}
+			continue;
+		}
+
+		node.attrs = (node.attrs ?? []).filter(({ name, value }) => {
+			const normalizedName = name.toLowerCase();
+			return (
+				ALLOWED_ATTRIBUTES.has(normalizedName) &&
+				!normalizedName.startsWith('on') &&
+				(!['href', 'src'].includes(normalizedName) || hasSafeUrl(value, normalizedName))
+			);
+		});
+		node.parentNode = parent;
+		children.push(node);
+	}
+
+	parent.childNodes = children;
 }
 
 function stableHash(value: string) {
@@ -130,7 +177,9 @@ function permalinkNode(id: string, parentNode: HtmlNode): HtmlNode {
 }
 
 export function sanitizeArticleHtml(html: string) {
-	return sanitizeHtml(html, SANITIZE_OPTIONS);
+	const fragment = parseFragment(html);
+	sanitizeChildren(fragment as unknown as HtmlNode);
+	return serialize(fragment);
 }
 
 export function prepareArticleContent(html: string) {
