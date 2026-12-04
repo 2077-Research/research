@@ -84,12 +84,12 @@ function slugifyHeading(title: string): string {
 		.replace(/(^-|-$)/g, '');
 }
 
-function normalizeHeadingId(id: string, title: string) {
+function normalizeFragmentId(id: string, fallback: string) {
 	if (!id.includes('%')) return id;
 	try {
-		return slugifyHeading(decodeURIComponent(id)) || slugifyHeading(title);
+		return slugifyHeading(decodeURIComponent(id)) || slugifyHeading(fallback);
 	} catch {
-		return slugifyHeading(title);
+		return slugifyHeading(fallback);
 	}
 }
 
@@ -208,6 +208,15 @@ export function prepareArticleContent(html: string) {
 	}
 
 	function visit(node: HtmlNode, shareableAncestor = false) {
+		const rawId = attribute(node, 'id');
+		if (rawId?.includes('%')) {
+			setAttribute(node, 'id', normalizeFragmentId(rawId, textContent(node)));
+		}
+		const rawHref = attribute(node, 'href');
+		if (rawHref?.startsWith('#') && rawHref.includes('%')) {
+			setAttribute(node, 'href', `#${normalizeFragmentId(rawHref.slice(1), rawHref.slice(1))}`);
+		}
+
 		const classNames = (attribute(node, 'class') ?? '').split(/\s+/);
 		const isFootnoteReference =
 			node.tagName === 'a' &&
@@ -233,9 +242,7 @@ export function prepareArticleContent(html: string) {
 			const title = textContent(node).replace(/#/g, '').trim();
 			if (title) {
 				const existingId = attribute(node, 'id');
-				const id = uniqueId(
-					existingId ? normalizeHeadingId(existingId, title) : slugifyHeading(title)
-				);
+				const id = uniqueId(existingId || slugifyHeading(title));
 				setAttribute(node, 'id', id);
 
 				const item = { id, title, children: [] };

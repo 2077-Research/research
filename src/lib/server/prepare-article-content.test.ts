@@ -50,12 +50,16 @@ describe('prepareArticleContent', () => {
 	});
 
 	it('normalizes percent-encoded heading IDs into working fragment links', () => {
-		const result = prepareArticleContent(
-			'<h1 id="what%E2%80%99s-new%E2%80%93today">What’s New–Today</h1>'
-		);
+		const result = prepareArticleContent(`
+			<h1 id="what%E2%80%99s-new%E2%80%93today">What’s New–Today</h1>
+			<h3 id="engine%E2%80%99s-details">Engine’s Details</h3>
+			<a href="#engine%E2%80%99s-details">Jump to details</a>
+		`);
 
 		expect(result.content).toContain('id="what-s-new-today"');
 		expect(result.content).toContain('href="#what-s-new-today"');
+		expect(result.content).toContain('id="engine-s-details"');
+		expect(result.content).toContain('href="#engine-s-details"');
 		expect(result.tableOfContents[0]?.id).toBe('what-s-new-today');
 	});
 
