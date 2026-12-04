@@ -222,87 +222,12 @@
 		return `${minutes} min read`;
 	}
 
-	function processHeaderIds() {
-		if (!window) return;
+	function handleArticleClick(event: MouseEvent) {
+		const target = event.target instanceof Element ? event.target : null;
+		const permalink = target?.closest<HTMLAnchorElement>('a.block-permalink');
+		if (!permalink) return;
 
-		const container = isReadingMode
-			? document.querySelector('.reading-content')
-			: document.getElementById('content-container');
-
-		if (!container) return;
-
-		const headers = container.querySelectorAll('h1, h2');
-		headers.forEach((header, index) => {
-			if (index === 0 && header.textContent === data.article.title) return;
-
-			if (!header.id) {
-				const id = header.textContent
-					?.toLowerCase()
-					.replace(/[^a-z0-9]+/g, '-')
-					.replace(/(^-|-$)/g, '');
-
-				if (id) header.id = id;
-			}
-			header.classList.add('group');
-
-			const existingSpan = header.querySelector('span[data-header-indicator]');
-			if (existingSpan) {
-				existingSpan.remove();
-			}
-			const headerIndicator = document.createElement('span');
-			headerIndicator.innerText = '#';
-			headerIndicator.className =
-				'hidden sm:inline-block ml-2 text-primary/0 group-hover:text-primary/80 transition-colors italic absolute';
-			headerIndicator.setAttribute('data-header-indicator', 'true');
-			header.appendChild(headerIndicator);
-		});
-	}
-
-	let copiedHeaderId = $state<string | null>(null);
-
-	async function handleHeaderClick(header: HTMLElement) {
-		if (!header.id) return;
-
-		const url = new URL(window.location.href);
-		url.hash = header.id;
-		await navigator.clipboard.writeText(url.toString());
-
-		copiedHeaderId = header.id;
-		setTimeout(() => {
-			copiedHeaderId = null;
-		}, 2000);
-	}
-
-	function addHeaderClickListeners() {
-		if (!window) return;
-
-		const container = document.getElementById('content-container');
-		if (!container) return;
-
-		const headers = container.querySelectorAll('h1, h2, h3');
-		const clickHandlers = new WeakMap();
-		headers.forEach((header, index) => {
-			// Skip the first header if it's the title
-			if (index === 0 && header.textContent === data.article.title) return;
-
-			let clickHandler = clickHandlers.get(header);
-			if (!clickHandler) {
-				clickHandler = () => handleHeaderClick(header as HTMLElement);
-				clickHandlers.set(header, clickHandler);
-			}
-			header.removeEventListener('click', clickHandler);
-			header.addEventListener('click', clickHandler);
-
-			header.classList.add(
-				'cursor-pointer',
-				'transition-colors',
-				'transition-opacity',
-				'duration-200',
-				'hover:opacity-80',
-				'active:text-primary/60',
-				'active:translate-y-[1px]'
-			);
-		});
+		void navigator.clipboard?.writeText(permalink.href).catch(() => undefined);
 	}
 
 	let isDownloading = $state(false);
@@ -361,12 +286,10 @@
 		document.addEventListener('touchstart', handleOutsideClick);
 
 		window.addEventListener('scroll', updateReadingProgress);
+		const contentContainer = document.getElementById('content-container');
+		contentContainer?.addEventListener('click', handleArticleClick);
 
 		readingTime = calculateReadingTime();
-
-		processHeaderIds();
-
-		addHeaderClickListeners();
 
 		window.addEventListener('keydown', handleKeyPress);
 
@@ -377,6 +300,7 @@
 			document.removeEventListener('touchstart', handleOutsideClick);
 			clearTimeout(closeTimeout);
 			window.removeEventListener('scroll', updateReadingProgress);
+			contentContainer?.removeEventListener('click', handleArticleClick);
 			window.removeEventListener('keydown', handleKeyPress);
 			window.removeEventListener('beforeprint', handleBeforePrint);
 		};
@@ -384,8 +308,6 @@
 
 	$effect(() => {
 		if (data.article.content && contentState === 'ready') {
-			processHeaderIds();
-			addHeaderClickListeners();
 			highlightCodeBlocks();
 		}
 	});
@@ -404,12 +326,6 @@
 	$effect(() => {
 		if (window) {
 			document.body.style.overflow = summaryOpen ? 'hidden' : '';
-		}
-	});
-
-	$effect(() => {
-		if (isReadingMode !== undefined) {
-			setTimeout(processHeaderIds, 0);
 		}
 	});
 
@@ -780,7 +696,6 @@
 			[&_figcaption>a]:text-xs [&_figcaption>span]:text-xs
 
 			"
-				class:copied={copiedHeaderId}
 			>
 				{#if isReadingMode}
 					<div class="mb-16 font-eb-garamond border-b border-gray-800 pb-8">
@@ -1031,3 +946,51 @@
 {@render summaryPanel()}
 
 <ScrollToTopButton className="max-md:top-40" />
+
+<style>
+	:global(#content-container .shareable-block) {
+		position: relative;
+		scroll-margin-top: 7rem;
+	}
+
+	:global(#content-container .block-permalink) {
+		position: absolute;
+		top: 0;
+		left: -1.5rem;
+		width: 1.25rem;
+		color: #737373;
+		text-align: center;
+		text-decoration: none;
+		opacity: 0;
+		transition:
+			color 150ms ease,
+			opacity 150ms ease;
+	}
+
+	:global(#content-container .block-permalink::before) {
+		content: '#';
+	}
+
+	:global(#content-container .shareable-block:hover > .block-permalink),
+	:global(#content-container .block-permalink:focus-visible),
+	:global(#content-container .shareable-block:target > .block-permalink) {
+		opacity: 1;
+	}
+
+	:global(#content-container .block-permalink:hover),
+	:global(#content-container .block-permalink:focus-visible) {
+		color: #0cdee9;
+	}
+
+	:global(#content-container .shareable-block:target) {
+		background: linear-gradient(90deg, rgb(12 222 233 / 10%), transparent 75%);
+		border-radius: 0.25rem;
+	}
+
+	@media (max-width: 767px) {
+		:global(#content-container .block-permalink) {
+			left: -1.1rem;
+			opacity: 0.6;
+		}
+	}
+</style>

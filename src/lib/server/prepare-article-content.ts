@@ -2,10 +2,13 @@ import DOMPurify from 'isomorphic-dompurify';
 import { parseFragment, serialize } from 'parse5';
 
 type HtmlNode = {
+	nodeName?: string;
 	tagName?: string;
 	value?: string;
 	attrs?: Array<{ name: string; value: string }>;
 	childNodes?: HtmlNode[];
+	parentNode?: HtmlNode;
+	namespaceURI?: string;
 };
 
 type TableOfContentsItem = {
@@ -42,11 +45,28 @@ export const SANITIZE_OPTIONS = {
 		'article',
 		'div',
 		'span',
+		'sup',
+		'section',
 		'br',
 		'hr'
 	],
-	ALLOWED_ATTR: ['href', 'src', 'alt', 'class', 'id', 'target', 'rel', 'width', 'height']
+	ALLOWED_ATTR: [
+		'href',
+		'src',
+		'alt',
+		'class',
+		'id',
+		'target',
+		'rel',
+		'role',
+		'aria-label',
+		'aria-describedby',
+		'width',
+		'height'
+	]
 };
+
+const SHAREABLE_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'p', 'blockquote', 'figure', 'pre', 'li']);
 
 function textContent(node: HtmlNode): string {
 	if (typeof node.value === 'string') return node.value;
@@ -60,6 +80,51 @@ function slugifyHeading(title: string): string {
 		.toLowerCase()
 		.replace(/[^a-z0-9]+/g, '-')
 		.replace(/(^-|-$)/g, '');
+}
+
+function attribute(node: HtmlNode, name: string) {
+	return node.attrs?.find((item) => item.name === name)?.value;
+}
+
+function setAttribute(node: HtmlNode, name: string, value: string) {
+	node.attrs ??= [];
+	const existing = node.attrs.find((item) => item.name === name);
+	if (existing) existing.value = value;
+	else node.attrs.push({ name, value });
+}
+
+function stableHash(value: string) {
+	let hash = 0x811c9dc5;
+	for (let index = 0; index < value.length; index += 1) {
+		hash ^= value.charCodeAt(index);
+		hash = Math.imul(hash, 0x01000193);
+	}
+	return (hash >>> 0).toString(36);
+}
+
+function blockFingerprint(node: HtmlNode) {
+	const text = textContent(node).replace(/\s+/g, ' ').trim();
+	const media = (node.attrs ?? [])
+		.filter(({ name }) => name === 'src' || name === 'alt' || name === 'href')
+		.map(({ name, value }) => `${name}:${value}`)
+		.join('|');
+	return `${node.tagName}:${text || media}`;
+}
+
+function permalinkNode(id: string, parentNode: HtmlNode): HtmlNode {
+	return {
+		nodeName: 'a',
+		tagName: 'a',
+		namespaceURI: 'http://www.w3.org/1999/xhtml',
+		attrs: [
+			{ name: 'class', value: 'block-permalink' },
+			{ name: 'href', value: `#${id}` },
+			{ name: 'aria-label', value: 'Copy link to this block' },
+			{ name: 'title', value: 'Copy link to this block' }
+		],
+		childNodes: [],
+		parentNode
+	};
 }
 
 export function sanitizeArticleHtml(html: string) {
@@ -82,15 +147,33 @@ export function prepareArticleContent(html: string) {
 		return id;
 	}
 
-	function visit(node: HtmlNode) {
+	function visit(node: HtmlNode, shareableAncestor = false) {
+		const classNames = (attribute(node, 'class') ?? '').split(/\s+/);
+		const isFootnoteReference =
+			node.tagName === 'a' &&
+			(classNames.includes('footnote-ref') ||
+				(attribute(node, 'href')?.startsWith('#fn') && node.parentNode?.tagName === 'sup'));
+		const isFootnoteBacklink =
+			node.tagName === 'a' &&
+			(classNames.includes('footnote-backref') || attribute(node, 'href')?.startsWith('#fnref'));
+
+		if (isFootnoteReference) setAttribute(node, 'role', 'doc-noteref');
+		if (isFootnoteBacklink) {
+			setAttribute(node, 'role', 'doc-backlink');
+			setAttribute(node, 'aria-label', 'Return to footnote reference');
+		}
+		if (
+			(node.tagName === 'li' || node.tagName === 'aside') &&
+			/^fn[:_-]/.test(attribute(node, 'id') ?? '')
+		) {
+			setAttribute(node, 'role', 'doc-footnote');
+		}
+
 		if (node.tagName === 'h1' || node.tagName === 'h2') {
 			const title = textContent(node).replace(/#/g, '').trim();
 			if (title) {
-				node.attrs ??= [];
-				const idAttribute = node.attrs.find((attribute) => attribute.name === 'id');
-				const id = uniqueId(idAttribute?.value || slugifyHeading(title));
-				if (idAttribute) idAttribute.value = id;
-				else node.attrs.push({ name: 'id', value: id });
+				const id = uniqueId(attribute(node, 'id') || slugifyHeading(title));
+				setAttribute(node, 'id', id);
 
 				const item = { id, title, children: [] };
 				if (node.tagName === 'h2' && currentHeading) currentHeading.children.push(item);
@@ -101,7 +184,34 @@ export function prepareArticleContent(html: string) {
 			}
 		}
 
-		for (const child of node.childNodes ?? []) visit(child);
+		const isShareable = Boolean(
+			node.tagName && SHAREABLE_TAGS.has(node.tagName) && !shareableAncestor
+		);
+		if (isShareable) {
+			const existingId = attribute(node, 'id');
+			const headingIdWasClaimed = Boolean(
+				existingId && (node.tagName === 'h1' || node.tagName === 'h2')
+			);
+			const id =
+				headingIdWasClaimed && existingId
+					? existingId
+					: uniqueId(existingId || `block-${stableHash(blockFingerprint(node))}`);
+			setAttribute(node, 'id', id);
+			setAttribute(
+				node,
+				'class',
+				[...new Set([...classNames.filter(Boolean), 'shareable-block'])].join(' ')
+			);
+			if (!node.childNodes?.some((child) => attribute(child, 'class') === 'block-permalink')) {
+				node.childNodes ??= [];
+				node.childNodes.push(permalinkNode(id, node));
+			}
+		}
+
+		for (const child of node.childNodes ?? []) {
+			if (attribute(child, 'class') !== 'block-permalink')
+				visit(child, shareableAncestor || isShareable);
+		}
 	}
 
 	visit(fragment as unknown as HtmlNode);

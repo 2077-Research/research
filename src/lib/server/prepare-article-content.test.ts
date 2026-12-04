@@ -11,9 +11,9 @@ describe('prepareArticleContent', () => {
 		`);
 
 		expect(result.content).not.toContain('<script');
-		expect(result.content).toContain('<h1 id="execution-engines">');
-		expect(result.content).toContain('<h2 id="benchmarks">');
-		expect(result.content).toContain('<h2 id="benchmarks-2">');
+		expect(result.content).toContain('<h1 id="execution-engines" class="shareable-block">');
+		expect(result.content).toContain('<h2 id="benchmarks" class="shareable-block">');
+		expect(result.content).toContain('<h2 id="benchmarks-2" class="shareable-block">');
 		expect(result.tableOfContents).toEqual([
 			{
 				id: 'execution-engines',
@@ -24,5 +24,36 @@ describe('prepareArticleContent', () => {
 				]
 			}
 		]);
+	});
+
+	it('adds stable permalinks to prose blocks without nesting duplicate controls', () => {
+		const first = prepareArticleContent(`
+			<p>A paragraph that can move without losing its link.</p>
+			<blockquote><p>A nested quotation.</p></blockquote>
+		`);
+		const reordered = prepareArticleContent(`
+			<p>Something newly inserted.</p>
+			<p>A paragraph that can move without losing its link.</p>
+		`);
+
+		const id = first.content.match(/<p id="([^"]+)" class="shareable-block">/)?.[1];
+		expect(id).toMatch(/^block-/);
+		expect(reordered.content).toContain(`<p id="${id}" class="shareable-block">`);
+		expect(first.content.match(/class="block-permalink"/g)).toHaveLength(2);
+		expect(first.content).toContain(`href="#${id}"`);
+	});
+
+	it('preserves accessible forward and return links for footnotes', () => {
+		const result = prepareArticleContent(`
+			<p>Research note<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>.</p>
+			<section class="footnotes"><ol>
+				<li id="fn:1">The note. <a class="footnote-backref" href="#fnref:1">↩</a></li>
+			</ol></section>
+		`);
+
+		expect(result.content).toContain('role="doc-noteref"');
+		expect(result.content).toContain('role="doc-footnote"');
+		expect(result.content).toContain('role="doc-backlink"');
+		expect(result.content).toContain('aria-label="Return to footnote reference"');
 	});
 });
