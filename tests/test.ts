@@ -27,6 +27,26 @@ test('privacy notice can be closed and stays closed', async ({ page }) => {
 	expect(await page.evaluate(() => localStorage.getItem('2077-cookie-consent'))).toBe('rejected');
 });
 
+test('light mode preserves the dark hero and readable navigation', async ({ page }) => {
+	await page.addInitScript(() => {
+		localStorage.setItem('2077-cookie-consent', 'rejected');
+		localStorage.setItem('2077-reading-theme', 'white');
+	});
+	await page.goto('/');
+
+	await expect(page.locator('html')).toHaveAttribute('data-reading-theme', 'white');
+	await expect(page.getByLabel('Hero')).toHaveCSS('background-color', 'rgb(1, 1, 2)');
+	await expect(page.getByRole('heading', { level: 1, name: /crypto research/i })).toHaveCSS(
+		'color',
+		'rgb(255, 255, 255)'
+	);
+	await expect(
+		page
+			.getByRole('navigation', { name: 'Primary navigation' })
+			.getByRole('link', { name: 'Research', exact: true })
+	).toHaveCSS('color', 'rgb(51, 51, 51)');
+});
+
 test('article survives repeat navigation and exposes a revealable table of contents', async ({
 	page
 }) => {

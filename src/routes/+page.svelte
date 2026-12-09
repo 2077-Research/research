@@ -38,7 +38,7 @@
 <BaseHead />
 
 <div>
-	<div aria-label="Hero" class="dark-surface relative hero">
+	<div aria-label="Hero" class="dark-surface relative hero bg-[#010102]">
 		<enhanced:img
 			src="/static/hero.webp"
 			class="absolute inset-0 size-full object-cover pointer-events-none select-none"

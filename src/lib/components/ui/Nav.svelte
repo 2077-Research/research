@@ -84,7 +84,7 @@
 					<a
 						href={link.href}
 						class={cn(
-							'text-gray-200 hover:text-neutral-40 transition-colors flex items-center gap-1 group',
+							'text-neutral-20 hover:text-neutral-40 transition-colors flex items-center gap-1 group',
 							isActive && 'text-[#0CDEE9] hover:text-[#0CDEE9] font-bold'
 						)}
 						data-sveltekit-preload-data
