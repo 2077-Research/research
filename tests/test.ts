@@ -152,3 +152,30 @@ test('interactive controls have accessible names', async ({ page }) => {
 		await expect(buttons.nth(index)).toHaveAccessibleName(/\S/);
 	}
 });
+
+test('article overlays dismiss and remain inside the viewport', async ({ page }) => {
+	await page.addInitScript(() => localStorage.setItem('2077-cookie-consent', 'rejected'));
+	await page.goto('/erc-7699-erc-20-with-transfer-reference-extension', {
+		waitUntil: 'domcontentloaded'
+	});
+
+	const summary = page.getByRole('button', { name: 'AI Summary' });
+	await expect(summary).toBeEnabled();
+	await summary.click();
+	await expect(page.getByRole('button', { name: 'Close summary' })).toBeVisible();
+	await page.mouse.click(8, 300);
+	await expect(page).not.toHaveURL(/summary=true/);
+	const summaryPanel = page.locator('.summary-panel');
+	await expect
+		.poll(async () => (await summaryPanel.boundingBox())?.x ?? 0)
+		.toBeGreaterThanOrEqual(page.viewportSize()?.width ?? 0);
+
+	const share = page.getByRole('button', { name: 'Share article', exact: true });
+	await share.hover();
+	const dropdown = page.locator('.share-dropdown');
+	await expect(dropdown).toBeVisible();
+	const box = await dropdown.boundingBox();
+	const viewportWidth = page.viewportSize()?.width ?? 0;
+	expect(box?.x).toBeGreaterThanOrEqual(0);
+	expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(viewportWidth);
+});

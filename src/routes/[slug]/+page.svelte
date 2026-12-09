@@ -190,6 +190,12 @@
 		updateURL();
 	}
 
+	function handleSummaryOutsidePointerDown(event: PointerEvent) {
+		if (!summaryOpen || !(event.target instanceof Element)) return;
+		if (event.target.closest('.summary-panel, [data-summary-toggle]')) return;
+		toggleSummary();
+	}
+
 	function updateURL() {
 		const url = new URL(window.location.href);
 		if (summaryOpen) {
@@ -208,34 +214,6 @@
 		setTimeout(() => {
 			copySuccess = false;
 		}, 2000);
-	}
-
-	type ClickOutsideOptions = {
-		isOpen: boolean;
-		containerSelector: string;
-		toggleSelector: string;
-		onClose: () => void;
-	};
-
-	function handleClickOutside(event: MouseEvent | TouchEvent, options: ClickOutsideOptions): void {
-		const { isOpen, containerSelector, toggleSelector, onClose } = options;
-		const trigger = document.querySelector(toggleSelector) as HTMLElement;
-		const panel = document.querySelector('.summary-panel');
-		const target =
-			(event.target as HTMLElement) || ((event as TouchEvent).touches[0].target as HTMLElement);
-
-		if (!isOpen) return;
-
-		if (panel && !panel.contains(target) && !target.closest('[data-summary-toggle]')) {
-			toggleSummary();
-		}
-
-		const container = document.querySelector(containerSelector);
-
-		if (container && !container.contains(target) && !target.closest(toggleSelector)) {
-			onClose();
-			trigger?.focus();
-		}
 	}
 
 	function handleMouseLeave() {
@@ -297,18 +275,6 @@
 		const urlParams = new URLSearchParams(window.location.search);
 		summaryOpen = urlParams.get('summary') === 'true';
 
-		const handleOutsideClick = (event: MouseEvent | TouchEvent) => {
-			handleClickOutside(event, {
-				isOpen: summaryOpen,
-				containerSelector: '.summary-panel',
-				toggleSelector: '[data-summary-toggle]',
-				onClose: toggleSummary
-			});
-		};
-
-		document.addEventListener('mousedown', handleOutsideClick);
-		document.addEventListener('touchstart', handleOutsideClick);
-
 		window.addEventListener('scroll', updateReadingProgress);
 		const contentContainer = document.getElementById('content-container');
 		contentContainer?.addEventListener('click', handleArticleClick);
@@ -318,8 +284,6 @@
 		window.addEventListener('beforeprint', handleBeforePrint);
 
 		return () => {
-			document.removeEventListener('mousedown', handleOutsideClick);
-			document.removeEventListener('touchstart', handleOutsideClick);
 			clearTimeout(closeTimeout);
 			window.removeEventListener('scroll', updateReadingProgress);
 			contentContainer?.removeEventListener('click', handleArticleClick);
@@ -352,6 +316,11 @@
 	});
 
 	function handleKeyPress(event: KeyboardEvent) {
+		if (event.key === 'Escape' && summaryOpen) {
+			toggleSummary();
+			return;
+		}
+
 		if ((event.metaKey || event.ctrlKey) && event.key === 'p') {
 			event.preventDefault();
 			if (data.article) {
@@ -371,6 +340,8 @@
 </script>
 
 <ArticleHead article={data.article} />
+
+<svelte:window onpointerdown={handleSummaryOutsidePointerDown} />
 
 <div class={cn('fixed top-0 left-0 w-full h-[2.5px] bg-neutral-80 z-[99999]')} aria-hidden="true">
 	<div
@@ -534,7 +505,7 @@
 					class="share-dropdown absolute {dropdownPosition === 'bottom'
 						? 'mt-2 top-full'
 						: 'bottom-full mb-2'} 
-						left-0 w-40 bg-backgroundLighter shadow-lg z-50 transition-opacity duration-200 sm:left-auto sm:right-0 font-mono"
+						left-0 w-40 max-w-[calc(100vw-2rem)] bg-backgroundLighter shadow-lg z-50 transition-opacity duration-200 font-mono"
 				>
 					{#each shareOptions as option}
 						{@const IconComponent = option.icon}
@@ -579,6 +550,7 @@
 			class="flex max-md:flex-col-reverse items-center gap-2 md:px-4 hover:text-neutral-20 transition disabled:opacity-50"
 			disabled={!data?.article?.gpt_summary}
 			onclick={() => data?.article?.gpt_summary && toggleSummary()}
+			data-summary-toggle
 		>
 			<span>AI Summary</span>
 			<BrainCog class="size-4" />
