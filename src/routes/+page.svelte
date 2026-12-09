@@ -39,8 +39,17 @@
 
 <div>
 	<div aria-label="Hero" class="relative hero">
+		<enhanced:img
+			src="/static/hero.webp"
+			class="absolute inset-0 size-full object-cover pointer-events-none select-none"
+			alt=""
+			aria-hidden="true"
+			loading="eager"
+			fetchpriority="high"
+			decoding="async"
+		/>
 		<div
-			class="flex items-end justify-between max-lg:justify-center max-lg:flex-wrap-reverse container relative"
+			class="z-10 flex items-end justify-between max-lg:justify-center max-lg:flex-wrap-reverse container relative"
 		>
 			<div class="z-10">
 				<h1
@@ -110,7 +119,7 @@
 			<a
 				href="/reports"
 				class="flex items-center justify-center gap-3 px-4 py-2 group text-sm h-[38px] bg-[#19191A] rounded-[3.17px] font-semibold text-[#B4B4B4] hover:bg-white hover:text-black transition hover:shadow-hover font-ibm"
-				aria-label="View all research articles"
+				aria-label="View all articles"
 				data-sveltekit-preload-data
 			>
 				View all articles

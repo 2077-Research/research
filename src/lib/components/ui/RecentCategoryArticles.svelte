@@ -102,6 +102,9 @@
 								<img
 									src={article.thumb_url || ''}
 									alt=""
+									loading="lazy"
+									fetchpriority="low"
+									decoding="async"
 									class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
 									width={400}
 									height={300}

@@ -15,9 +15,6 @@
 	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
 
-	<!-- Images Preload -->
-	<link rel="preload" as="image" href="/HAND_ELEMENT.webp" type="image/webp" fetchpriority="high" />
-
 	<!-- Fonts preload -->
 	<link
 		rel="preload"

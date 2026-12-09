@@ -93,7 +93,7 @@
 			>
 			<button
 				type="button"
-				class="rounded-md bg-neutral-05 px-4 py-2 text-sm text-black hover:bg-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
+				class="rounded-md bg-white px-4 py-2 text-sm text-black hover:bg-neutral-10 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
 				onclick={() => saveConsent('accepted')}>Accept analytics</button
 			>
 		</div>

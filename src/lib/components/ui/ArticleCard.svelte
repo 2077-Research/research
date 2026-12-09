@@ -72,6 +72,8 @@
 				<img
 					src={article.thumb_url || ''}
 					alt=""
+					loading="lazy"
+					fetchpriority="low"
 					class="size-full object-cover group-hover:scale-105 transition will-change-transform"
 					decoding="async"
 					width={377.368}
@@ -166,6 +168,8 @@
 				<img
 					src={thumbnailUrl || ''}
 					alt=""
+					loading="lazy"
+					fetchpriority="low"
 					class="aspect-[1/0.5] object-cover rounded-t-lg group-hover:scale-105 transition will-change-transform"
 					decoding="async"
 				/>

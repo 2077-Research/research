@@ -48,6 +48,7 @@
 	let showShareDropdown = $state(false);
 
 	let closeTimeout: ReturnType<typeof setTimeout>;
+	let prismStyles: Promise<void> | undefined;
 
 	const { data } = $props<{ data: PageData }>();
 	const article = $derived(data.article ?? error(404, 'Article not found'));
@@ -120,6 +121,24 @@
 		progress = Math.min(Math.max(currentProgress, 0), 100);
 	}
 
+	function loadPrismStyles() {
+		prismStyles ??= Promise.all(
+			['/prism.css', '/themes/prism-one-dark.css'].map(
+				(href) =>
+					new Promise<void>((resolve) => {
+						if (document.querySelector(`link[href="${href}"]`)) return resolve();
+						const link = document.createElement('link');
+						link.rel = 'stylesheet';
+						link.href = href;
+						link.onload = () => resolve();
+						link.onerror = () => resolve();
+						document.head.append(link);
+					})
+			)
+		).then(() => undefined);
+		return prismStyles;
+	}
+
 	async function highlightCodeBlocks() {
 		if (contentState !== 'ready') return;
 
@@ -128,6 +147,7 @@
 			if (codeElements.length === 0) {
 				return;
 			}
+			await loadPrismStyles();
 
 			requestAnimationFrame(() => {
 				Prism.highlightAll();
@@ -479,8 +499,8 @@
 			class="relative"
 			onmouseenter={handleMouseEnter}
 			onmouseleave={handleMouseLeave}
-			role="menu"
-			tabindex="0"
+			role="group"
+			aria-label="Article sharing"
 		>
 			<button
 				onkeydown={(e) => e.key === 'Escape' && (showShareDropdown = false)}
@@ -507,7 +527,6 @@
 							href={option.url}
 							target="_blank"
 							rel="noopener noreferrer"
-							role="menuitem"
 							class="px-4 py-2 hover:bg-neutral-80 flex items-center gap-2 [&_svg]:!size-5"
 							data-sveltekit-preload-data
 						>
@@ -517,7 +536,6 @@
 					{/each}
 					<button
 						onclick={copyShareLink}
-						role="menuitem"
 						class={cn(
 							'w-full px-4 py-2 hover:bg-neutral-80 text-left flex items-center gap-2 !font-mono transition',
 							copySuccess && 'text-[#0BC8D2]'
@@ -560,6 +578,8 @@
 				src={article.thumb_url || ''}
 				alt={article.title}
 				class="w-full h-full aspect-video md:aspect-[1/0.4] object-cover pointer-events-none select-none"
+				loading="eager"
+				fetchpriority="high"
 				decoding="async"
 			/>
 		</div>
@@ -685,7 +705,7 @@
 			"
 			>
 				{#if isReadingMode}
-					<div class="mb-16 font-eb-garamond border-b border-gray-800 pb-8">
+					<div class="mb-16 font-charter border-b border-gray-800 pb-8">
 						<h1 class="text-[40px] mb-6 font-powerGroteskBold !leading-10 font-bold">
 							{article.title}
 						</h1>
@@ -739,7 +759,7 @@
 
 			{#if article.tags.length > 0}
 				<div class="mt-12">
-					<h6 class="font-medium mb-3">Topics</h6>
+					<h2 class="font-medium mb-3">Topics</h2>
 
 					<div class="flex items-center flex-wrap gap-2">
 						{#each article.tags as tag}

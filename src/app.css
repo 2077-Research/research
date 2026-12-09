@@ -4,7 +4,6 @@
 @import '@fontsource/ibm-plex-sans';
 @import '@fontsource/ibm-plex-sans/500.css';
 @import '@fontsource/ibm-plex-sans/600.css';
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -16,7 +15,7 @@
 	}
 
 	.reading-content {
-		@apply w-full font-eb-garamond text-primary leading-8
+		@apply w-full font-charter text-primary leading-8
 			[&>h1]:mb-6 [&>h1]:mt-16 [&>h1]:text-5xl [&>h1]:font-medium [&_h1]:leading-58
 			[&>h2]:mb-4 [&>h2]:mt-8 [&>h2]:text-3xl [&>h2]:font-medium [&_h2]:leading-9
 			[&>h3]:mb-4 [&>h3]:mt-6 [&>h3]:text-2xl [&>h3]:font-medium [&_h3]:leading-7
@@ -187,6 +186,20 @@
 		color: #57606a !important;
 	}
 
+	:root:not([data-reading-theme='white']) #content-container .token.comment,
+	:root:not([data-reading-theme='white']) #content-container .token.prolog,
+	:root:not([data-reading-theme='white']) #content-container .token.cdata {
+		color: #9aa3b2 !important;
+	}
+
+	:root:not([data-reading-theme='white']) #content-container .token.property,
+	:root:not([data-reading-theme='white']) #content-container .token.tag,
+	:root:not([data-reading-theme='white']) #content-container .token.constant,
+	:root:not([data-reading-theme='white']) #content-container .token.symbol,
+	:root:not([data-reading-theme='white']) #content-container .token.deleted {
+		color: #ff7b86 !important;
+	}
+
 	:root[data-reading-theme='grey'] #article-page {
 		background-color: #2b3031;
 	}
@@ -340,9 +353,6 @@
 	}
 
 	.hero {
-		background: url('/hero.webp');
-		background-repeat: no-repeat;
-		background-position: center;
 		@apply pt-16 md:pt-20 pb-20 md:pb-40;
 
 		.hero-mask {

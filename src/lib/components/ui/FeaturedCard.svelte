@@ -66,6 +66,8 @@
 			<img
 				src={article.thumb_url || ''}
 				alt={`Thumbnail for article: ${article.title}`}
+				loading="lazy"
+				fetchpriority="low"
 				decoding="async"
 				class="size-full object-cover"
 			/>
