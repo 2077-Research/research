@@ -49,6 +49,30 @@ test('light mode preserves the dark hero and readable navigation', async ({ page
 	).toHaveCSS('color', 'rgb(51, 51, 51)');
 });
 
+test('light mode keeps research and about page surfaces readable', async ({ page }) => {
+	await page.addInitScript(() => {
+		localStorage.setItem('2077-cookie-consent', 'rejected');
+		localStorage.setItem('2077-reading-theme', 'white');
+	});
+
+	await page.goto('/reports');
+	await expect(page.locator('.reports-list')).toHaveCSS('background-color', 'rgb(250, 250, 250)');
+	await expect(page.getByRole('heading', { level: 2, name: 'Featured Research' })).toHaveCSS(
+		'color',
+		'rgb(12, 12, 13)'
+	);
+
+	await page.goto('/about');
+	await expect(page.locator('.about-overview')).toHaveCSS(
+		'background-color',
+		'rgb(250, 250, 250)'
+	);
+	await expect(page.getByRole('heading', { level: 1, name: 'About Us' })).toHaveCSS(
+		'color',
+		'rgb(12, 12, 13)'
+	);
+});
+
 test('article survives repeat navigation and exposes a revealable table of contents', async ({
 	page
 }) => {

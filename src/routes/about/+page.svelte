@@ -24,7 +24,7 @@
 <BaseHead />
 
 <div class="flex flex-col gap-8">
-	<section class="bg-[#010102] pt-32 pb-14 md:pb-40 relative">
+	<section class="about-overview bg-background pt-32 pb-14 md:pb-40 relative">
 		<div class="container z-20 relative">
 			<h1 class="text-[32px] font-powerGroteskBold !font-bold">About Us</h1>
 
@@ -40,16 +40,16 @@
 				<div class="flex items-center flex-wrap gap-2 mt-7">
 					{#each metrics as metric}
 						<div
-							class="h-[37px] bg-[#19191A] px-3.5 py-2.5 flex items-center justify-center gap-2 rounded-[4px] text-sm font-mono text-neutral-40"
+							class="h-[37px] bg-backgroundLighter border border-neutral-80 px-3.5 py-2.5 flex items-center justify-center gap-2 rounded-[4px] text-sm font-mono text-neutral-40"
 						>
-							<span class="text-white font-bold">{metric.number}</span>
+							<span class="text-foreground font-bold">{metric.number}</span>
 							<span class="capitalize">{metric.title}</span>
 						</div>
 					{/each}
 				</div>
 
 				<div
-					class="rounded-[100px] bg-[#0F0F10] pl-[50px] py-[18px] pr-5 mt-[56px] h-[102px] flex items-center relative group overflow-hidden max-md:hidden"
+					class="rounded-[100px] bg-backgroundLighter border border-neutral-80 pl-[50px] py-[18px] pr-5 mt-[56px] h-[102px] flex items-center relative group overflow-hidden max-md:hidden"
 				>
 					<p
 						class="text-2xl font-powerGroteskBold text-neutral-20 group-hover:opacity-0 transition duration-300"
@@ -58,7 +58,7 @@
 					</p>
 
 					<div
-						class="size-[66px] bg-white rounded-full flex items-center justify-center text-black absolute right-5 group-hover:right-[92%] z-50"
+						class="size-[66px] bg-foreground rounded-full flex items-center justify-center text-background absolute right-5 group-hover:right-[92%] z-50"
 					>
 						<ArrowRight class="group-hover:rotate-180 transition duration-300" />
 					</div>
@@ -86,7 +86,7 @@
 				<div class="md:hidden mt-8">
 					<p class="text-neutral-40 text-sm font-mono">Looking to work with us?</p>
 
-					<div class="mt-[15px] border-y border-[#222] divide-y divide-[#222]">
+					<div class="mt-[15px] border-y border-neutral-80 divide-y divide-neutral-80">
 						<a
 							href="mailto:research@2077.xyz"
 							class="flex items-center gap-2 py-3 w-full text-neutral-20 text-sm font-light font-ibm"
@@ -115,7 +115,7 @@
 		/>
 	</section>
 
-	<section class="bg-[#0C0C0D] pb-20">
+	<section class="bg-backgroundLighter pb-20">
 		<div class="container">
 			<h2
 				id="team"
@@ -135,7 +135,7 @@
 		</div>
 	</section>
 
-	<section class="relative overflow-hidden py-16 bg-[#020203]">
+	<section class="relative overflow-hidden py-16 bg-background">
 		<div class="relative z-20 container">
 			<h2
 				id="contributors"

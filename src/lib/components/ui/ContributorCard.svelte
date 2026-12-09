@@ -10,7 +10,7 @@
 </script>
 
 {#snippet card(fullName: string | null, hasTwitter: boolean)}
-	<div class="flex flex-col bg-[#0E0E0E] rounded-[8px] w-full relative group">
+	<div class="dark-surface flex flex-col bg-[#0E0E0E] rounded-[8px] w-full relative group">
 		<!-- {#if hasTwitter}
 			<div class="absolute -inset-1 rounded-[8px] opacity-0 group-hover:opacity-100 transition">
 				<div class="size-full relative">
