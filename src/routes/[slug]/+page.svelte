@@ -877,6 +877,10 @@
 		scroll-margin-top: 7rem;
 	}
 
+	:global(#content-container [id^='fnref']) {
+		scroll-margin-top: 7rem;
+	}
+
 	:global(#content-container .block-permalink) {
 		position: absolute;
 		top: 0;
