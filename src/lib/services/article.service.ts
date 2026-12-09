@@ -21,10 +21,27 @@ export const getGhostArticleBySlug = async (slug: string) => {
 		}
 	}
 
-	const post = await ghostAPI.posts.read(
-		{ slug },
-		{ formats: ['html'], include: ['authors', 'tags'] }
-	);
+	let post;
+	try {
+		post = await ghostAPI.posts.read(
+			{ slug },
+			{ formats: ['html'], include: ['authors', 'tags'] }
+		);
+	} catch (error) {
+		if (
+			typeof error === 'object' &&
+			error !== null &&
+			'response' in error &&
+			typeof error.response === 'object' &&
+			error.response !== null &&
+			'status' in error.response &&
+			error.response.status === 404
+		) {
+			cache.set(cacheKey, { data: null, timestamp: Date.now() });
+			return null;
+		}
+		throw error;
+	}
 
 	const transformedArticle = transformToFullArticleGhost(post);
 
