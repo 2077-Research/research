@@ -11,8 +11,10 @@ recording credentials, account recovery codes, or private server addresses.
   project is not currently connected to automatic Git deployments.
 - Content: Ghost at `cms.2077.xyz`, hosted separately from the website.
 - DNS and domain registration: Namecheap.
-- Search: Algolia, when its public search credentials are configured.
-- Optional analytics: Google Analytics and Vercel Analytics, loaded only after consent.
+- Search: Algolia. The browser search and protected Ghost synchronization endpoint
+  remain inert until their credentials are configured.
+- Optional analytics: Google Analytics is loaded only after consent. Vercel
+  Analytics is referenced by the client but is not currently enabled for the project.
 
 ## Required environment variables
 
@@ -23,9 +25,25 @@ Configure these in Vercel for Production and Preview. Never commit their values.
 - `VITE_BASE_URL`
 - `VITE_ALGOLIA_APP_ID` (optional)
 - `VITE_ALGOLIA_SEARCH_KEY` (optional, search-only key)
+- `ALGOLIA_APP_ID` (server only)
+- `ALGOLIA_ADMIN_KEY` (server only)
+- `ALGOLIA_INDEX_NAME` (server only; defaults to `ghost-cms-articles`)
+- `ALGOLIA_WEBHOOK_SECRET` (server only; generate a high-entropy value)
 
-Do not use an Algolia admin key in the website. Review Vercel environment access
-after personnel changes and rotate a value immediately if it is exposed.
+Never prefix the admin key with `VITE_` or expose it to browser code. Review
+Vercel environment access after personnel changes and rotate a value immediately
+if it is exposed.
+
+After adding the Algolia values, deploy once, then:
+
+1. send an authenticated `POST` to `/api/algolia-sync?action=reindex` with
+   `Authorization: Bearer <ALGOLIA_WEBHOOK_SECRET>`;
+2. add Ghost webhooks for post published, post unpublished, and post deleted;
+3. point them at `/api/algolia-sync` with `event` and `key` query parameters; and
+4. verify a publish, edit, and unpublish against the search UI.
+
+The endpoint never logs webhook bodies or credentials. Prefer the Authorization
+header for manual calls; Ghost webhook URLs may require the query-string form.
 
 ## Release and rollback
 
