@@ -135,7 +135,10 @@
 		padding: 0.5rem;
 		border-color: transparent;
 		background: transparent;
-		transition: width 180ms ease;
+		transform: translateY(0.75rem);
+		transition:
+			width 180ms ease,
+			transform 180ms ease;
 	}
 
 	.desktop-toc:hover .desktop-toc-panel,
@@ -143,6 +146,7 @@
 		width: 100%;
 		border-color: rgb(255 255 255 / 0.1);
 		background: rgb(255 255 255 / 0.025);
+		transform: translateY(0);
 	}
 
 	.desktop-toc-title,
