@@ -17,9 +17,11 @@ test('public pages expose their primary content', async ({ page }) => {
 test('privacy notice can be closed and stays closed', async ({ page }) => {
 	await page.goto('/');
 	const close = page.getByRole('button', {
-		name: 'Close privacy choices and reject analytics'
+		name: 'Close privacy choices and reject optional analytics'
 	});
 	await expect(close).toBeVisible();
+	await expect(page.locator('script[data-sdkn^="@vercel/analytics"]')).toHaveCount(1);
+	await expect(page.locator('script#google-analytics')).toHaveCount(0);
 	await close.click();
 	await expect(close).toBeHidden();
 	await page.reload();

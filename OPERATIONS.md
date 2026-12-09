@@ -13,8 +13,9 @@ recording credentials, account recovery codes, or private server addresses.
 - DNS and domain registration: Namecheap.
 - Search: Algolia. The browser search and protected Ghost synchronization endpoint
   remain inert until their credentials are configured.
-- Optional analytics: Google Analytics is loaded only after consent. Vercel
-  Analytics is referenced by the client but is not currently enabled for the project.
+- Analytics: cookieless Vercel Web Analytics provides aggregate visitors and page
+  views without query strings or URL fragments. Google Analytics loads only after
+  consent.
 
 ## Required environment variables
 

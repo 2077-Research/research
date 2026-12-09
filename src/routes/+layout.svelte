@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { inject } from '@vercel/analytics';
 	import Footer from '#lib/components/ui/Footer.svelte';
 	import Nav from '#lib/components/ui/Nav.svelte';
 	import CookieConsent from '#lib/components/ui/CookieConsent.svelte';
@@ -6,6 +7,16 @@
 	import '../app.css';
 
 	const { children } = $props();
+
+	inject({
+		mode: import.meta.env.DEV ? 'development' : 'production',
+		beforeSend(event) {
+			const url = new URL(event.url);
+			url.search = '';
+			url.hash = '';
+			return { ...event, url: url.toString() };
+		}
+	});
 </script>
 
 <svelte:head>

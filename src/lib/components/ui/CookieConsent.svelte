@@ -29,12 +29,6 @@
 		script.async = true;
 		script.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`;
 		document.head.appendChild(script);
-
-		const vercelAnalytics = document.createElement('script');
-		vercelAnalytics.id = 'vercel-analytics';
-		vercelAnalytics.defer = true;
-		vercelAnalytics.src = '/_vercel/insights/script.js';
-		document.head.appendChild(vercelAnalytics);
 	}
 
 	function saveConsent(value: Consent) {
@@ -71,7 +65,7 @@
 		<button
 			type="button"
 			class="absolute right-3 top-3 flex size-8 items-center justify-center rounded-md text-xl text-neutral-20 hover:bg-white/10 hover:text-white focus:outline-none focus:ring-2 focus:ring-white"
-			aria-label="Close privacy choices and reject analytics"
+			aria-label="Close privacy choices and reject optional analytics"
 			title="Close"
 			onclick={() => saveConsent('rejected')}
 		>
@@ -81,7 +75,8 @@
 			<h2 id="cookie-consent-title" class="font-ibm text-lg font-semibold">Your privacy choices</h2>
 			<p class="mt-2 max-w-xl text-sm leading-6 text-neutral-20">
 				We use necessary browser storage to operate the site. With your permission, we also use
-				Google Analytics and Vercel Analytics to understand site usage. Read our
+				Google Analytics to understand site usage. We separately use cookieless, aggregated Vercel
+				Web Analytics for basic visitor and page-view counts. Read our
 				<a class="underline underline-offset-4" href="/privacy-notice">privacy notice</a>.
 			</p>
 		</div>
@@ -89,7 +84,7 @@
 			<button
 				type="button"
 				class="rounded-md border border-neutral-40 px-4 py-2 text-sm hover:bg-neutral-80 focus:outline-none focus:ring-2 focus:ring-white"
-				onclick={() => saveConsent('rejected')}>Reject analytics</button
+				onclick={() => saveConsent('rejected')}>Reject optional analytics</button
 			>
 			<button
 				type="button"

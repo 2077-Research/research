@@ -15,7 +15,12 @@
 			'Search terms and associated technical data',
 			'Your request and our legitimate interests'
 		],
-		['Measure and improve readership', 'Analytics data', 'Your consent'],
+		[
+			'Measure basic readership with cookieless aggregate counts',
+			'Anonymous Vercel Web Analytics data',
+			'Legitimate interests in understanding and improving the publication'
+		],
+		['Measure readership with Google Analytics', 'Google Analytics data', 'Your consent'],
 		[
 			'Meet legal obligations and protect legal rights',
 			'Relevant records',
@@ -24,7 +29,7 @@
 	];
 
 	const services = [
-		['Vercel', 'website hosting and consent-based web analytics'],
+		['Vercel', 'website hosting and cookieless, aggregated web analytics'],
 		['Google Analytics', 'consent-based audience measurement'],
 		['Ghost', 'publication content management and delivery'],
 		['Algolia', 'site search when the search service is configured'],
@@ -45,7 +50,7 @@
 
 <article class="container flex max-w-screen-lg flex-col gap-10 pb-24 pt-32 md:pb-40">
 	<header>
-		<p class="font-mono text-sm uppercase text-neutral-40">Last updated 10 November 2026</p>
+		<p class="font-mono text-sm uppercase text-neutral-40">Last updated 9 December 2026</p>
 		<h1 class="mt-3 text-4xl font-bold md:text-5xl">Privacy and Cookie Notice</h1>
 		<p class="mt-5 max-w-3xl leading-7 text-neutral-20">
 			This notice explains how the operator of 2077 Research ("2077 Research", "we", "us") processes
@@ -72,8 +77,13 @@
 				is configured and you use it.
 			</li>
 			<li>
-				<strong class="text-white">Analytics data:</strong> pages viewed, approximate location, referrer,
-				device, browser, and interaction information, but only after you accept analytics.
+				<strong class="text-white">Aggregate readership data:</strong> Vercel Web Analytics records cookieless
+				page views and produces a request-derived daily visitor hash that Vercel says is discarded after
+				24 hours. Query strings and URL fragments are removed before collection.
+			</li>
+			<li>
+				<strong class="text-white">Optional Google Analytics data:</strong> pages viewed, approximate
+				location, referrer, device, browser, and interaction information, but only after you accept analytics.
 			</li>
 		</ul>
 	</section>
@@ -118,9 +128,9 @@
 	<section>
 		<h2 class="text-2xl font-semibold">Cookies and browser storage</h2>
 		<p class="mt-4 leading-7 text-neutral-20">
-			Necessary storage is used without analytics consent. Google Analytics and Vercel Analytics
-			load only after you select “Accept analytics”. You can change that decision at any time using
-			“Cookie settings” in the footer.
+			Necessary storage and cookieless Vercel Web Analytics are used without analytics-cookie
+			consent. Google Analytics loads only after you select “Accept analytics”. You can change that
+			decision at any time using “Cookie settings” in the footer.
 		</p>
 		<div class="mt-4 overflow-x-auto">
 			<table class="w-full min-w-[680px] border-collapse text-left text-sm leading-6">
