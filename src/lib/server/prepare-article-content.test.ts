@@ -103,4 +103,14 @@ describe('prepareArticleContent', () => {
 		expect(result.content).not.toContain('decoding="later"');
 		expect(result.content).not.toContain('fetchpriority="urgent"');
 	});
+
+	it('lets the browser progressively schedule article body images', () => {
+		const result = prepareArticleContent(`
+			<img src="https://example.com/first.png">
+			<img src="https://example.com/second.png">
+		`);
+
+		expect(result.content.match(/loading="lazy"/g)).toHaveLength(2);
+		expect(result.content.match(/decoding="async"/g)).toHaveLength(2);
+	});
 });

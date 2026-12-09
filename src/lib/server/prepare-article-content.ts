@@ -227,8 +227,10 @@ export function prepareArticleContent(html: string) {
 	}
 
 	function visit(node: HtmlNode, shareableAncestor = false) {
-		if (node.tagName === 'img' && shouldPreserveImageColors(node)) {
-			setAttribute(node, 'data-theme-image', 'natural');
+		if (node.tagName === 'img') {
+			if (!attribute(node, 'loading')) setAttribute(node, 'loading', 'lazy');
+			if (!attribute(node, 'decoding')) setAttribute(node, 'decoding', 'async');
+			if (shouldPreserveImageColors(node)) setAttribute(node, 'data-theme-image', 'natural');
 		}
 
 		const rawId = attribute(node, 'id');
