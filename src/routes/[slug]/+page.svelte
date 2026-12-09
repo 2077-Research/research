@@ -968,7 +968,8 @@
 	}
 
 	:global(#content-container .block-permalink::before) {
-		content: '#';
+		content: '🔗';
+		font-size: 0.75rem;
 	}
 
 	:global(#content-container .shareable-block:hover > .block-permalink),
