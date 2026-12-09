@@ -27,7 +27,7 @@ test('privacy notice can be closed and stays closed', async ({ page }) => {
 	expect(await page.evaluate(() => localStorage.getItem('2077-cookie-consent'))).toBe('rejected');
 });
 
-test('article survives repeat navigation and exposes a collapsible table of contents', async ({
+test('article survives repeat navigation and exposes a revealable table of contents', async ({
 	page
 }) => {
 	const articlePath = '/block-stm_vs_sealevel';
@@ -42,11 +42,13 @@ test('article survives repeat navigation and exposes a collapsible table of cont
 	await expect(page.locator('#article-page article')).toBeVisible();
 	await expect(page.locator('#content-container')).not.toBeEmpty();
 
-	const toc = page.locator('aside[aria-label="Table of contents"] details');
+	const toc = page.locator('aside[aria-label="Table of contents"]');
 	await expect(toc).toBeVisible();
 	await expect(toc.locator('a').first()).toHaveAttribute('href', /^#/);
-	await toc.locator('summary').click();
-	await expect(toc).not.toHaveAttribute('open', '');
+	const firstLabel = toc.locator('.toc-label').first();
+	await expect(firstLabel).toHaveCSS('opacity', '0');
+	await toc.hover();
+	await expect(firstLabel).toHaveCSS('opacity', '1');
 });
 
 test('interactive controls have accessible names', async ({ page }) => {
