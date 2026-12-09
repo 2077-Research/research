@@ -104,8 +104,8 @@ test('article survives repeat navigation and exposes a revealable table of conte
 			.evaluate((panel) => getComputedStyle(panel).borderTopColor)
 	).not.toBe('rgba(0, 0, 0, 0)');
 
-	const quickThemeToggle = tools.getByRole('button', { name: 'Switch to light mode' });
-	await quickThemeToggle.click();
+	const navThemeToggle = page.getByRole('button', { name: 'Switch to light mode' });
+	await navThemeToggle.click();
 	expect(await page.locator('html').getAttribute('data-reading-theme')).toBe('white');
 	await expect(page.locator('#article-page')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
 	await expect(page.locator('#content-container code:not(pre > code)').first()).toHaveCSS(
@@ -127,7 +127,7 @@ test('article survives repeat navigation and exposes a revealable table of conte
 		'background-color',
 		'rgba(255, 255, 255, 0.94)'
 	);
-	await tools.getByRole('button', { name: 'Switch to dark mode' }).click();
+	await page.getByRole('button', { name: 'Switch to dark mode' }).click();
 	expect(await page.locator('html').getAttribute('data-reading-theme')).toBe('default');
 
 	const customize = tools.getByRole('button', { name: 'Customize text size, font, and theme' });

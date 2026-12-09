@@ -1,12 +1,9 @@
 <script lang="ts">
 	import HomeDoor from './icons/HomeDoor.svelte';
 	import TextSize from './icons/TextSize.svelte';
-	import Moon from 'lucide-svelte/icons/moon';
 	import Share2 from 'lucide-svelte/icons/share-2';
-	import Sun from 'lucide-svelte/icons/sun';
 
 	import { cn } from '#lib/utils/ui-components';
-	import { onMount } from 'svelte';
 	import type { Snippet } from 'svelte';
 	import ReadingCustomize from './ReadingCustomize.svelte';
 
@@ -14,22 +11,6 @@
 
 	let isOpenCustomizeOpen = $state(false);
 	let isShareOpen = $state(false);
-	let readingTheme = $state('default');
-
-	function applyReadingTheme(theme: 'default' | 'white') {
-		document.documentElement.dataset.readingTheme = theme;
-		localStorage.setItem('2077-reading-theme', theme);
-		window.dispatchEvent(new CustomEvent('2077:reading-theme', { detail: theme }));
-	}
-
-	onMount(() => {
-		readingTheme = document.documentElement.dataset.readingTheme === 'white' ? 'white' : 'default';
-		const syncTheme = (event: Event) => {
-			readingTheme = (event as CustomEvent<string>).detail;
-		};
-		window.addEventListener('2077:reading-theme', syncTheme);
-		return () => window.removeEventListener('2077:reading-theme', syncTheme);
-	});
 </script>
 
 <nav
@@ -83,21 +64,6 @@
 			/>
 		</div>
 	</div>
-
-	<button
-		type="button"
-		class="block hover:text-white transition"
-		onclick={() => applyReadingTheme(readingTheme === 'white' ? 'default' : 'white')}
-		aria-label={readingTheme === 'white' ? 'Switch to dark mode' : 'Switch to light mode'}
-		aria-pressed={readingTheme === 'white'}
-		title={readingTheme === 'white' ? 'Dark mode' : 'Light mode'}
-	>
-		{#if readingTheme === 'white'}
-			<Moon size={20} strokeWidth={1.8} />
-		{:else}
-			<Sun size={20} strokeWidth={1.8} />
-		{/if}
-	</button>
 
 	<div class="relative">
 		<button
