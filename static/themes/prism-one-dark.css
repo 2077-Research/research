@@ -248,6 +248,13 @@
  .token.namespace {
      opacity: 0.8;
  }
+
+/* Keep comments readable against One Dark's code background. */
+html:not([data-reading-theme="white"]) #content-container .token.comment,
+html:not([data-reading-theme="white"]) #content-container .token.prolog,
+html:not([data-reading-theme="white"]) #content-container .token.cdata {
+    color: #9aa3b2 !important;
+}
  
  /* Plugin overrides */
  /* Selectors should have higher specificity than those in the plugins' default stylesheets */

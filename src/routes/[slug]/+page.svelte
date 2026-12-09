@@ -900,8 +900,12 @@
 	:global(#content-container .block-permalink) {
 		position: absolute;
 		top: 0;
-		left: -1.5rem;
-		width: 1.25rem;
+		left: -1.75rem;
+		display: inline-flex;
+		width: 1.5rem;
+		height: 1.5rem;
+		align-items: center;
+		justify-content: center;
 		color: #737373;
 		text-align: center;
 		text-decoration: none;
@@ -934,7 +938,7 @@
 
 	@media (max-width: 767px) {
 		:global(#content-container .block-permalink) {
-			left: -1.1rem;
+			left: -1.35rem;
 			opacity: 0.6;
 		}
 	}
