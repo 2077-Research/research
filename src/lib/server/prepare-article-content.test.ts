@@ -76,4 +76,17 @@ describe('prepareArticleContent', () => {
 		expect(result.content).toContain('role="doc-backlink"');
 		expect(result.content).toContain('aria-label="Return to footnote reference"');
 	});
+
+	it('keeps photographs and explicitly marked memes in their natural colors', () => {
+		const result = prepareArticleContent(`
+			<img src="https://example.com/chart.png" alt="Benchmark chart">
+			<img src="https://example.com/meme.jpg" alt="">
+			<img src="https://example.com/reaction.webp" alt="A protocol meme">
+			<img src="https://example.com/screenshot.png" class="no-theme-invert">
+		`);
+
+		expect(result.content).toContain('src="https://example.com/chart.png" alt="Benchmark chart"');
+		expect(result.content).not.toContain('chart.png" alt="Benchmark chart" data-theme-image');
+		expect(result.content.match(/data-theme-image="natural"/g)).toHaveLength(3);
+	});
 });

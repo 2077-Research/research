@@ -104,6 +104,17 @@ function setAttribute(node: HtmlNode, name: string, value: string) {
 	else node.attrs.push({ name, value });
 }
 
+function shouldPreserveImageColors(node: HtmlNode) {
+	const src = attribute(node, 'src') ?? '';
+	const metadata = `${attribute(node, 'alt') ?? ''} ${attribute(node, 'title') ?? ''}`;
+	const classNames = (attribute(node, 'class') ?? '').split(/\s+/);
+	return (
+		/\.(?:jpe?g|gif)(?:[?#]|$)/i.test(src) ||
+		/\b(?:meme|photo|photograph)\b/i.test(metadata) ||
+		classNames.includes('no-theme-invert')
+	);
+}
+
 function hasSafeUrl(value: string, attributeName: string) {
 	const compact = [...value.trim()]
 		.filter((character) => {
@@ -208,6 +219,10 @@ export function prepareArticleContent(html: string) {
 	}
 
 	function visit(node: HtmlNode, shareableAncestor = false) {
+		if (node.tagName === 'img' && shouldPreserveImageColors(node)) {
+			setAttribute(node, 'data-theme-image', 'natural');
+		}
+
 		const rawId = attribute(node, 'id');
 		if (rawId?.includes('%')) {
 			setAttribute(node, 'id', normalizeFragmentId(rawId, textContent(node)));
