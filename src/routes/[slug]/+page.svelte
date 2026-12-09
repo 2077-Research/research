@@ -850,7 +850,7 @@
 			</div>
 		{/if}
 
-		<div class="article-sidebar relative max-md:hidden w-1/5 shrink-0">
+		<div class="article-sidebar absolute inset-y-0 right-0 max-md:hidden w-1/5">
 			<div class="sticky top-28 flex flex-col items-end gap-4">
 				<ArticleStickyBar shareOptions={shareButtons} />
 				{#if !isReadingMode}

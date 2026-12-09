@@ -51,8 +51,13 @@ test('article survives repeat navigation and exposes a revealable table of conte
 	).toHaveClass(/lucide-share-2/);
 	const tocBox = await toc.boundingBox();
 	const toolsBox = await tools.boundingBox();
+	const contentBox = await page.locator('#content-container').boundingBox();
+	const viewportCenter = (page.viewportSize()?.width ?? 0) / 2;
 	expect(tocBox?.x).toBeGreaterThan((page.viewportSize()?.width ?? 0) / 2);
 	expect(tocBox?.y).toBeGreaterThan((toolsBox?.y ?? 0) + (toolsBox?.height ?? 0));
+	expect(
+		Math.abs((contentBox?.x ?? 0) + (contentBox?.width ?? 0) / 2 - viewportCenter)
+	).toBeLessThan(2);
 	await expect(toc.locator('a').first()).toHaveAttribute('href', /^#/);
 	const firstLabel = toc.locator('.toc-label').first();
 	await expect(firstLabel).toHaveCSS('opacity', '0');
