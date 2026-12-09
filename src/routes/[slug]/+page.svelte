@@ -22,20 +22,6 @@
 	import ArrowLeft from 'lucide-svelte/icons/arrow-left';
 	import BrainCog from 'lucide-svelte/icons/brain-cog';
 	import XIcon from 'lucide-svelte/icons/x';
-	import Prism from 'prismjs';
-	import 'prismjs/plugins/toolbar/prism-toolbar';
-	import 'prismjs/plugins/show-language/prism-show-language';
-	import 'prismjs/plugins/copy-to-clipboard/prism-copy-to-clipboard';
-	import 'prismjs/components/prism-c';
-	import 'prismjs/components/prism-javascript';
-	import 'prismjs/components/prism-json';
-	import 'prismjs/components/prism-latex';
-	import 'prismjs/components/prism-markup';
-	import 'prismjs/components/prism-python';
-	import 'prismjs/components/prism-rust';
-	import 'prismjs/components/prism-solidity';
-	import 'prismjs/components/prism-sql';
-	import 'prismjs/components/prism-typescript';
 	import { onMount, tick } from 'svelte';
 	import type { PageData } from './$types';
 
@@ -49,6 +35,8 @@
 
 	let closeTimeout: ReturnType<typeof setTimeout>;
 	let prismStyles: Promise<void> | undefined;
+	type PrismApi = typeof import('prismjs');
+	let prism: Promise<PrismApi> | undefined;
 
 	const { data } = $props<{ data: PageData }>();
 	const article = $derived(data.article ?? error(404, 'Article not found'));
@@ -139,6 +127,29 @@
 		return prismStyles;
 	}
 
+	function loadPrism() {
+		prism ??= import('prismjs').then(async (module) => {
+			const Prism = (module as unknown as { default: PrismApi }).default;
+			await Promise.all([
+				import('prismjs/plugins/toolbar/prism-toolbar'),
+				import('prismjs/plugins/show-language/prism-show-language'),
+				import('prismjs/plugins/copy-to-clipboard/prism-copy-to-clipboard'),
+				import('prismjs/components/prism-c'),
+				import('prismjs/components/prism-javascript'),
+				import('prismjs/components/prism-json'),
+				import('prismjs/components/prism-latex'),
+				import('prismjs/components/prism-markup'),
+				import('prismjs/components/prism-python'),
+				import('prismjs/components/prism-rust'),
+				import('prismjs/components/prism-solidity'),
+				import('prismjs/components/prism-sql'),
+				import('prismjs/components/prism-typescript')
+			]);
+			return Prism;
+		});
+		return prism;
+	}
+
 	async function highlightCodeBlocks() {
 		if (contentState !== 'ready') return;
 
@@ -147,7 +158,7 @@
 			if (codeElements.length === 0) {
 				return;
 			}
-			await loadPrismStyles();
+			const [, Prism] = await Promise.all([loadPrismStyles(), loadPrism()]);
 
 			requestAnimationFrame(() => {
 				Prism.highlightAll();
