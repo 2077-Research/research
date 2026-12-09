@@ -30,15 +30,17 @@ test('privacy notice can be closed and stays closed', async ({ page }) => {
 test('article survives repeat navigation and exposes a revealable table of contents', async ({
 	page
 }) => {
+	test.setTimeout(90_000);
+	await page.addInitScript(() => localStorage.setItem('2077-cookie-consent', 'rejected'));
 	const articlePath = '/block-stm_vs_sealevel';
 	for (let visit = 0; visit < 2; visit += 1) {
-		const response = await page.goto(articlePath);
+		const response = await page.goto(articlePath, { waitUntil: 'domcontentloaded' });
 		expect(response?.status()).toBe(200);
 		await expect(page.locator('#article-page article')).toBeVisible();
 		await expect(page.locator('#content-container')).not.toBeEmpty();
 	}
 
-	await page.reload();
+	await page.reload({ waitUntil: 'domcontentloaded' });
 	await expect(page.locator('#article-page article')).toBeVisible();
 	await expect(page.locator('#content-container')).not.toBeEmpty();
 
@@ -70,8 +72,24 @@ test('article survives repeat navigation and exposes a revealable table of conte
 		.locator('.toc-link')
 		.evaluateAll((links) => links.slice(0, 2).map((link) => link.getBoundingClientRect().top));
 	expect(firstTwoTops[1] - firstTwoTops[0]).toBeLessThanOrEqual(8);
+	const collapsedPanelBox = await toc.locator('.desktop-toc-panel').boundingBox();
 	await toc.hover();
 	await expect(firstLabel).toHaveCSS('opacity', '1');
+	const expandedPanelBox = await toc.locator('.desktop-toc-panel').boundingBox();
+	expect((collapsedPanelBox?.y ?? 0) - (expandedPanelBox?.y ?? 0)).toBeGreaterThanOrEqual(10);
+	expect(expandedPanelBox?.width).toBeGreaterThan(collapsedPanelBox?.width ?? 0);
+
+	const customize = tools.getByRole('button', { name: 'Customize text size, font, and theme' });
+	await customize.click();
+	await page.getByRole('button', { name: 'Use light reading theme' }).click();
+	expect(await page.locator('html').getAttribute('data-reading-theme')).toBe('white');
+	await expect(page.locator('#article-page')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+	expect(await page.evaluate(() => localStorage.getItem('2077-reading-theme'))).toBe('white');
+
+	await page.reload({ waitUntil: 'domcontentloaded' });
+	await expect(page.locator('#article-page article')).toBeVisible();
+	await expect(page.locator('#content-container')).not.toBeEmpty();
+	expect(await page.locator('html').getAttribute('data-reading-theme')).toBe('white');
 });
 
 test('interactive controls have accessible names', async ({ page }) => {
