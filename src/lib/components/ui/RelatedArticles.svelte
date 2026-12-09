@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { fetchGhostArticles } from '#lib/services/ghost.service';
 	import { getArticles, setArticles } from '#lib/stores/articles.svelte';
 	import type { ArticleMetadata } from '#lib/types/article';
 	import { onMount } from 'svelte';
@@ -16,6 +15,7 @@
 	} = $props();
 
 	let relatedArticles: ArticleMetadata[] = $state([]);
+	let container: HTMLDivElement;
 
 	const getRelatedArticles = (articles: ArticleMetadata[]): ArticleMetadata[] => {
 		const sameCategory = articles.filter((article) =>
@@ -54,19 +54,36 @@
 				: getRelatedArticles(getArticles());
 	});
 
-	onMount(async () => {
-		if (relatedArticles.length === 0 && !relatedArticlesFromApi.length) {
+	onMount(() => {
+		if (relatedArticles.length > 0 || relatedArticlesFromApi.length) return;
+
+		const load = async () => {
 			try {
-				const articles = await fetchGhostArticles();
-				setArticles(articles);
+				const { fetchGhostArticles } = await import('#lib/services/ghost.service');
+				setArticles(await fetchGhostArticles());
 			} catch (error) {
 				console.error('Failed to fetch articles:', error);
 			}
+		};
+		if (!('IntersectionObserver' in window)) {
+			void load();
+			return;
 		}
+
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (!entry.isIntersecting) return;
+				observer.disconnect();
+				void load();
+			},
+			{ rootMargin: '400px' }
+		);
+		observer.observe(container);
+		return () => observer.disconnect();
 	});
 </script>
 
-<div class="flex flex-col">
+<div bind:this={container} class="flex flex-col">
 	<h2 class="text-3xl md:text-[32px] font-bold leading-9 mb-6 md:mb-12 font-powerGroteskBold">
 		Related
 	</h2>
