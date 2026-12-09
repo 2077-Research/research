@@ -223,9 +223,28 @@
 	}
 
 	const readingTime = $derived(`${article.min_read ?? 0} min read`);
+	const footnoteReturnPositions = new Map<string, number>();
 
 	function handleArticleClick(event: MouseEvent) {
 		const target = event.target instanceof Element ? event.target : null;
+		const footnoteReference = target?.closest<HTMLAnchorElement>('a[role="doc-noteref"]');
+		if (footnoteReference?.id) {
+			footnoteReturnPositions.set(footnoteReference.id, footnoteReference.getBoundingClientRect().top);
+			return;
+		}
+
+		const footnoteBacklink = target?.closest<HTMLAnchorElement>('a[role="doc-backlink"]');
+		const returnId = footnoteBacklink?.hash.slice(1);
+		const returnTop = returnId ? footnoteReturnPositions.get(returnId) : undefined;
+		const returnTarget = returnId ? document.getElementById(returnId) : null;
+		if (footnoteBacklink && returnTop !== undefined && returnTarget) {
+			event.preventDefault();
+			window.history.replaceState(window.history.state, '', footnoteBacklink.hash);
+			window.scrollBy({ top: returnTarget.getBoundingClientRect().top - returnTop });
+			returnTarget.focus({ preventScroll: true });
+			return;
+		}
+
 		const permalink = target?.closest<HTMLAnchorElement>('a.block-permalink');
 		if (!permalink) return;
 
