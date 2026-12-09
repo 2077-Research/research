@@ -108,7 +108,7 @@
 
 	:root[data-reading-theme='white'] #content-container div.code-toolbar {
 		border-color: rgb(31 35 40 / 14%);
-		background: #f6f8fa;
+		background: #f6f8fa !important;
 		box-shadow: 0 16px 40px rgb(31 35 40 / 12%);
 	}
 
@@ -119,20 +119,20 @@
 
 	:root[data-reading-theme='white'] #content-container div.code-toolbar > pre,
 	:root[data-reading-theme='white'] #content-container div.code-toolbar > pre > code {
-		background: transparent;
-		color: #24292f;
-		text-shadow: none;
+		background: transparent !important;
+		color: #24292f !important;
+		text-shadow: none !important;
 	}
 
 	:root[data-reading-theme='white'] #content-container .token.comment,
 	:root[data-reading-theme='white'] #content-container .token.prolog,
 	:root[data-reading-theme='white'] #content-container .token.cdata {
-		color: #6e7781;
+		color: #6e7781 !important;
 	}
 
 	:root[data-reading-theme='white'] #content-container .token.punctuation,
 	:root[data-reading-theme='white'] #content-container .token.entity {
-		color: #57606a;
+		color: #57606a !important;
 	}
 
 	:root[data-reading-theme='white'] #content-container .token.attr-name,
@@ -141,11 +141,11 @@
 	:root[data-reading-theme='white'] #content-container .token.constant,
 	:root[data-reading-theme='white'] #content-container .token.number,
 	:root[data-reading-theme='white'] #content-container .token.atrule {
-		color: #953800;
+		color: #953800 !important;
 	}
 
 	:root[data-reading-theme='white'] #content-container .token.keyword {
-		color: #8250df;
+		color: #8250df !important;
 	}
 
 	:root[data-reading-theme='white'] #content-container .token.property,
@@ -153,7 +153,7 @@
 	:root[data-reading-theme='white'] #content-container .token.symbol,
 	:root[data-reading-theme='white'] #content-container .token.deleted,
 	:root[data-reading-theme='white'] #content-container .token.important {
-		color: #cf222e;
+		color: #cf222e !important;
 	}
 
 	:root[data-reading-theme='white'] #content-container .token.selector,
@@ -163,19 +163,19 @@
 	:root[data-reading-theme='white'] #content-container .token.inserted,
 	:root[data-reading-theme='white'] #content-container .token.regex,
 	:root[data-reading-theme='white'] #content-container .token.attr-value {
-		color: #116329;
+		color: #116329 !important;
 	}
 
 	:root[data-reading-theme='white'] #content-container .token.variable,
 	:root[data-reading-theme='white'] #content-container .token.operator,
 	:root[data-reading-theme='white'] #content-container .token.function {
-		color: #0550ae;
+		color: #0550ae !important;
 	}
 
 	:root[data-reading-theme='white'] #content-container .copy-to-clipboard-button {
-		border-color: rgb(31 35 40 / 16%);
-		background: #ffffff;
-		color: #57606a;
+		border-color: rgb(31 35 40 / 16%) !important;
+		background: #ffffff !important;
+		color: #57606a !important;
 	}
 
 	:root[data-reading-theme='grey'] #article-page {
