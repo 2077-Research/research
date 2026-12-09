@@ -77,6 +77,20 @@ describe('prepareArticleContent', () => {
 		expect(result.content).toContain('aria-label="Return to footnote reference"');
 	});
 
+	it('reconstructs footnote targets stripped by Ghost HTML conversion', () => {
+		const result = prepareArticleContent(`
+			<p>Research note<a href="#fn1"><sup>1</sup></a>.</p>
+			<h2 id="footnotes">Footnotes</h2><hr><ol>
+				<li>The note. <a href="#fnref1">↩</a></li>
+			</ol>
+		`);
+
+		expect(result.content).toContain('href="#fn1" id="fnref1" role="doc-noteref"');
+		expect(result.content).toContain('<li id="fn1"');
+		expect(result.content).toContain('role="doc-footnote"');
+		expect(result.content).toContain('href="#fnref1" role="doc-backlink"');
+	});
+
 	it('keeps photographs and explicitly marked memes in their natural colors', () => {
 		const result = prepareArticleContent(`
 			<img src="https://example.com/chart.png" alt="Benchmark chart">

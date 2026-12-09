@@ -107,6 +107,16 @@ function setAttribute(node: HtmlNode, name: string, value: string) {
 	else node.attrs.push({ name, value });
 }
 
+function footnoteBacklinkTarget(node: HtmlNode): string | undefined {
+	for (const child of node.childNodes ?? []) {
+		const target =
+			child.tagName === 'a' ? attribute(child, 'href')?.match(/^#fnref(\d+)$/)?.[1] : undefined;
+		if (target) return target;
+		const nestedTarget = footnoteBacklinkTarget(child);
+		if (nestedTarget) return nestedTarget;
+	}
+}
+
 function shouldPreserveImageColors(node: HtmlNode) {
 	const src = attribute(node, 'src') ?? '';
 	const metadata = `${attribute(node, 'alt') ?? ''} ${attribute(node, 'title') ?? ''}`;
@@ -242,11 +252,30 @@ export function prepareArticleContent(html: string) {
 			setAttribute(node, 'href', `#${normalizeFragmentId(rawHref.slice(1), rawHref.slice(1))}`);
 		}
 
+		if (node.tagName === 'li' && !attribute(node, 'id')) {
+			const target = footnoteBacklinkTarget(node);
+			if (target) setAttribute(node, 'id', `fn${target}`);
+		}
+
 		const classNames = (attribute(node, 'class') ?? '').split(/\s+/);
+		const footnoteTarget = attribute(node, 'href')?.match(/^#fn(\d+)$/)?.[1];
+		const footnoteReturnTarget = attribute(node, 'href')?.match(/^#fnref(\d+)$/)?.[1];
+		if (node.tagName === 'a' && footnoteTarget && !attribute(node, 'id')) {
+			setAttribute(node, 'id', `fnref${footnoteTarget}`);
+		}
+		if (
+			node.tagName === 'a' &&
+			footnoteReturnTarget &&
+			node.parentNode?.tagName === 'li' &&
+			!attribute(node.parentNode, 'id')
+		) {
+			setAttribute(node.parentNode, 'id', `fn${footnoteReturnTarget}`);
+		}
 		const isFootnoteReference =
 			node.tagName === 'a' &&
 			(classNames.includes('footnote-ref') ||
-				(attribute(node, 'href')?.startsWith('#fn') && node.parentNode?.tagName === 'sup'));
+				(attribute(node, 'href')?.startsWith('#fn') &&
+					!attribute(node, 'href')?.startsWith('#fnref')));
 		const isFootnoteBacklink =
 			node.tagName === 'a' &&
 			(classNames.includes('footnote-backref') || attribute(node, 'href')?.startsWith('#fnref'));
@@ -258,7 +287,7 @@ export function prepareArticleContent(html: string) {
 		}
 		if (
 			(node.tagName === 'li' || node.tagName === 'aside') &&
-			/^fn[:_-]/.test(attribute(node, 'id') ?? '')
+			/^fn(?::|_|-|\d)/.test(attribute(node, 'id') ?? '')
 		) {
 			setAttribute(node, 'role', 'doc-footnote');
 		}
