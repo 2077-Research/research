@@ -1,7 +1,7 @@
 <script lang="ts">
 	import HomeDoor from './icons/HomeDoor.svelte';
-	import ShareArrow from './icons/ShareArrow.svelte';
 	import TextSize from './icons/TextSize.svelte';
+	import Share2 from 'lucide-svelte/icons/share-2';
 
 	import { cn } from '#lib/utils/ui-components';
 	import type { Snippet } from 'svelte';
@@ -13,7 +13,8 @@
 	let isShareOpen = $state(false);
 </script>
 
-<div
+<nav
+	aria-label="Article tools"
 	class="w-12 p-3 rounded-2xl border border-[#333] bg-[#19191b] flex items-center flex-col gap-5 text-neutral-60"
 >
 	<a
@@ -72,7 +73,7 @@
 			aria-expanded={isShareOpen}
 			onclick={() => (isShareOpen = !isShareOpen)}
 		>
-			<ShareArrow />
+			<Share2 size={20} strokeWidth={1.8} />
 		</button>
 
 		{#if isShareOpen}
@@ -83,4 +84,4 @@
 			</div>
 		{/if}
 	</div>
-</div>
+</nav>

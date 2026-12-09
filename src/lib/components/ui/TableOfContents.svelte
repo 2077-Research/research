@@ -9,10 +9,20 @@
 	const flattenIds = (items: TableOfContentsItem[]): string[] =>
 		items.flatMap(({ id, children }) => [id, ...flattenIds(children)]);
 
-	const { tableOfContents } = $props<{ tableOfContents: TableOfContentsItem[] }>();
+	const {
+		tableOfContents,
+		variant = 'both',
+		side = 'left'
+	} = $props<{
+		tableOfContents: TableOfContentsItem[];
+		variant?: 'desktop' | 'mobile' | 'both';
+		side?: 'left' | 'right';
+	}>();
 	let activeId = $state('');
 
 	onMount(() => {
+		if (variant === 'mobile') return;
+
 		const headings = flattenIds(tableOfContents)
 			.map((id) => document.getElementById(id))
 			.filter((heading): heading is HTMLElement => heading !== null);
@@ -54,9 +64,10 @@
 	</ul>
 {/snippet}
 
-{#if tableOfContents.length > 0}
+{#if tableOfContents.length > 0 && variant !== 'mobile'}
 	<aside
-		class="desktop-toc hidden lg:block w-1/5 sticky top-24 self-start max-h-[calc(100vh-6rem)] overflow-y-auto font-hubot uppercase pb-6"
+		class="desktop-toc hidden lg:block w-full self-start max-h-[calc(100vh-17rem)] overflow-y-auto font-hubot uppercase pb-6"
+		class:right-toc={side === 'right'}
 		aria-label="Table of contents"
 	>
 		<div class="toc-panel desktop-toc-panel">
@@ -64,7 +75,9 @@
 			<nav>{@render tocItems(tableOfContents)}</nav>
 		</div>
 	</aside>
+{/if}
 
+{#if tableOfContents.length > 0 && variant !== 'desktop'}
 	<details class="toc-panel lg:hidden sticky top-[80px] z-[999999] mb-4 bg-secondary font-mono">
 		<summary>Table of contents</summary>
 		<nav class="max-h-[calc(100dvh-140px)] overflow-y-auto uppercase">
@@ -80,6 +93,10 @@
 
 	.desktop-toc::-webkit-scrollbar {
 		display: none;
+	}
+
+	.right-toc .desktop-toc-panel {
+		margin-left: auto;
 	}
 
 	.toc-panel {

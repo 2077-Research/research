@@ -43,7 +43,16 @@ test('article survives repeat navigation and exposes a revealable table of conte
 	await expect(page.locator('#content-container')).not.toBeEmpty();
 
 	const toc = page.locator('aside[aria-label="Table of contents"]');
+	const tools = page.getByRole('navigation', { name: 'Article tools' });
 	await expect(toc).toBeVisible();
+	await expect(tools).toBeVisible();
+	await expect(
+		tools.getByRole('button', { name: 'Share this article' }).locator('svg')
+	).toHaveClass(/lucide-share-2/);
+	const tocBox = await toc.boundingBox();
+	const toolsBox = await tools.boundingBox();
+	expect(tocBox?.x).toBeGreaterThan((page.viewportSize()?.width ?? 0) / 2);
+	expect(tocBox?.y).toBeGreaterThan((toolsBox?.y ?? 0) + (toolsBox?.height ?? 0));
 	await expect(toc.locator('a').first()).toHaveAttribute('href', /^#/);
 	const firstLabel = toc.locator('.toc-label').first();
 	await expect(firstLabel).toHaveCSS('opacity', '0');

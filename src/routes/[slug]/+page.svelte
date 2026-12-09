@@ -652,7 +652,7 @@
 	>
 		<!-- Hide TOC in reading mode -->
 		{#if !isReadingMode}
-			<TableOfContents tableOfContents={article.table_of_contents} />
+			<TableOfContents tableOfContents={article.table_of_contents} variant="mobile" />
 			<div id="toc" class="block lg:hidden w-full mx-0"></div>
 		{/if}
 
@@ -850,9 +850,16 @@
 			</div>
 		{/if}
 
-		<div class="relative max-md:hidden">
-			<div class="sticky top-28">
+		<div class="article-sidebar relative max-md:hidden w-1/5 shrink-0">
+			<div class="sticky top-28 flex flex-col items-end gap-4">
 				<ArticleStickyBar shareOptions={shareButtons} />
+				{#if !isReadingMode}
+					<TableOfContents
+						tableOfContents={article.table_of_contents}
+						variant="desktop"
+						side="right"
+					/>
+				{/if}
 			</div>
 		</div>
 	</article>
