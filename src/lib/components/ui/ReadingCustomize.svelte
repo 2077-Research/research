@@ -105,13 +105,13 @@
 		selectedSize = size;
 	};
 
-	const handleThemeChange = (themeId: number, value: string, persist = true) => {
+	const handleThemeChange = (themeId: number, value: string) => {
 		const page = document.getElementById('article-page');
 		if (!page) return;
 
 		document.documentElement.dataset.readingTheme = value;
 		selectedTheme = themeId;
-		if (persist) localStorage.setItem(THEME_STORAGE_KEY, value);
+		localStorage.setItem(THEME_STORAGE_KEY, value);
 		window.dispatchEvent(new CustomEvent('2077:reading-theme', { detail: value }));
 	};
 
@@ -128,7 +128,7 @@
 	onMount(() => {
 		const savedTheme = document.documentElement.dataset.readingTheme;
 		const theme = THEMES.find(({ value }) => value === savedTheme) ?? THEMES[0];
-		handleThemeChange(theme.id, theme.value, false);
+		selectedTheme = theme.id;
 	});
 </script>
 
