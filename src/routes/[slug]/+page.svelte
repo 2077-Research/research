@@ -18,7 +18,7 @@
 	import { downloadPDF } from '#lib/utils/pdf-generator';
 	import { cn } from '#lib/utils/ui-components';
 	import { error } from '@sveltejs/kit';
-	import { FileDown, Link, Link2, Printer, Share, Share2, X } from 'lucide-svelte';
+	import { FileDown, Link, Link2, Printer, Share2, X } from 'lucide-svelte';
 	import ArrowLeft from 'lucide-svelte/icons/arrow-left';
 	import BrainCog from 'lucide-svelte/icons/brain-cog';
 	import XIcon from 'lucide-svelte/icons/x';
@@ -768,87 +768,6 @@
 				</div>
 			{/if}
 		</div>
-
-		{#if !isReadingMode}
-			<div class="max-lg:hidden">
-				<div class="font-mono sticky top-24 space-y-5 text-sm flex-1 pr-10 hidden">
-					<div class="flex items-center gap-4 justify-end">
-						<div
-							class="relative"
-							onmouseenter={handleMouseEnter}
-							onmouseleave={handleMouseLeave}
-							role="menu"
-							tabindex="0"
-						>
-							<button
-								onkeydown={(e) => e.key === 'Escape' && (showShareDropdown = false)}
-								class="flex items-center gap-1 rounded-full hover:text-primary/50 cursor-pointer"
-								aria-label="Share article"
-								aria-expanded={showShareDropdown}
-								aria-haspopup="true"
-								data-share-toggle
-							>
-								<Share class="size-5" />
-								<span class="border-b">Share</span>
-							</button>
-
-							{#if showShareDropdown}
-								<div
-									class="share-dropdown absolute {dropdownPosition === 'bottom'
-										? 'mt-2 top-full'
-										: 'bottom-full mb-2'} 
-						left-0 w-40 bg-backgroundLighter shadow-lg z-50 transition-opacity duration-200 sm:left-auto sm:right-0"
-								>
-									{#each shareOptions as option}
-										{@const IconComponent = option.icon}
-										<a
-											href={option.url}
-											target="_blank"
-											rel="noopener noreferrer"
-											role="menuitem"
-											class="px-4 py-2 hover:bg-white hover:text-black flex items-center gap-2"
-											data-sveltekit-preload-data
-										>
-											<IconComponent />
-											<span class="text-sm">{option.name}</span>
-										</a>
-									{/each}
-									<button
-										onclick={copyShareLink}
-										role="menuitem"
-										class="w-full px-4 py-2 hover:bg-white hover:text-black text-left flex items-center gap-2"
-									>
-										<Link2 class="w-5 h-5" />
-										{#if copySuccess}
-											<span class="text-special-blue text-sm">Link Copied</span>
-										{:else}
-											<span class="text-sm">Copy Link</span>
-										{/if}
-									</button>
-								</div>
-							{/if}
-						</div>
-
-						<button
-							onclick={() => handlePdfDownload(article)}
-							class="flex items-center gap-1 hover:text-primary/50 cursor-pointer disabled:cursor-wait disabled:opacity-50"
-							aria-label="Download as PDF"
-							disabled={isDownloading}
-						>
-							{#if isDownloading}
-								<div
-									class="size-5 border-2 border-current border-t-transparent rounded-full animate-spin"
-									aria-busy="true"
-								></div>
-							{:else}
-								<FileDown class="size-5" />
-							{/if}
-							<span class="border-b">PDF</span>
-						</button>
-					</div>
-				</div>
-			</div>
-		{/if}
 
 		<div class="article-sidebar absolute inset-y-0 right-0 max-md:hidden w-1/5">
 			<div class="sticky top-28 flex flex-col items-end gap-4">
