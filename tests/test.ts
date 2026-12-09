@@ -79,6 +79,22 @@ test('article survives repeat navigation and exposes a revealable table of conte
 	expect((collapsedPanelBox?.y ?? 0) - (expandedPanelBox?.y ?? 0)).toBeGreaterThanOrEqual(10);
 	expect(expandedPanelBox?.width).toBeGreaterThan(collapsedPanelBox?.width ?? 0);
 
+	const quickThemeToggle = tools.getByRole('button', { name: 'Switch to light mode' });
+	await quickThemeToggle.click();
+	expect(await page.locator('html').getAttribute('data-reading-theme')).toBe('white');
+	await expect(page.locator('#article-page')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+	await expect(page.locator('#content-container code:not(pre > code)').first()).toHaveCSS(
+		'background-color',
+		'rgb(232, 237, 242)'
+	);
+	await expect(page.locator('#content-container .code-toolbar').first()).toHaveCSS(
+		'background-color',
+		'rgb(246, 248, 250)'
+	);
+	await expect(page.locator('#content-container img').first()).not.toHaveCSS('filter', 'none');
+	await tools.getByRole('button', { name: 'Switch to dark mode' }).click();
+	expect(await page.locator('html').getAttribute('data-reading-theme')).toBe('default');
+
 	const customize = tools.getByRole('button', { name: 'Customize text size, font, and theme' });
 	await customize.click();
 	await page.getByRole('button', { name: 'Use light reading theme' }).click();

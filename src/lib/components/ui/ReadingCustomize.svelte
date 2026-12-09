@@ -112,7 +112,18 @@
 		document.documentElement.dataset.readingTheme = value;
 		selectedTheme = themeId;
 		if (persist) localStorage.setItem(THEME_STORAGE_KEY, value);
+		window.dispatchEvent(new CustomEvent('2077:reading-theme', { detail: value }));
 	};
+
+	onMount(() => {
+		const syncTheme = (event: Event) => {
+			const value = (event as CustomEvent<string>).detail;
+			const theme = THEMES.find((candidate) => candidate.value === value);
+			if (theme) selectedTheme = theme.id;
+		};
+		window.addEventListener('2077:reading-theme', syncTheme);
+		return () => window.removeEventListener('2077:reading-theme', syncTheme);
+	});
 
 	onMount(() => {
 		const savedTheme = document.documentElement.dataset.readingTheme;
