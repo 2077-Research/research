@@ -18,4 +18,6 @@ The crawl found 102 expired Google Docs image URLs across ten legacy articles. F
 
 Total outstanding: 53 images.
 
+The August 2025 Ghost export and its 1,067-file content archive were also inspected. The affected posts retain these images only as external Google Docs URLs. Similarly named local figures in the archive are separate images already embedded elsewhere in the same articles, so they must not be substituted for the missing assets.
+
 Do not delete or guess replacements. Recover them from an author/source archive, verify that each image belongs at the corresponding position, upload it to Ghost-owned storage, and replace only the exact expired URL. Re-run the production asset crawl after each recovery batch.
