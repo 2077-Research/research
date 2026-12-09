@@ -45,7 +45,7 @@
 			alt=""
 			aria-hidden="true"
 			loading="eager"
-			fetchpriority="high"
+			fetchpriority="low"
 			decoding="async"
 		/>
 		<div
