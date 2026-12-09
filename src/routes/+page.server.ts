@@ -1,7 +1,7 @@
 import { getGhostArticleBySlug } from '#lib/services/article.service';
 import { fetchGhostArticles, fetchGhostArticlesFilters } from '#lib/services/ghost.service';
 
-const FEATURED_ARTICLE_SLUG = 'block-stm_vs_sealevel';
+const FEATURED_ARTICLE_SLUG = 'collision-the-architecture-that-creates-onchain-nasdaq';
 
 export async function load() {
 	try {
