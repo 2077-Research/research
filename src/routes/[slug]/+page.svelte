@@ -489,6 +489,10 @@
 			aria-label="Article sharing"
 		>
 			<button
+				onclick={(event) => {
+					dropdownPosition = getDropdownPosition(event.currentTarget as HTMLElement);
+					showShareDropdown = true;
+				}}
 				onkeydown={(e) => e.key === 'Escape' && (showShareDropdown = false)}
 				class="flex max-md:flex-col-reverse items-center gap-2 md:px-4 hover:text-neutral-20 transition"
 				aria-label="Share article"

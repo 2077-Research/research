@@ -171,7 +171,7 @@ test('article overlays dismiss and remain inside the viewport', async ({ page })
 		.toBeGreaterThanOrEqual(page.viewportSize()?.width ?? 0);
 
 	const share = page.getByRole('button', { name: 'Share article', exact: true });
-	await share.hover();
+	await share.click();
 	const dropdown = page.locator('.share-dropdown');
 	await expect(dropdown).toBeVisible();
 	const box = await dropdown.boundingBox();
