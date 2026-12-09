@@ -34,7 +34,7 @@
 
 <nav
 	aria-label="Article tools"
-	class="w-12 p-3 rounded-2xl border border-[#333] bg-[#19191b] flex items-center flex-col gap-5 text-neutral-60"
+	class="article-tools w-12 p-3 rounded-2xl border border-[#333] bg-[#19191b] flex items-center flex-col gap-5 text-neutral-60 shadow-2xl"
 >
 	<a
 		href="/"
@@ -70,7 +70,7 @@
 
 		<div
 			class={cn(
-				'absolute top-full right-0 w-[400px] p-4 bg-[#19191A] shadow-lg rounded-[8px] border border-neutral-80 opacity-0 -z-[9999999] pointer-events-none transition',
+				'article-customize-panel absolute top-full right-0 w-[400px] p-4 bg-[#19191A] shadow-lg rounded-[8px] border border-neutral-80 opacity-0 -z-[9999999] pointer-events-none transition',
 				isOpenCustomizeOpen && 'z-[999999999] opacity-100 pointer-events-auto'
 			)}
 		>
@@ -119,3 +119,22 @@
 		{/if}
 	</div>
 </nav>
+
+<style>
+	:global(:root[data-reading-theme='white']) .article-tools {
+		border-color: rgb(31 35 40 / 16%);
+		background: rgb(255 255 255 / 0.94);
+		color: #57606a;
+		box-shadow: 0 16px 36px rgb(31 35 40 / 12%);
+		backdrop-filter: blur(12px);
+	}
+
+	:global(:root[data-reading-theme='white']) .article-tools :is(a, button):hover {
+		color: #111827;
+	}
+
+	:global(:root[data-reading-theme='white']) .article-customize-panel {
+		border-color: rgb(31 35 40 / 16%);
+		box-shadow: 0 18px 48px rgb(31 35 40 / 18%);
+	}
+</style>

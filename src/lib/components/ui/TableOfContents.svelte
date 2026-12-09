@@ -135,7 +135,7 @@
 		padding: 0.5rem;
 		border-color: transparent;
 		background: transparent;
-		transform: translateY(0.75rem);
+		transform: translateY(1.5rem);
 		transition:
 			width 180ms ease,
 			transform 180ms ease;
@@ -144,8 +144,9 @@
 	.desktop-toc:hover .desktop-toc-panel,
 	.desktop-toc:focus-within .desktop-toc-panel {
 		width: 100%;
-		border-color: rgb(255 255 255 / 0.1);
-		background: rgb(255 255 255 / 0.025);
+		border-color: color-mix(in srgb, currentColor 18%, transparent);
+		background: color-mix(in srgb, currentColor 3%, transparent);
+		box-shadow: 0 16px 40px color-mix(in srgb, currentColor 9%, transparent);
 		transform: translateY(0);
 	}
 

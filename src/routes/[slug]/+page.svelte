@@ -858,7 +858,7 @@
 
 {@render summaryPanel()}
 
-<ScrollToTopButton className="max-md:top-40" />
+<ScrollToTopButton className="article-scroll-top max-md:top-40" />
 
 <style>
 	:global(#content-container .shareable-block) {

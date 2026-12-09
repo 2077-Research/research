@@ -76,8 +76,13 @@ test('article survives repeat navigation and exposes a revealable table of conte
 	await toc.hover();
 	await expect(firstLabel).toHaveCSS('opacity', '1');
 	const expandedPanelBox = await toc.locator('.desktop-toc-panel').boundingBox();
-	expect((collapsedPanelBox?.y ?? 0) - (expandedPanelBox?.y ?? 0)).toBeGreaterThanOrEqual(10);
+	expect((collapsedPanelBox?.y ?? 0) - (expandedPanelBox?.y ?? 0)).toBeGreaterThanOrEqual(22);
 	expect(expandedPanelBox?.width).toBeGreaterThan(collapsedPanelBox?.width ?? 0);
+	expect(
+		await toc
+			.locator('.desktop-toc-panel')
+			.evaluate((panel) => getComputedStyle(panel).borderTopColor)
+	).not.toBe('rgba(0, 0, 0, 0)');
 
 	const quickThemeToggle = tools.getByRole('button', { name: 'Switch to light mode' });
 	await quickThemeToggle.click();
@@ -92,6 +97,16 @@ test('article survives repeat navigation and exposes a revealable table of conte
 		'rgb(246, 248, 250)'
 	);
 	await expect(page.locator('#content-container img').first()).not.toHaveCSS('filter', 'none');
+	await expect(page.locator('#content-container img').first()).toHaveCSS('border-top-width', '1px');
+	await expect(page.locator('#content-container img[src*="35_pn7auw"]').first()).toHaveCSS(
+		'filter',
+		'none'
+	);
+	await expect(tools).toHaveCSS('background-color', 'rgba(255, 255, 255, 0.94)');
+	await expect(page.locator('.scroll-top-button')).toHaveCSS(
+		'background-color',
+		'rgba(255, 255, 255, 0.94)'
+	);
 	await tools.getByRole('button', { name: 'Switch to dark mode' }).click();
 	expect(await page.locator('html').getAttribute('data-reading-theme')).toBe('default');
 

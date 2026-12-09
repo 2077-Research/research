@@ -28,7 +28,7 @@
 <div class={cn('container flex items-center justify-end')}>
 	<button
 		class={cn(
-			'flex items-center justify-center gap-1 text-2xl group text-[12.667px] size-10 bg-[#19191A] rounded-full text-[#B4B4B4] group fixed bottom-8 md:bottom-11 font-semibold shadow-2xl hover:shadow-hover hover:bg-white border border-[#333] -z-50 transition opacity-0',
+			'scroll-top-button flex items-center justify-center gap-1 text-2xl group text-[12.667px] size-10 bg-[#19191A] rounded-full text-[#B4B4B4] group fixed bottom-8 md:bottom-11 font-semibold shadow-2xl hover:shadow-hover hover:bg-white border border-[#333] -z-50 transition opacity-0',
 			showButton && 'opacity-100 z-[999999]',
 			className
 		)}
@@ -41,3 +41,17 @@
 		/>
 	</button>
 </div>
+
+<style>
+	:global(:root[data-reading-theme='white']) .scroll-top-button.article-scroll-top {
+		border-color: rgb(31 35 40 / 16%);
+		background: rgb(255 255 255 / 0.94);
+		color: #57606a;
+		box-shadow: 0 12px 30px rgb(31 35 40 / 14%);
+	}
+
+	:global(:root[data-reading-theme='white']) .scroll-top-button.article-scroll-top:hover {
+		background: #f6f8fa;
+		color: #111827;
+	}
+</style>
