@@ -47,6 +47,15 @@ test('article survives repeat navigation and exposes a revealable table of conte
 	await expect(toc.locator('a').first()).toHaveAttribute('href', /^#/);
 	const firstLabel = toc.locator('.toc-label').first();
 	await expect(firstLabel).toHaveCSS('opacity', '0');
+	const activeLink = toc.locator('.toc-link[aria-current="location"]');
+	await expect(activeLink).toHaveCount(1);
+	expect(
+		await activeLink.evaluate((link) => getComputedStyle(link, '::before').boxShadow)
+	).not.toBe('none');
+	const firstTwoTops = await toc
+		.locator('.toc-link')
+		.evaluateAll((links) => links.slice(0, 2).map((link) => link.getBoundingClientRect().top));
+	expect(firstTwoTops[1] - firstTwoTops[0]).toBeLessThanOrEqual(8);
 	await toc.hover();
 	await expect(firstLabel).toHaveCSS('opacity', '1');
 });

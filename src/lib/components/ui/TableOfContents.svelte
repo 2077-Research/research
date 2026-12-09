@@ -1,11 +1,36 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+
 	type TableOfContentsItem = {
 		id: string;
 		title: string;
 		children: TableOfContentsItem[];
 	};
+	const flattenIds = (items: TableOfContentsItem[]): string[] =>
+		items.flatMap(({ id, children }) => [id, ...flattenIds(children)]);
 
 	const { tableOfContents } = $props<{ tableOfContents: TableOfContentsItem[] }>();
+	let activeId = $state('');
+
+	onMount(() => {
+		const headings = flattenIds(tableOfContents)
+			.map((id) => document.getElementById(id))
+			.filter((heading): heading is HTMLElement => heading !== null);
+		const updateActiveHeading = () => {
+			activeId =
+				[...headings].reverse().find((heading) => heading.getBoundingClientRect().top <= 160)?.id ??
+				headings[0]?.id ??
+				'';
+		};
+		const observer = new IntersectionObserver(updateActiveHeading, {
+			rootMargin: '-160px 0px -70% 0px'
+		});
+
+		headings.forEach((heading) => observer.observe(heading));
+		updateActiveHeading();
+
+		return () => observer.disconnect();
+	});
 </script>
 
 {#snippet tocItems(items: TableOfContentsItem[], nested = false)}
@@ -15,6 +40,8 @@
 				<a
 					href={`#${item.id}`}
 					class="toc-link block py-1 text-sm font-mono font-medium hover:text-neutral-10 transition-colors"
+					class:active={item.id === activeId}
+					aria-current={item.id === activeId ? 'location' : undefined}
 				>
 					<span class="toc-label">{item.title}</span>
 				</a>
@@ -47,9 +74,12 @@
 {/if}
 
 <style lang="postcss">
-	aside {
-		scrollbar-width: thin;
-		scrollbar-color: var(--neutral-80) transparent;
+	.desktop-toc {
+		scrollbar-width: none;
+	}
+
+	.desktop-toc::-webkit-scrollbar {
+		display: none;
 	}
 
 	.toc-panel {
@@ -83,8 +113,9 @@
 	}
 
 	.desktop-toc-panel {
-		width: 2.75rem;
+		width: 2.25rem;
 		overflow: hidden;
+		padding: 0.5rem;
 		border-color: transparent;
 		background: transparent;
 		transition: width 180ms ease;
@@ -105,6 +136,8 @@
 
 	.desktop-toc-title {
 		@apply whitespace-nowrap font-mono text-sm text-neutral-40;
+		max-height: 0;
+		overflow: hidden;
 	}
 
 	.desktop-toc nav {
@@ -115,6 +148,8 @@
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
+		padding-right: 0;
+		padding-left: 0;
 	}
 
 	.desktop-toc .toc-link::before {
@@ -127,11 +162,39 @@
 		opacity: 0.55;
 	}
 
+	.desktop-toc .toc-link.active::before {
+		width: 1.25rem;
+		background: #0cdee9;
+		box-shadow: 0 0 7px rgb(12 222 233 / 0.8);
+		opacity: 1;
+	}
+
+	.desktop-toc:not(:hover):not(:focus-within) ul {
+		margin-top: 0;
+		margin-left: 0;
+	}
+
+	.desktop-toc:not(:hover):not(:focus-within) ul > :not([hidden]) ~ :not([hidden]) {
+		margin-top: 0;
+		margin-bottom: 0;
+	}
+
+	.desktop-toc:not(:hover):not(:focus-within) .toc-link {
+		padding-top: 2px;
+		padding-bottom: 2px;
+		line-height: 0;
+	}
+
 	.desktop-toc:hover .desktop-toc-title,
 	.desktop-toc:focus-within .desktop-toc-title,
 	.desktop-toc:hover .toc-label,
 	.desktop-toc:focus-within .toc-label {
 		opacity: 1;
+	}
+
+	.desktop-toc:hover .desktop-toc-title,
+	.desktop-toc:focus-within .desktop-toc-title {
+		max-height: 2rem;
 	}
 
 	.toc-link:target,
