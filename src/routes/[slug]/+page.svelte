@@ -209,18 +209,7 @@
 		}, 300);
 	}
 
-	let readingTime = $state('');
-
-	function calculateReadingTime() {
-		if (!data || !data.article || !data.article.content) return '';
-
-		const wordsPerMinute = 200;
-		const textContent = data.article.content.replace(/<[^>]*>/g, '');
-		const wordCount = textContent.split(/\s+/).length;
-		const minutes = Math.ceil(wordCount / wordsPerMinute);
-
-		return `${minutes} min read`;
-	}
+	const readingTime = $derived(`${article.min_read ?? 0} min read`);
 
 	function handleArticleClick(event: MouseEvent) {
 		const target = event.target instanceof Element ? event.target : null;
@@ -288,8 +277,6 @@
 		window.addEventListener('scroll', updateReadingProgress);
 		const contentContainer = document.getElementById('content-container');
 		contentContainer?.addEventListener('click', handleArticleClick);
-
-		readingTime = calculateReadingTime();
 
 		window.addEventListener('keydown', handleKeyPress);
 

@@ -42,7 +42,7 @@ export function transformToFullArticle(articleData: PostOrPage) {
 			})),
 			created_at: articleData.published_at || new Date().toISOString(),
 			updated_at: articleData.updated_at || new Date().toISOString(),
-			min_read: Number(articleData.reading_time) || calculateReadingTime(articleData.html || ''),
+			min_read: calculateReadingTime(articleData.html || ''),
 			views: 0,
 			isSponsored: false,
 			sponsorColor: '',
