@@ -1,13 +1,15 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { cn } from '#lib/utils/ui-components';
-	import { ArrowUpRight, Menu, X } from 'lucide-svelte';
+	import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-svelte';
+	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import Button from './button/button.svelte';
 	import Research from './icons/Research.svelte';
 	import Search from './Search.svelte';
 
 	let mobileMenuOpen = $state(false);
+	let lightMode = $state(false);
 
 	type LinkType = {
 		name: string;
@@ -42,6 +44,24 @@
 	function handleScroll() {
 		addBackgroundColor = scrollContainer().scrollTop > 50;
 	}
+
+	function applyTheme(theme: 'default' | 'white') {
+		document.documentElement.dataset.readingTheme = theme;
+		localStorage.setItem('2077-reading-theme', theme);
+		document
+			.querySelector('meta[name="theme-color"]')
+			?.setAttribute('content', theme === 'white' ? '#ffffff' : '#0a0a0a');
+		window.dispatchEvent(new CustomEvent('2077:reading-theme', { detail: theme }));
+	}
+
+	onMount(() => {
+		lightMode = document.documentElement.dataset.readingTheme === 'white';
+		const syncTheme = (event: Event) => {
+			lightMode = (event as CustomEvent<string>).detail === 'white';
+		};
+		window.addEventListener('2077:reading-theme', syncTheme);
+		return () => window.removeEventListener('2077:reading-theme', syncTheme);
+	});
 </script>
 
 <svelte:window on:scroll={handleScroll} />
@@ -80,18 +100,34 @@
 			</div>
 		</div>
 
-		<Search />
+		<div class="flex items-center gap-3">
+			<Search />
+			<button
+				type="button"
+				class="flex size-9 shrink-0 items-center justify-center rounded-full border border-neutral-80 bg-background/80 text-neutral-40 transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0CDEE9]"
+				onclick={() => applyTheme(lightMode ? 'default' : 'white')}
+				aria-label={lightMode ? 'Switch to dark mode' : 'Switch to light mode'}
+				aria-pressed={lightMode}
+				title={lightMode ? 'Dark mode' : 'Light mode'}
+			>
+				{#if lightMode}
+					<Moon class="size-5" strokeWidth={1.8} />
+				{:else}
+					<Sun class="size-5" strokeWidth={1.8} />
+				{/if}
+			</button>
 
-		<!-- Mobile Menu Toggle -->
-		<div class="lg:hidden">
-			{@render mobileMenu()}
+			<!-- Mobile Menu Toggle -->
+			<div class="lg:hidden">
+				{@render mobileMenu()}
+			</div>
 		</div>
 	</nav>
 </header>
 
 <!-- Mobile Menu Snippet -->
 {#snippet mobileMenu()}
-	<div class="lg:hidden ml-6">
+	<div class="lg:hidden">
 		<button
 			class="flex items-center justify-center"
 			aria-label="Open navigation menu"

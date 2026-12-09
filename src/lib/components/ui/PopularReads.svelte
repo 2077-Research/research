@@ -23,7 +23,9 @@
 </script>
 
 <div class="flex max-md:flex-col">
-	<div class="bg-[#010102] flex-1 overflow-hidden pt-10 md:pt-[70px] max-md:px-5 max-md:pb-28">
+	<div
+		class="dark-surface bg-[#010102] flex-1 overflow-hidden pt-10 md:pt-[70px] max-md:px-5 max-md:pb-28"
+	>
 		<div class="flex flex-col w-full">
 			<Carousel.Root
 				class="w-full relative"

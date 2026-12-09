@@ -245,7 +245,7 @@
 	];
 </script>
 
-<div class="bg-[#010304] relative overflow-hidden">
+<div class="dark-surface bg-[#010304] relative overflow-hidden">
 	<div>
 		<enhanced:img
 			class="w-[1288px] absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 pointer-events-none select-none object-cover"

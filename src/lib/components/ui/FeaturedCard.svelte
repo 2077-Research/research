@@ -83,7 +83,7 @@
 	</a>
 
 	<div
-		class="relative md:absolute md:w-[440px] max-w-full bg-[#19191A] md:bottom-0 md:left-[93px] rounded-t-[8px] max-md:rounded-t-none max-md:rounded-b-[8px] pt-6 md:pb-3 group-hover:translate-y-0 transition duration-300 will-change-transform"
+		class="dark-surface relative md:absolute md:w-[440px] max-w-full bg-[#19191A] md:bottom-0 md:left-[93px] rounded-t-[8px] max-md:rounded-t-none max-md:rounded-b-[8px] pt-6 md:pb-3 group-hover:translate-y-0 transition duration-300 will-change-transform"
 	>
 		{#if primaryCategory && !hideCategory}
 			<div class="px-6">
