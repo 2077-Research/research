@@ -14,6 +14,12 @@
 
 		<script lang="ts" nonce="%sveltekit.nonce%">
 			document.documentElement.classList.add('dark');
+			try {
+				const readingTheme = localStorage.getItem('2077-reading-theme');
+				if (readingTheme) document.documentElement.dataset.readingTheme = readingTheme;
+			} catch {
+				// Storage can be unavailable in privacy-restricted browser contexts.
+			}
 		</script>
 
 		<link rel="stylesheet" href="%sveltekit.assets%/prism.css" />

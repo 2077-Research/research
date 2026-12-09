@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { cn } from '#lib/utils/ui-components';
 	import { AlignLeft, X } from 'lucide-svelte';
+	import { onMount } from 'svelte';
 
 	const {
 		open,
@@ -19,6 +20,7 @@
 	let selectedSize = $state(18);
 	let selectedFont = $state('hubot-sans');
 	let selectedTheme = $state(1);
+	const THEME_STORAGE_KEY = '2077-reading-theme';
 
 	const FONT_SIZES = [16, 17, 18, 19, 20];
 	const FONT_FAMILIES = [
@@ -41,6 +43,7 @@
 	const THEMES = [
 		{
 			id: 1,
+			label: 'Dark',
 			bg_color: '#010102',
 			text_color: 'white',
 			value: 'default'
@@ -48,6 +51,7 @@
 
 		{
 			id: 2,
+			label: 'Light',
 			bg_color: 'white',
 			text_color: '#010102',
 			value: 'white'
@@ -55,6 +59,7 @@
 
 		{
 			id: 3,
+			label: 'Grey',
 			bg_color: '#2B3031',
 			text_color: 'white',
 			value: 'grey'
@@ -62,6 +67,7 @@
 
 		{
 			id: 4,
+			label: 'Blue',
 			bg_color: '#1C2A3B',
 			text_color: 'white',
 			value: 'blue'
@@ -69,6 +75,7 @@
 
 		{
 			id: 5,
+			label: 'Paper',
 			bg_color: '#FEF5EB',
 			text_color: '#171717',
 			value: 'off-white'
@@ -98,25 +105,20 @@
 		selectedSize = size;
 	};
 
-	const handleThemeChange = (themeId: number, value: string) => {
+	const handleThemeChange = (themeId: number, value: string, persist = true) => {
 		const page = document.getElementById('article-page');
 		if (!page) return;
 
-		const selectedThemeFind = THEMES.find((theme) => theme.id === themeId);
-		if (!selectedThemeFind) return;
-
-		page.style.background = selectedThemeFind.bg_color;
-		page.style.color = selectedThemeFind.text_color;
-
-		page.className = `${value}-theme group`;
-
-		const elements = page.querySelectorAll('p, ol, ul, blockquote, h1, h2, h3, h4, h5, h6');
-		elements.forEach((el) => {
-			(el as HTMLElement).style.color = selectedThemeFind.text_color;
-		});
-
+		document.documentElement.dataset.readingTheme = value;
 		selectedTheme = themeId;
+		if (persist) localStorage.setItem(THEME_STORAGE_KEY, value);
 	};
+
+	onMount(() => {
+		const savedTheme = document.documentElement.dataset.readingTheme;
+		const theme = THEMES.find(({ value }) => value === savedTheme) ?? THEMES[0];
+		handleThemeChange(theme.id, theme.value, false);
+	});
 </script>
 
 {#if open}
@@ -170,12 +172,15 @@
 					<div class="grid grid-cols-5 gap-2">
 						{#each THEMES as theme}
 							<button
+								type="button"
 								class={cn(
-									`pt-2 pb-3 px-[11px] rounded-[8px] transition flex flex-col items-center justify-center',
-								selectedTheme === theme.id && 'bg-white text-[#121212] opacity-100`
+									'flex flex-col items-center justify-center rounded-[8px] px-[11px] pb-3 pt-2 transition',
+									selectedTheme === theme.id && 'ring-1 ring-[#07858C]'
 								)}
 								style={`background-color:${theme.bg_color}; border:1px solid ${selectedTheme === theme.id ? '#07858C' : theme.bg_color}; color:${theme.text_color}`}
 								onclick={() => handleThemeChange(theme.id, theme.value)}
+								aria-label={`Use ${theme.label.toLowerCase()} reading theme`}
+								aria-pressed={selectedTheme === theme.id}
 							>
 								<AlignLeft class="size-[35px] mb-2" />
 
@@ -199,6 +204,7 @@
 										</svg>
 									{/if}
 								</span>
+								<span class="mt-1.5 font-mono text-[10px]">{theme.label}</span>
 							</button>
 						{/each}
 					</div>

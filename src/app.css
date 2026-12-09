@@ -69,6 +69,58 @@
 	#content-container .copy-to-clipboard-button[data-copy-state='copy-success'] {
 		@apply border-emerald-400/30 text-emerald-300;
 	}
+
+	#article-page {
+		transition:
+			background-color 180ms ease,
+			color 180ms ease;
+	}
+
+	:root[data-reading-theme='default'] #article-page {
+		background-color: #010102;
+	}
+
+	:root[data-reading-theme='white'] #article-page {
+		--background: 0 0% 100%;
+		--background-lighter: 0 0% 96%;
+		--foreground: 240 4% 5%;
+		--primary: 240 4% 5%;
+		--primary-foreground: 0 0% 98%;
+		--secondary: 0 0% 93%;
+		--neutral-05: #171717;
+		--neutral-10: #242424;
+		--neutral-20: #333333;
+		--neutral-40: #666666;
+		--neutral-60: #888888;
+		--neutral-80: #d6d6d6;
+		background-color: #ffffff;
+		color: #010102;
+	}
+
+	:root[data-reading-theme='grey'] #article-page {
+		background-color: #2b3031;
+	}
+
+	:root[data-reading-theme='blue'] #article-page {
+		background-color: #1c2a3b;
+	}
+
+	:root[data-reading-theme='off-white'] #article-page {
+		--background: 33 87% 96%;
+		--background-lighter: 33 50% 91%;
+		--foreground: 0 0% 9%;
+		--primary: 0 0% 9%;
+		--primary-foreground: 33 87% 96%;
+		--secondary: 33 45% 90%;
+		--neutral-05: #171717;
+		--neutral-10: #242424;
+		--neutral-20: #383838;
+		--neutral-40: #666666;
+		--neutral-60: #8a8a8a;
+		--neutral-80: #d7cec4;
+		background-color: #fef5eb;
+		color: #171717;
+	}
 }
 
 @font-face {
