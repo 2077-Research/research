@@ -45,6 +45,10 @@
 		return str.endsWith('.') ? str.slice(0, -1) : str;
 	}
 
+	function articleImageUrl(url?: string) {
+		return url?.replace('https://ghost.2077.xyz/content/images/', '/article-media/') ?? '';
+	}
+
 	const baseUrl = new URL(page.url.href);
 	baseUrl.hash = '';
 	const encodedUrl = encodeURIComponent(baseUrl.toString());
@@ -399,7 +403,7 @@
 				<div class="space-y-4">
 					<div class="w-full aspect-[1/0.35] flex-shrink-0 overflow-hidden">
 						<img
-							src={data.article.thumb_url || ''}
+							src={articleImageUrl(data.article.thumb_url)}
 							alt={data.article.title}
 							class="w-full h-full object-cover pointer-events-none select-none object-top"
 							decoding="async"
@@ -586,7 +590,7 @@
 	<div class="relative pt-32">
 		<div class="rounded-[8px] overflow-hidden relative">
 			<img
-				src={article.thumb_url || ''}
+				src={articleImageUrl(article.thumb_url)}
 				alt={article.title}
 				class="w-full h-full aspect-video md:aspect-[1/0.4] object-cover pointer-events-none select-none"
 				loading="eager"
