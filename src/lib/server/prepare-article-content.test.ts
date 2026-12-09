@@ -89,4 +89,18 @@ describe('prepareArticleContent', () => {
 		expect(result.content).not.toContain('chart.png" alt="Benchmark chart" data-theme-image');
 		expect(result.content.match(/data-theme-image="natural"/g)).toHaveLength(3);
 	});
+
+	it('preserves safe native image loading hints', () => {
+		const result = prepareArticleContent(`
+			<img src="https://example.com/chart.png" loading="lazy" decoding="async" fetchpriority="low">
+			<img src="https://example.com/photo.png" loading="instant" decoding="later" fetchpriority="urgent">
+		`);
+
+		expect(result.content).toContain('loading="lazy"');
+		expect(result.content).toContain('decoding="async"');
+		expect(result.content).toContain('fetchpriority="low"');
+		expect(result.content).not.toContain('loading="instant"');
+		expect(result.content).not.toContain('decoding="later"');
+		expect(result.content).not.toContain('fetchpriority="urgent"');
+	});
 });

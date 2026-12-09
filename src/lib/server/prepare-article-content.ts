@@ -61,7 +61,10 @@ const ALLOWED_ATTRIBUTES = new Set([
 	'aria-label',
 	'aria-describedby',
 	'width',
-	'height'
+	'height',
+	'loading',
+	'decoding',
+	'fetchpriority'
 ]);
 
 const DROP_WITH_CONTENT = new Set(['script', 'style', 'iframe', 'object', 'embed', 'template']);
@@ -149,6 +152,11 @@ function sanitizeChildren(parent: HtmlNode) {
 
 		node.attrs = (node.attrs ?? []).filter(({ name, value }) => {
 			const normalizedName = name.toLowerCase();
+			if (normalizedName === 'loading') return ['eager', 'lazy'].includes(value.toLowerCase());
+			if (normalizedName === 'decoding')
+				return ['async', 'sync', 'auto'].includes(value.toLowerCase());
+			if (normalizedName === 'fetchpriority')
+				return ['high', 'low', 'auto'].includes(value.toLowerCase());
 			return (
 				ALLOWED_ATTRIBUTES.has(normalizedName) &&
 				!normalizedName.startsWith('on') &&
