@@ -923,6 +923,10 @@
 		font-size: 0.75rem;
 	}
 
+	:global(#content-container li.shareable-block > .block-permalink) {
+		left: -3.5rem;
+	}
+
 	:global(#content-container .shareable-block:hover > .block-permalink),
 	:global(#content-container .block-permalink:focus-visible),
 	:global(#content-container .shareable-block:target > .block-permalink) {
@@ -943,6 +947,10 @@
 		:global(#content-container .block-permalink) {
 			left: -1.35rem;
 			opacity: 0.6;
+		}
+
+		:global(#content-container li.shareable-block > .block-permalink) {
+			left: -2.75rem;
 		}
 	}
 </style>
