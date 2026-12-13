@@ -1,0 +1,44 @@
+name: Site quality
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-quality
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.4.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.2
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Axe accessibility audit
+        run: >-
+          PLAYWRIGHT_BASE_URL=https://research.2077.xyz
+          pnpm playwright test tests/accessibility.spec.ts --workers=1
+      - name: Lighthouse mobile budgets
+        run: pnpm exec lhci autorun --config=lighthouserc.cjs
+      - name: Lighthouse desktop budgets
+        run: LHCI_DESKTOP=1 pnpm exec lhci autorun --config=lighthouserc.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci
+          if-no-files-found: ignore
+          retention-days: 14

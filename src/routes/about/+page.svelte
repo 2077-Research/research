@@ -67,10 +67,10 @@
 						class="absolute inset-0 white items-center pl-[131px] py-[18px] pr-5 grid grid-cols-2 gap-5 group-hover:opacity-100 opacity-0 transition duration-300 translate-y-full group-hover:translate-y-0"
 					>
 						<a
-							class="bg-[#252526] h-full rounded-[50px] text-[#979797] text-xl font-powerGroteskBold !font-normal hover:bg-white hover:text-black transition duration-300"
+							class="bg-[#252526] h-full rounded-[50px] text-[#979797] text-xl font-powerGroteskBold !font-normal hover:bg-white hover:text-black transition duration-300 flex items-center justify-center"
 							href="mailto:research@2077.xyz"
 						>
-							<button class="size-full">Contact us</button>
+							Contact us
 						</a>
 
 						<div

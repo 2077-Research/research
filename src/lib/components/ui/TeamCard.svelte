@@ -92,6 +92,7 @@
 					)}
 					onclick={handleToggleDetailsVisibility}
 					aria-expanded={showDetails}
+					aria-label={`${showDetails ? 'Hide' : 'Show'} details for ${full_name}`}
 				>
 					<Plus
 						class={cn(

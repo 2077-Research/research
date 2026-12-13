@@ -115,7 +115,7 @@
 							'md:bg-backgroundLighter border border-neutral-80 h-10 flex items-center justify-center gap-1 text-sm p-1.5 md:p-2.5 rounded-[8px] transition',
 							viewStyle === 'GRID' && 'opacity-50'
 						)}
-						aria-label="Switch to list view"
+						aria-pressed={viewStyle === 'LIST'}
 						onclick={() => (viewStyle = 'LIST')}
 					>
 						<List />
@@ -128,7 +128,7 @@
 							'md:bg-backgroundLighter border border-neutral-80 h-10 flex items-center justify-center gap-1 text-sm p-1.5 md:p-2.5 rounded-[8px] transition',
 							viewStyle === 'LIST' && 'opacity-50'
 						)}
-						aria-label="Switch to list view"
+						aria-pressed={viewStyle === 'GRID'}
 						onclick={() => (viewStyle = 'GRID')}
 					>
 						<Grid />

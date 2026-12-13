@@ -328,7 +328,9 @@
 				/>
 			</svg>
 
-			<h3 class="text-sm md:text-[28px] !font-powerGroteskBold !font-medium md:leading-8">
+			<h3
+				class="testimonial-text text-sm md:text-[28px] !font-powerGroteskBold !font-medium md:leading-8"
+			>
 				<!-- Testimonial copy is trusted static source content. -->
 				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 				{@html sanitizeTitle(testimonial.text)}
@@ -409,6 +411,11 @@
 {/snippet}
 
 <style>
+	.testimonial-text :global(a) {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
 	.testimonial-home-bg {
 		background-image: url('/perspective-grid.png') !important;
 		background-repeat: no-repeat;
