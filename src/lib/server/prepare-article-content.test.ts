@@ -112,11 +112,15 @@ describe('prepareArticleContent', () => {
 			<img src="https://example.com/meme.jpg" alt="">
 			<img src="https://example.com/reaction.webp" alt="A protocol meme">
 			<img src="https://example.com/screenshot.png" class="no-theme-invert">
+			<a href="https://x.com/example/status/123">
+				<img src="https://example.com/tweet.png" alt="image.png">
+			</a>
 		`);
 
 		expect(result.content).toContain('src="https://example.com/chart.png" alt="Benchmark chart"');
 		expect(result.content).not.toContain('chart.png" alt="Benchmark chart" data-theme-image');
-		expect(result.content.match(/data-theme-image="natural"/g)).toHaveLength(3);
+		expect(result.content.match(/data-theme-image="natural"/g)).toHaveLength(4);
+		expect(result.content).toMatch(/tweet\.png" alt="image\.png"[^>]*data-theme-image="natural"/);
 	});
 
 	it('preserves safe native image loading hints', () => {

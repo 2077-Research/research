@@ -138,9 +138,22 @@ function shouldPreserveImageColors(node: HtmlNode) {
 	const src = attribute(node, 'src') ?? '';
 	const metadata = `${attribute(node, 'alt') ?? ''} ${attribute(node, 'title') ?? ''}`;
 	const classNames = (attribute(node, 'class') ?? '').split(/\s+/);
+	let ancestor = node.parentNode;
+	let linksToSocialPost = false;
+	while (ancestor) {
+		if (
+			ancestor.tagName === 'a' &&
+			/^https?:\/\/(?:www\.)?(?:x|twitter)\.com\//i.test(attribute(ancestor, 'href') ?? '')
+		) {
+			linksToSocialPost = true;
+			break;
+		}
+		ancestor = ancestor.parentNode;
+	}
 	return (
+		linksToSocialPost ||
 		/\.(?:jpe?g|gif)(?:[?#]|$)/i.test(src) ||
-		/\b(?:meme|photo|photograph)\b/i.test(metadata) ||
+		/\b(?:meme|photo|photograph|screenshot|tweet)\b/i.test(metadata) ||
 		classNames.includes('no-theme-invert')
 	);
 }
