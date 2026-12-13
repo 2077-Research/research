@@ -11,8 +11,10 @@
 	import Whatsapp from '#lib/components/ui/icons/Whatsapp.svelte';
 	import TwitterIcon from '#lib/components/ui/icons/X.svelte';
 	import RelatedArticles from '#lib/components/ui/RelatedArticles.svelte';
+	import FootnotePreview from '#lib/components/ui/FootnotePreview.svelte';
 	import ScrollToTopButton from '#lib/components/ui/ScrollToTopButton.svelte';
 	import TableOfContents from '#lib/components/ui/TableOfContents.svelte';
+	import TextSelectionLink from '#lib/components/ui/TextSelectionLink.svelte';
 	import type { Article } from '#lib/types/article';
 	import { formatCategorySlug } from '#lib/utils/format';
 	import { downloadPDF } from '#lib/utils/pdf-generator';
@@ -229,7 +231,10 @@
 		const target = event.target instanceof Element ? event.target : null;
 		const footnoteReference = target?.closest<HTMLAnchorElement>('a[role="doc-noteref"]');
 		if (footnoteReference?.id) {
-			footnoteReturnPositions.set(footnoteReference.id, footnoteReference.getBoundingClientRect().top);
+			footnoteReturnPositions.set(
+				footnoteReference.id,
+				footnoteReference.getBoundingClientRect().top
+			);
 			return;
 		}
 
@@ -244,11 +249,6 @@
 			returnTarget.focus({ preventScroll: true });
 			return;
 		}
-
-		const permalink = target?.closest<HTMLAnchorElement>('a.block-permalink');
-		if (!permalink) return;
-
-		void navigator.clipboard?.writeText(permalink.href).catch(() => undefined);
 	}
 
 	let isDownloading = $state(false);
@@ -477,9 +477,9 @@
 	</div>
 {/if}
 
-<div id="article-page">
-	<div class="md:flex gap-8 container">
-		<div class="flex flex-col gap-y-6 md:gap-y-14 flex-1">
+<div id="article-page" class="overflow-x-clip">
+	<div class="container min-w-0 gap-8 md:flex">
+		<div class="flex min-w-0 flex-1 flex-col gap-y-6 md:gap-y-14">
 			{#if !isReadingMode}
 				{@render header(data.article)}
 			{/if}
@@ -664,7 +664,7 @@
 
 {#snippet body(article: Article)}
 	<article
-		class={cn('lg:flex lg:gap-14 relative', isReadingMode && 'reading-mode mt-32')}
+		class={cn('relative min-w-0 lg:flex lg:gap-14', isReadingMode && 'reading-mode mt-32')}
 		class:overflow-hidden={summaryOpen}
 	>
 		<!-- Hide TOC in reading mode -->
@@ -685,26 +685,29 @@
 			</a>
 		{/if}
 
-		<div class="w-full lg:max-w-[632px] mx-auto lg:px-0 pb-20">
+		<div class="mx-auto min-w-0 w-full pb-20 lg:max-w-[632px] lg:px-0">
 			<div
 				id="content-container"
 				class="text-primary font-hubot leading-8 flex flex-col
 			{isReadingMode ? 'reading-content' : ''}
-			[&>h1]:scroll-mt-32 [&>h2]:scroll-mt-32 [&>h3]:scroll-mt-32 [&>h4]:scroll-mt-32
+			min-w-0 max-w-full
+			[&>h1]:scroll-mt-32 [&>h2]:scroll-mt-32 [&>h3]:scroll-mt-32 [&>h4]:scroll-mt-32 [&>h5]:scroll-mt-32 [&>h6]:scroll-mt-32
 			[&>h1]:text-[40px] [&>h1]:font-bold [&>h1]:font-powerGroteskBold [&>h1]:mb-6 [&>h1]:mt-16 [&_h1]:leading-10
 			[&>h2]:text-3xl max-md:[&>h2]:!leading-[34px] [&>h2]:font-powerGroteskBold [&>h2]:font-bold [&>h2]:mt-8 [&>h2]:mb-4 [&_h2]:leading-10
 			[&>h3]:text-2xl max-md:[&>h3]:!leading-[30px] [&>h3]:font-powerGroteskBold [&>h3]:font-bold [&>h3]:mt-6 [&>h3]:mb-4 [&_h3]:leading-10
 			[&>h4]:text-xl [&>h4]:font-powerGroteskBold [&>h4]:font-bold [&>h4]:mb-3
+			[&>h5]:text-lg [&>h5]:font-powerGroteskBold [&>h5]:font-bold [&>h5]:mb-3
+			[&>h6]:text-base [&>h6]:font-powerGroteskBold [&>h6]:font-bold [&>h6]:mb-3
 			[&>p]:text-[18px] [&>p]:break-words [&_p]:leading-7 [&_p]:tracking-normal [&_p]:mb-4
 			[&_p:has(img)]:mt-6 [&_p:has(img)]:mb-12 [&_p:has(img)]:text-xs [&_p:has(img)]:text-neutral-400 [&_p:has(img)]:text-center
-			[&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-primary/60 [&_a]:transition-colors [&_a]:decoration-[#0CDEE9]
+			[&_a]:break-words [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-primary/60 [&_a]:transition-colors [&_a]:decoration-[#0CDEE9]
 			[&_strong]:font-semibold [&_strong]:leading-6 [&_strong]:tracking-normal [&_strong]:font-[inherit]
-			[&_table]:mb-6 md:[&_table]:mb-8 [&_table]:w-full md:[&_table]:w-2/3
+			[&_table]:mb-6 md:[&_table]:mb-8 [&_table]:block [&_table]:max-w-full [&_table]:w-full [&_table]:overflow-x-auto md:[&_table]:w-2/3
 			[&_em]:leading-6 [&_em]:italic
 			[&_ol]:flex [&_ol]:flex-col [&_ol]:gap-y-1 [&_ol]:mb-6 [&_ol]:ml-6 [&_ol]:text-[18px] [&_ol]:list-decimal [&_ol]:leading-7 [&_ol]:tracking-normal
 			[&_ul]:flex [&_ul]:flex-col [&_ul]:gap-y-1 [&_ul]:mb-6 [&_ul]:ml-6 [&_ul]:text-[18px] [&_ul]:list-disc [&_ul]:leading-7 [&_ul]:tracking-normal
 			[&>ul>li]:leading-8 [&>ul>li>p]:mb-0 [&>ol>li>p]:mb-0
-			[&_img]:mx-auto [&_img]:block
+			[&_figure]:max-w-full [&_img]:mx-auto [&_img]:block [&_img]:h-auto [&_img]:max-w-full
 			[&>blockquote]:text-[18px] [&>blockquote]:leading-7 [&>blockquote]:tracking-normal
 			[&_blockquote]:border-l-4 [&_blockquote]:border-h-auto [&_blockquote]:border-neutral-300 [&_blockquote]:pl-7
 			[&_blockquote]:mb-4 [&_blockquote]:italic [&_blockquote>p:last-of-type]:mb-0
@@ -801,6 +804,9 @@
 	</article>
 {/snippet}
 
+<TextSelectionLink />
+<FootnotePreview />
+
 {#snippet shareButtons()}
 	{#each shareOptions as option}
 		{@const IconComponent = option.icon}
@@ -836,8 +842,9 @@
 {#snippet summaryPanel()}
 	{#if data?.article?.gpt_summary}
 		<div
-			class="fixed inset-y-0 right-0 pointer-events-none flex items-center z-[999999999]"
-			class:overflow-hidden={summaryOpen}
+			class="fixed inset-0 z-[999999999] flex w-dvw max-w-full items-center justify-end overflow-hidden pointer-events-none"
+			aria-hidden={!summaryOpen}
+			inert={!summaryOpen}
 		>
 			<div
 				class="fixed inset-0 bg-black/50 transition-opacity duration-500"
@@ -888,11 +895,10 @@
 
 {@render summaryPanel()}
 
-<ScrollToTopButton className="article-scroll-top max-md:top-40" />
+<ScrollToTopButton className="article-scroll-top" />
 
 <style>
 	:global(#content-container .shareable-block) {
-		position: relative;
 		scroll-margin-top: 7rem;
 	}
 
@@ -900,42 +906,9 @@
 		scroll-margin-top: 7rem;
 	}
 
-	:global(#content-container .block-permalink) {
-		position: absolute;
-		top: 0;
-		left: -1.75rem;
-		display: inline-flex;
-		width: 1.5rem;
-		height: 1.5rem;
-		align-items: center;
-		justify-content: center;
-		color: #737373;
-		text-align: center;
-		text-decoration: none;
-		opacity: 0;
-		transition:
-			color 150ms ease,
-			opacity 150ms ease;
-	}
-
-	:global(#content-container .block-permalink::before) {
-		content: '🔗';
-		font-size: 0.75rem;
-	}
-
-	:global(#content-container li.shareable-block > .block-permalink) {
-		left: -3.5rem;
-	}
-
-	:global(#content-container .shareable-block:hover > .block-permalink),
-	:global(#content-container .block-permalink:focus-visible),
-	:global(#content-container .shareable-block:target > .block-permalink) {
-		opacity: 1;
-	}
-
-	:global(#content-container .block-permalink:hover),
-	:global(#content-container .block-permalink:focus-visible) {
-		color: #0cdee9;
+	:global(#content-container a) {
+		overflow-wrap: anywhere;
+		word-break: break-word;
 	}
 
 	:global(#content-container .shareable-block:target) {
@@ -943,14 +916,8 @@
 		border-radius: 0.25rem;
 	}
 
-	@media (max-width: 767px) {
-		:global(#content-container .block-permalink) {
-			left: -1.35rem;
-			opacity: 0.6;
-		}
-
-		:global(#content-container li.shareable-block > .block-permalink) {
-			left: -2.75rem;
-		}
+	:global(#content-container ::target-text) {
+		background: rgb(12 222 233 / 32%);
+		color: inherit;
 	}
 </style>

@@ -144,7 +144,7 @@
 </button>
 
 <button
-	class="md:hidden flex items-center justify-center"
+	class="flex size-11 items-center justify-center md:hidden"
 	aria-label="Open research search"
 	onclick={handleOpenDialog}
 >

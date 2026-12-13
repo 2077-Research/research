@@ -78,7 +78,7 @@
 {/if}
 
 {#if tableOfContents.length > 0 && variant !== 'desktop'}
-	<details class="toc-panel lg:hidden sticky top-[80px] z-[999999] mb-4 bg-secondary font-mono">
+	<details class="toc-panel mb-6 bg-secondary font-mono lg:hidden">
 		<summary>Table of contents</summary>
 		<nav class="max-h-[calc(100dvh-140px)] overflow-y-auto uppercase">
 			{@render tocItems(tableOfContents)}

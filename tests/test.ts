@@ -63,10 +63,7 @@ test('light mode keeps research and about page surfaces readable', async ({ page
 	);
 
 	await page.goto('/about');
-	await expect(page.locator('.about-overview')).toHaveCSS(
-		'background-color',
-		'rgb(250, 250, 250)'
-	);
+	await expect(page.locator('.about-overview')).toHaveCSS('background-color', 'rgb(250, 250, 250)');
 	await expect(page.getByRole('heading', { level: 1, name: 'About Us' })).toHaveCSS(
 		'color',
 		'rgb(12, 12, 13)'
@@ -182,6 +179,7 @@ test('article overlays dismiss and remain inside the viewport', async ({ page })
 	await page.goto('/erc-7699-erc-20-with-transfer-reference-extension', {
 		waitUntil: 'domcontentloaded'
 	});
+	await page.waitForLoadState('networkidle');
 
 	const summary = page.getByRole('button', { name: 'AI Summary' });
 	await expect(summary).toBeEnabled();
@@ -202,4 +200,65 @@ test('article overlays dismiss and remain inside the viewport', async ({ page })
 	const viewportWidth = page.viewportSize()?.width ?? 0;
 	expect(box?.x).toBeGreaterThanOrEqual(0);
 	expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(viewportWidth);
+});
+
+test('article reader is mobile-native and offers selection deep links', async ({
+	context,
+	page
+}) => {
+	await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.addInitScript(() => localStorage.setItem('2077-cookie-consent', 'rejected'));
+	await page.goto('/collision-the-architecture-that-creates-onchain-nasdaq', {
+		waitUntil: 'domcontentloaded'
+	});
+	await page.waitForLoadState('networkidle');
+
+	expect(
+		await page.evaluate(
+			() => document.documentElement.scrollWidth - document.documentElement.clientWidth
+		)
+	).toBe(0);
+	await expect(page.locator('.block-permalink')).toHaveCount(0);
+	await expect(page.locator('details.toc-panel')).toHaveCSS('position', 'static');
+
+	await page.evaluate(() => {
+		const paragraph = document.querySelector('#content-container p');
+		if (!paragraph) throw new Error('Article paragraph unavailable');
+		const range = document.createRange();
+		range.selectNodeContents(paragraph);
+		const selection = window.getSelection();
+		selection?.removeAllRanges();
+		selection?.addRange(range);
+		document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+	});
+	const selectionLink = page.locator('.selection-link-action');
+	await expect(selectionLink).toHaveAccessibleName('Copy link to selection');
+	await selectionLink.click();
+	await expect(selectionLink).toHaveText(/link copied/i);
+	expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('#:~:text=');
+
+	await page.evaluate(() => scrollTo(0, 1800));
+	const tocBox = await page.locator('details.toc-panel').boundingBox();
+	expect(tocBox ? tocBox.y + tocBox.height : null).toBeLessThan(0);
+});
+
+test('desktop footnote references expose an accessible hover preview', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.addInitScript(() => localStorage.setItem('2077-cookie-consent', 'rejected'));
+	await page.goto('/collision-the-architecture-that-creates-onchain-nasdaq', {
+		waitUntil: 'domcontentloaded'
+	});
+	await page.waitForLoadState('networkidle');
+
+	const reference = page.locator('a[role="doc-noteref"]').first();
+	await reference.scrollIntoViewIfNeeded();
+	await reference.hover();
+	const preview = page.locator('#footnote-preview');
+	await expect(preview).toBeVisible();
+	await expect(preview).toContainText('Even at the logical extreme');
+	await expect(reference).toHaveAttribute('aria-describedby', 'footnote-preview');
+
+	await page.mouse.move(0, 0);
+	await expect(preview).toBeHidden();
 });

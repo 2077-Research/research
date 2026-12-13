@@ -23,9 +23,9 @@
 </script>
 
 <footer class="dark-surface w-full bg-[#040405] max-md:pt-12 max-md:pb-28 md:py-16">
-	<div class="flex flex-col md:flex-row gap-6 justify-between md:container max-md:pl-6">
+	<div class="flex flex-col gap-6 px-6 md:container md:flex-row md:justify-between md:px-0">
 		<!-- Logo Section -->
-		<div class="flex items-center justify-between gap-12">
+		<div class="flex min-w-0 items-center justify-between gap-6 md:gap-12">
 			<svg
 				viewBox="0 0 53 105"
 				fill="none"
@@ -58,7 +58,7 @@
 				viewBox="0 0 321 29"
 				fill="none"
 				xmlns="http://www.w3.org/2000/svg"
-				class="md:hidden"
+				class="min-w-0 flex-1 md:hidden"
 			>
 				<line y1="14.5" x2="321" y2="14.5" stroke="#333333" />
 				<line x1="0.5" y1="2.18561e-08" x2="0.499999" y2="29" stroke="#333333" />
@@ -66,7 +66,7 @@
 		</div>
 
 		<!-- Link Groups -->
-		<div class="flex md:justify-between gap-[50px] md:gap-16 max-md:mt-[35px]">
+		<div class="mt-[35px] grid grid-cols-2 gap-x-8 gap-y-8 md:mt-0 md:flex md:justify-between md:gap-16">
 			{#each Object.entries(linkGroups) as [groupTitle, links]}
 				<div>
 					<p class="text-sm uppercase text-neutral-40">{groupTitle}</p>

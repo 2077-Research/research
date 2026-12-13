@@ -104,7 +104,7 @@
 			<Search />
 			<button
 				type="button"
-				class="flex size-9 shrink-0 items-center justify-center rounded-full border border-neutral-80 bg-background/80 text-neutral-40 transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0CDEE9]"
+				class="flex size-11 shrink-0 items-center justify-center rounded-full border border-neutral-80 bg-background/80 text-neutral-40 transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0CDEE9] md:size-9"
 				onclick={() => applyTheme(lightMode ? 'default' : 'white')}
 				aria-label={lightMode ? 'Switch to dark mode' : 'Switch to light mode'}
 				aria-pressed={lightMode}
@@ -129,7 +129,7 @@
 {#snippet mobileMenu()}
 	<div class="lg:hidden">
 		<button
-			class="flex items-center justify-center"
+			class="flex size-11 items-center justify-center"
 			aria-label="Open navigation menu"
 			onclick={() => (mobileMenuOpen = true)}
 		>
@@ -153,7 +153,7 @@
 					<a href="/" aria-label="2077 Research home"><Research /></a>
 					<Button
 						variant="ghost"
-						class="w-fit p-1"
+						class="size-11 p-0"
 						aria-label="Close navigation menu"
 						onclick={() => (mobileMenuOpen = false)}
 					>
