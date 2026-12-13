@@ -23,10 +23,7 @@ export const getGhostArticleBySlug = async (slug: string) => {
 
 	let post;
 	try {
-		post = await ghostAPI.posts.read(
-			{ slug },
-			{ formats: ['html'], include: ['authors', 'tags'] }
-		);
+		post = await ghostAPI.posts.read({ slug }, { formats: ['html'], include: ['authors', 'tags'] });
 	} catch (error) {
 		if (
 			typeof error === 'object' &&

@@ -66,7 +66,9 @@
 		</div>
 
 		<!-- Link Groups -->
-		<div class="mt-[35px] grid grid-cols-2 gap-x-8 gap-y-8 md:mt-0 md:flex md:justify-between md:gap-16">
+		<div
+			class="mt-[35px] grid grid-cols-2 gap-x-8 gap-y-8 md:mt-0 md:flex md:justify-between md:gap-16"
+		>
 			{#each Object.entries(linkGroups) as [groupTitle, links]}
 				<div>
 					<p class="text-sm uppercase text-neutral-40">{groupTitle}</p>
