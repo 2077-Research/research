@@ -34,14 +34,6 @@
 		type="font/woff2"
 		crossorigin="anonymous"
 	/>
-	<link
-		rel="preload"
-		href="/fonts/KodeMono-Regular.woff2"
-		as="font"
-		type="font/woff2"
-		crossorigin="anonymous"
-	/>
-
 	<meta name="msapplication-TileColor" content="#da532c" />
 	<meta name="theme-color" content="#ffffff" />
 </svelte:head>

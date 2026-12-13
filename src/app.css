@@ -1,9 +1,43 @@
-/* @import '@fontsource-variable/inter'; */
-@import '@fontsource/ubuntu-mono';
-/* @import '@fontsource-variable/geist-mono'; */
-@import '@fontsource/ibm-plex-sans';
-@import '@fontsource/ibm-plex-sans/500.css';
-@import '@fontsource/ibm-plex-sans/600.css';
+@font-face {
+	font-family: 'Ubuntu Mono';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('@fontsource/ubuntu-mono/files/ubuntu-mono-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'IBM Plex Sans';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'IBM Plex Sans';
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url('@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'IBM Plex Sans';
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url('@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'OpenSans';
+	font-style: normal;
+	font-weight: 300 800;
+	font-display: swap;
+	src: url('@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2')
+		format('woff2-variations');
+}
 
 @tailwind base;
 @tailwind components;
@@ -233,16 +267,6 @@
 	src:
 		local('Charter'),
 		url('/fonts/CharterRegular.ttf') format('ttf');
-	font-display: swap;
-}
-
-@font-face {
-	font-family: 'OpenSans';
-	font-style: normal;
-	font-weight: normal;
-	src:
-		local('OpenSans'),
-		url('/fonts/OpenSans-VariableFont_wdth,wght.ttf') format('ttf');
 	font-display: swap;
 }
 
