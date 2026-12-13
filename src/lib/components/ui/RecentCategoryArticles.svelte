@@ -1,6 +1,12 @@
 <script lang="ts">
 	import type { ArticleMetadata } from '#lib/types/article';
 	import { getAuthorsText } from '#lib/utils/authors';
+	import {
+		ARTICLE_IMAGE_WIDTHS,
+		CARD_IMAGE_SIZES,
+		articleImageUrl,
+		responsiveImageSrcset
+	} from '#lib/utils/image';
 	import { ArrowRight } from 'lucide-svelte';
 	import Badge from './badge/badge.svelte';
 
@@ -97,18 +103,20 @@
 
 				<div class="flex flex-col gap-3">
 					{#each articles as article}
+						{@const thumbnailUrl = articleImageUrl(article.thumb_url || '')}
 						<div class="space-y-2 group relative">
 							<div class="aspect-[1/0.5] overflow-hidden rounded-sm">
 								<img
-									src={article.thumb_url || ''}
+									src={thumbnailUrl}
+									srcset={responsiveImageSrcset(thumbnailUrl, ARTICLE_IMAGE_WIDTHS)}
 									alt=""
 									loading="lazy"
 									fetchpriority="low"
 									decoding="async"
 									class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-									width={400}
-									height={300}
-									sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+									width="640"
+									height="320"
+									sizes={CARD_IMAGE_SIZES}
 								/>
 							</div>
 

@@ -141,5 +141,15 @@ describe('prepareArticleContent', () => {
 
 		expect(result.content.match(/loading="lazy"/g)).toHaveLength(2);
 		expect(result.content.match(/decoding="async"/g)).toHaveLength(2);
+		expect(result.content.match(/fetchpriority="low"/g)).toHaveLength(2);
+	});
+
+	it('proxies Ghost images while preserving intrinsic dimensions', () => {
+		const result = prepareArticleContent(`
+			<img src="https://ghost.2077.xyz/content/images/2026/12/chart.png" width="1200" height="675">
+		`);
+
+		expect(result.content).toContain('src="/article-media/2026/12/chart.png"');
+		expect(result.content).toContain('width="1200" height="675"');
 	});
 });

@@ -17,6 +17,7 @@
 	import TextSelectionLink from '#lib/components/ui/TextSelectionLink.svelte';
 	import type { Article } from '#lib/types/article';
 	import { formatCategorySlug } from '#lib/utils/format';
+	import { FEATURE_IMAGE_SIZES, articleImageUrl, responsiveImageSrcset } from '#lib/utils/image';
 	import { downloadPDF } from '#lib/utils/pdf-generator';
 	import { cn } from '#lib/utils/ui-components';
 	import { error } from '@sveltejs/kit';
@@ -45,10 +46,6 @@
 
 	function removeTrailingPeriod(str: string): string {
 		return str.endsWith('.') ? str.slice(0, -1) : str;
-	}
-
-	function articleImageUrl(url?: string) {
-		return url?.replace('https://ghost.2077.xyz/content/images/', '/article-media/') ?? '';
 	}
 
 	const baseUrl = new URL(page.url.href);
@@ -583,11 +580,13 @@
 
 {#snippet header(article: Article)}
 	<div class="relative pt-32">
-		<div class="rounded-[8px] overflow-hidden relative">
+		<div class="relative aspect-video overflow-hidden rounded-[8px] md:aspect-[2.5/1]">
 			<img
 				src={articleImageUrl(article.thumb_url)}
+				srcset={responsiveImageSrcset(article.thumb_url)}
+				sizes={FEATURE_IMAGE_SIZES}
 				alt={article.title}
-				class="w-full h-full aspect-video md:aspect-[1/0.4] object-cover pointer-events-none select-none"
+				class="absolute inset-0 h-full w-full select-none object-cover pointer-events-none"
 				loading="eager"
 				fetchpriority="high"
 				decoding="async"

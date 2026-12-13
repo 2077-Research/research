@@ -3,6 +3,12 @@
 	import type { ArticleMetadata } from '#lib/types/article';
 	import { getAuthorsText } from '#lib/utils/authors';
 	import { formatCategorySlug } from '#lib/utils/format';
+	import {
+		ARTICLE_IMAGE_WIDTHS,
+		CARD_IMAGE_SIZES,
+		articleImageUrl,
+		responsiveImageSrcset
+	} from '#lib/utils/image';
 	import { format } from 'date-fns';
 	import { ArrowRight } from 'lucide-svelte';
 	import Badge from './badge/badge.svelte';
@@ -41,10 +47,13 @@
 	});
 
 	const thumbnailUrl = $derived(
-		typeof article.thumb === 'string'
-			? article.thumb
-			: article.thumb?.data?.attributes?.url || article.thumb_url || ''
+		articleImageUrl(
+			typeof article.thumb === 'string'
+				? article.thumb
+				: article.thumb?.data?.attributes?.url || article.thumb_url || ''
+		)
 	);
+	const thumbnailSrcset = $derived(responsiveImageSrcset(thumbnailUrl, ARTICLE_IMAGE_WIDTHS));
 
 	const links = $derived(getAuthorsText(article.authors || []));
 	const formattedLinks = $derived(links === 'Unknown' ? '' : links);
@@ -68,15 +77,17 @@
 		></a> -->
 
 		<a href={`/${article.slug}`} data-sveltekit-preload-data aria-label="Go to article">
-			<div class="w-full max-w-[377.368px] min-h-[165px] flex-shrink-0 overflow-hidden">
+			<div class="w-full max-w-[377px] aspect-[377/165] flex-shrink-0 overflow-hidden">
 				<img
-					src={article.thumb_url || ''}
+					src={thumbnailUrl}
+					srcset={thumbnailSrcset}
+					sizes="(min-width: 768px) 377px, calc(100vw - 32px)"
 					alt=""
 					loading="lazy"
 					fetchpriority="low"
 					class="size-full object-cover group-hover:scale-105 transition will-change-transform"
 					decoding="async"
-					width={377.368}
+					width="377"
 					height={165}
 				/>
 			</div></a
@@ -164,14 +175,18 @@
 		{/if}
 
 		<a href={`/${article.slug}`} class="block group" data-sveltekit-preload-data>
-			<div class="overflow-hidden">
+			<div class="aspect-[2/1] overflow-hidden">
 				<img
 					src={thumbnailUrl || ''}
+					srcset={thumbnailSrcset}
+					sizes={CARD_IMAGE_SIZES}
 					alt=""
 					loading="lazy"
 					fetchpriority="low"
-					class="aspect-[1/0.5] object-cover rounded-t-lg group-hover:scale-105 transition will-change-transform"
+					class="size-full object-cover rounded-t-lg group-hover:scale-105 transition will-change-transform"
 					decoding="async"
+					width="640"
+					height="320"
 				/>
 			</div>
 

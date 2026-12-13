@@ -2,6 +2,12 @@
 	import { goto } from '$app/navigation';
 	import * as Carousel from '#lib/components/ui/carousel/index.js';
 	import type { ArticleMetadata } from '#lib/types/article';
+	import {
+		ARTICLE_IMAGE_WIDTHS,
+		CARD_IMAGE_SIZES,
+		articleImageUrl,
+		responsiveImageSrcset
+	} from '#lib/utils/image';
 	import { format } from 'date-fns';
 	import Badge from './badge/badge.svelte';
 
@@ -65,6 +71,7 @@
 					{#each articles as article, i}
 						{@const primaryCategory = getPrimaryCategory(article)?.name}
 						{@const formattedDate = format(article.created_at, 'dd MMM yyyy')}
+						{@const thumbnailUrl = articleImageUrl(article.thumb_url || '')}
 
 						<Carousel.Item
 							class="relative md:flex-none lg:w-[calc(100%/5)] md:w-[calc(100%/3)] overflow-hidden md:px-5 border-[#07494B] md:pt-7 md:pb-20"
@@ -95,11 +102,15 @@
 									class="flex max-md:aspect-[1/0.6] 2xl:aspect-[1/1] md:aspect-[15/17] items-center justify-center overflow-hidden"
 								>
 									<img
-										src={article.thumb_url || ''}
+										src={thumbnailUrl}
+										srcset={responsiveImageSrcset(thumbnailUrl, ARTICLE_IMAGE_WIDTHS)}
+										sizes={CARD_IMAGE_SIZES}
 										alt={`Thumbnail for article: ${article.title}`}
 										loading="lazy"
 										fetchpriority="low"
 										decoding="async"
+										width="640"
+										height="640"
 										class="!size-full object-cover group-hover:scale-105 transition will-change-transform"
 									/>
 								</div>

@@ -15,7 +15,15 @@ export default defineConfig({
 		enhancedImages(),
 		sveltekit({
 			preprocess: vitePreprocess(),
-			adapter: adapter({ maxDuration: 300 }),
+			adapter: adapter({
+				maxDuration: 300,
+				images: {
+					sizes: [320, 480, 640, 960, 1280],
+					formats: ['image/avif', 'image/webp'],
+					minimumCacheTTL: 86400,
+					domains: []
+				}
+			}),
 			csp: {
 				mode: 'auto',
 				directives: {

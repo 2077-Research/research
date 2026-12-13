@@ -1,4 +1,5 @@
 import { parseFragment, serialize } from 'parse5';
+import { ARTICLE_IMAGE_SIZES, articleImageUrl, responsiveImageSrcset } from '#lib/utils/image';
 
 type HtmlNode = {
 	nodeName?: string;
@@ -64,6 +65,8 @@ const ALLOWED_ATTRIBUTES = new Set([
 	'aria-describedby',
 	'width',
 	'height',
+	'srcset',
+	'sizes',
 	'loading',
 	'decoding',
 	'fetchpriority'
@@ -154,6 +157,13 @@ function hasSafeUrl(value: string, attributeName: string) {
 	return (attributeName === 'src' ? SAFE_MEDIA_PROTOCOLS : SAFE_LINK_PROTOCOLS).has(`${protocol}:`);
 }
 
+function hasSafeSrcset(value: string) {
+	return value.split(',').every((candidate) => {
+		const url = candidate.trim().split(/\s+/)[0];
+		return Boolean(url && hasSafeUrl(url, 'src'));
+	});
+}
+
 function sanitizeChildren(parent: HtmlNode) {
 	const children: HtmlNode[] = [];
 
@@ -181,6 +191,7 @@ function sanitizeChildren(parent: HtmlNode) {
 				return ['async', 'sync', 'auto'].includes(value.toLowerCase());
 			if (normalizedName === 'fetchpriority')
 				return ['high', 'low', 'auto'].includes(value.toLowerCase());
+			if (normalizedName === 'srcset') return hasSafeSrcset(value);
 			return (
 				ALLOWED_ATTRIBUTES.has(normalizedName) &&
 				!normalizedName.startsWith('on') &&
@@ -246,8 +257,19 @@ export function prepareArticleContent(html: string) {
 
 	function visit(node: HtmlNode, shareableAncestor = false) {
 		if (node.tagName === 'img') {
+			const source = attribute(node, 'src') ?? '';
+			const proxiedSource = articleImageUrl(source);
+			if (proxiedSource !== source) {
+				setAttribute(node, 'src', proxiedSource);
+				const srcset = responsiveImageSrcset(source);
+				if (srcset) {
+					setAttribute(node, 'srcset', srcset);
+					setAttribute(node, 'sizes', ARTICLE_IMAGE_SIZES);
+				}
+			}
 			if (!attribute(node, 'loading')) setAttribute(node, 'loading', 'lazy');
 			if (!attribute(node, 'decoding')) setAttribute(node, 'decoding', 'async');
+			if (!attribute(node, 'fetchpriority')) setAttribute(node, 'fetchpriority', 'low');
 			if (shouldPreserveImageColors(node)) setAttribute(node, 'data-theme-image', 'natural');
 		}
 

@@ -2,6 +2,12 @@
 	import type { ArticleMetadata } from '#lib/types/article';
 	import { getAuthorsText } from '#lib/utils/authors';
 	import { formatCategorySlug } from '#lib/utils/format';
+	import {
+		ARTICLE_IMAGE_WIDTHS,
+		FEATURE_IMAGE_SIZES,
+		articleImageUrl,
+		responsiveImageSrcset
+	} from '#lib/utils/image';
 	import { format } from 'date-fns';
 	import { gsap } from 'gsap';
 	import { ArrowRight } from 'lucide-svelte';
@@ -27,6 +33,10 @@
 
 	const authorText = $derived(getAuthorsText(article.authors || []));
 	const formattedAuthorText = $derived(authorText === 'Unknown' ? '' : authorText);
+	const thumbnailUrl = $derived(articleImageUrl(article.thumb_url || ''));
+	const thumbnailSrcset = $derived(
+		responsiveImageSrcset(article.thumb_url || '', ARTICLE_IMAGE_WIDTHS)
+	);
 
 	let child: HTMLDivElement | null = null;
 
@@ -53,10 +63,10 @@
 	class="relative group md:rounded-[16px] overflow-hidden md:border border-[#171717]"
 	onmouseenter={expand}
 	onmouseleave={collapse}
-	role="button"
-	tabindex="0"
+	role="group"
+	aria-label={`Featured article: ${article.title}`}
 >
-	<div class="flex md:aspect-[2.045/0.9] items-center justify-center">
+	<div class="flex aspect-video md:aspect-[2.045/0.9] items-center justify-center">
 		<a
 			href={`/${article.slug}`}
 			class="!size-full"
@@ -64,11 +74,15 @@
 			aria-label={`Thumbnail for article: ${article.title}`}
 		>
 			<img
-				src={article.thumb_url || ''}
+				src={thumbnailUrl}
+				srcset={thumbnailSrcset}
+				sizes={FEATURE_IMAGE_SIZES}
 				alt={`Thumbnail for article: ${article.title}`}
-				loading="lazy"
-				fetchpriority="low"
+				loading={isCategoryPage ? 'eager' : 'lazy'}
+				fetchpriority={isCategoryPage ? 'high' : 'low'}
 				decoding="async"
+				width="1280"
+				height="563"
 				class="size-full object-cover"
 			/>
 		</a>
