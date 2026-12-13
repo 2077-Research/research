@@ -262,3 +262,22 @@ test('desktop footnote references expose an accessible hover preview', async ({ 
 	await page.mouse.move(0, 0);
 	await expect(preview).toBeHidden();
 });
+
+test('mobile footnote references open a dismissible bottom sheet', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.addInitScript(() => localStorage.setItem('2077-cookie-consent', 'rejected'));
+	await page.goto('/collision-the-architecture-that-creates-onchain-nasdaq', {
+		waitUntil: 'networkidle'
+	});
+
+	const reference = page.locator('a[role="doc-noteref"]').first();
+	await reference.scrollIntoViewIfNeeded();
+	await reference.click();
+
+	const preview = page.locator('#footnote-preview');
+	await expect(preview).toBeVisible();
+	await expect(preview).toContainText('Even at the logical extreme');
+	await expect(preview.getByRole('link', { name: 'Read in context' })).toBeVisible();
+	await preview.getByRole('button', { name: 'Close footnote preview' }).click();
+	await expect(preview).toBeHidden();
+});
