@@ -21,6 +21,8 @@ const ALLOWED_TAGS = new Set([
 	'h2',
 	'h3',
 	'h4',
+	'h5',
+	'h6',
 	'p',
 	'a',
 	'strong',
@@ -71,7 +73,19 @@ const DROP_WITH_CONTENT = new Set(['script', 'style', 'iframe', 'object', 'embed
 const SAFE_LINK_PROTOCOLS = new Set(['http:', 'https:', 'mailto:', 'tel:']);
 const SAFE_MEDIA_PROTOCOLS = new Set(['http:', 'https:']);
 
-const SHAREABLE_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'p', 'blockquote', 'figure', 'pre', 'li']);
+const ANCHORABLE_TAGS = new Set([
+	'h1',
+	'h2',
+	'h3',
+	'h4',
+	'h5',
+	'h6',
+	'p',
+	'blockquote',
+	'figure',
+	'pre',
+	'li'
+]);
 
 function textContent(node: HtmlNode): string {
 	if (typeof node.value === 'string') return node.value;
@@ -198,22 +212,6 @@ function blockFingerprint(node: HtmlNode) {
 	return `${node.tagName}:${text || media}`;
 }
 
-function permalinkNode(id: string, parentNode: HtmlNode): HtmlNode {
-	return {
-		nodeName: 'a',
-		tagName: 'a',
-		namespaceURI: 'http://www.w3.org/1999/xhtml',
-		attrs: [
-			{ name: 'class', value: 'block-permalink' },
-			{ name: 'href', value: `#${id}` },
-			{ name: 'aria-label', value: 'Copy link to this block' },
-			{ name: 'title', value: 'Copy link to this block' }
-		],
-		childNodes: [],
-		parentNode
-	};
-}
-
 export function sanitizeArticleHtml(html: string) {
 	const fragment = parseFragment(html);
 	sanitizeChildren(fragment as unknown as HtmlNode);
@@ -226,6 +224,16 @@ export function prepareArticleContent(html: string) {
 	const usedIds = new Set<string>();
 	let currentHeading: TableOfContentsItem | null = null;
 	let fallbackIndex = 0;
+	let hasLevelOneHeading = false;
+
+	function detectLevelOneHeading(node: HtmlNode) {
+		if (node.tagName === 'h1') hasLevelOneHeading = true;
+		for (const child of node.childNodes ?? []) detectLevelOneHeading(child);
+	}
+
+	detectLevelOneHeading(fragment as unknown as HtmlNode);
+	const topHeading = hasLevelOneHeading ? 'h1' : 'h2';
+	const nestedHeading = hasLevelOneHeading ? 'h2' : 'h3';
 
 	function uniqueId(preferred: string) {
 		const base = preferred || `section-${++fallbackIndex}`;
@@ -292,7 +300,7 @@ export function prepareArticleContent(html: string) {
 			setAttribute(node, 'role', 'doc-footnote');
 		}
 
-		if (node.tagName === 'h1' || node.tagName === 'h2') {
+		if (node.tagName === topHeading || node.tagName === nestedHeading) {
 			const title = textContent(node).replace(/#/g, '').trim();
 			if (title) {
 				const existingId = attribute(node, 'id');
@@ -300,21 +308,21 @@ export function prepareArticleContent(html: string) {
 				setAttribute(node, 'id', id);
 
 				const item = { id, title, children: [] };
-				if (node.tagName === 'h2' && currentHeading) currentHeading.children.push(item);
+				if (node.tagName === nestedHeading && currentHeading) currentHeading.children.push(item);
 				else {
 					tableOfContents.push(item);
-					currentHeading = node.tagName === 'h1' ? item : null;
+					currentHeading = node.tagName === topHeading ? item : null;
 				}
 			}
 		}
 
-		const isShareable = Boolean(
-			node.tagName && SHAREABLE_TAGS.has(node.tagName) && !shareableAncestor
+		const isAnchorable = Boolean(
+			node.tagName && ANCHORABLE_TAGS.has(node.tagName) && !shareableAncestor
 		);
-		if (isShareable) {
+		if (isAnchorable) {
 			const existingId = attribute(node, 'id');
 			const headingIdWasClaimed = Boolean(
-				existingId && (node.tagName === 'h1' || node.tagName === 'h2')
+				existingId && (node.tagName === topHeading || node.tagName === nestedHeading)
 			);
 			const id =
 				headingIdWasClaimed && existingId
@@ -326,15 +334,10 @@ export function prepareArticleContent(html: string) {
 				'class',
 				[...new Set([...classNames.filter(Boolean), 'shareable-block'])].join(' ')
 			);
-			if (!node.childNodes?.some((child) => attribute(child, 'class') === 'block-permalink')) {
-				node.childNodes ??= [];
-				node.childNodes.push(permalinkNode(id, node));
-			}
 		}
 
 		for (const child of node.childNodes ?? []) {
-			if (attribute(child, 'class') !== 'block-permalink')
-				visit(child, shareableAncestor || isShareable);
+			visit(child, shareableAncestor || isAnchorable);
 		}
 	}
 

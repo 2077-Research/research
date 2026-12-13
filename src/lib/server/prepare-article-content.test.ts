@@ -32,7 +32,7 @@ describe('prepareArticleContent', () => {
 		]);
 	});
 
-	it('adds stable permalinks to prose blocks without nesting duplicate controls', () => {
+	it('adds stable block IDs without injecting permalink controls', () => {
 		const first = prepareArticleContent(`
 			<p>A paragraph that can move without losing its link.</p>
 			<blockquote><p>A nested quotation.</p></blockquote>
@@ -45,8 +45,24 @@ describe('prepareArticleContent', () => {
 		const id = first.content.match(/<p id="([^"]+)" class="shareable-block">/)?.[1];
 		expect(id).toMatch(/^block-/);
 		expect(reordered.content).toContain(`<p id="${id}" class="shareable-block">`);
-		expect(first.content.match(/class="block-permalink"/g)).toHaveLength(2);
-		expect(first.content).toContain(`href="#${id}"`);
+		expect(first.content).not.toContain('block-permalink');
+	});
+
+	it('builds a nested table of contents for semantic h2 and h3 article headings', () => {
+		const result = prepareArticleContent(`
+			<h2>Architecture</h2>
+			<h3>Safety</h3>
+			<h2>Evaluation</h2>
+		`);
+
+		expect(result.tableOfContents).toEqual([
+			{
+				id: 'architecture',
+				title: 'Architecture',
+				children: [{ id: 'safety', title: 'Safety', children: [] }]
+			},
+			{ id: 'evaluation', title: 'Evaluation', children: [] }
+		]);
 	});
 
 	it('normalizes percent-encoded heading IDs into working fragment links', () => {
@@ -57,7 +73,6 @@ describe('prepareArticleContent', () => {
 		`);
 
 		expect(result.content).toContain('id="what-s-new-today"');
-		expect(result.content).toContain('href="#what-s-new-today"');
 		expect(result.content).toContain('id="engine-s-details"');
 		expect(result.content).toContain('href="#engine-s-details"');
 		expect(result.tableOfContents[0]?.id).toBe('what-s-new-today');
