@@ -106,21 +106,23 @@ describe('prepareArticleContent', () => {
 		expect(result.content).toContain('href="#fnref1" role="doc-backlink"');
 	});
 
-	it('keeps photographs and explicitly marked memes in their natural colors', () => {
+	it('keeps images natural by default and adapts only explicitly marked images', () => {
 		const result = prepareArticleContent(`
 			<img src="https://example.com/chart.png" alt="Benchmark chart">
 			<img src="https://example.com/meme.jpg" alt="">
 			<img src="https://example.com/reaction.webp" alt="A protocol meme">
-			<img src="https://example.com/screenshot.png" class="no-theme-invert">
 			<a href="https://x.com/example/status/123">
 				<img src="https://example.com/tweet.png" alt="image.png">
 			</a>
+			<img src="https://example.com/dark-diagram.png" class="theme-invert">
 		`);
 
 		expect(result.content).toContain('src="https://example.com/chart.png" alt="Benchmark chart"');
-		expect(result.content).not.toContain('chart.png" alt="Benchmark chart" data-theme-image');
-		expect(result.content.match(/data-theme-image="natural"/g)).toHaveLength(4);
-		expect(result.content).toMatch(/tweet\.png" alt="image\.png"[^>]*data-theme-image="natural"/);
+		expect(result.content).not.toContain('data-theme-image="natural"');
+		expect(result.content.match(/data-theme-image="adaptive"/g)).toHaveLength(1);
+		expect(result.content).toMatch(
+			/dark-diagram\.png" class="theme-invert"[^>]*data-theme-image="adaptive"/
+		);
 	});
 
 	it('preserves safe native image loading hints', () => {

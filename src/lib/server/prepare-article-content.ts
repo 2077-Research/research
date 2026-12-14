@@ -134,28 +134,9 @@ function footnoteBacklinkTarget(node: HtmlNode): string | undefined {
 	}
 }
 
-function shouldPreserveImageColors(node: HtmlNode) {
-	const src = attribute(node, 'src') ?? '';
-	const metadata = `${attribute(node, 'alt') ?? ''} ${attribute(node, 'title') ?? ''}`;
+function shouldAdaptImageColors(node: HtmlNode) {
 	const classNames = (attribute(node, 'class') ?? '').split(/\s+/);
-	let ancestor = node.parentNode;
-	let linksToSocialPost = false;
-	while (ancestor) {
-		if (
-			ancestor.tagName === 'a' &&
-			/^https?:\/\/(?:www\.)?(?:x|twitter)\.com\//i.test(attribute(ancestor, 'href') ?? '')
-		) {
-			linksToSocialPost = true;
-			break;
-		}
-		ancestor = ancestor.parentNode;
-	}
-	return (
-		linksToSocialPost ||
-		/\.(?:jpe?g|gif)(?:[?#]|$)/i.test(src) ||
-		/\b(?:meme|photo|photograph|screenshot|tweet)\b/i.test(metadata) ||
-		classNames.includes('no-theme-invert')
-	);
+	return classNames.includes('theme-invert');
 }
 
 function hasSafeUrl(value: string, attributeName: string) {
@@ -283,7 +264,7 @@ export function prepareArticleContent(html: string) {
 			if (!attribute(node, 'loading')) setAttribute(node, 'loading', 'lazy');
 			if (!attribute(node, 'decoding')) setAttribute(node, 'decoding', 'async');
 			if (!attribute(node, 'fetchpriority')) setAttribute(node, 'fetchpriority', 'low');
-			if (shouldPreserveImageColors(node)) setAttribute(node, 'data-theme-image', 'natural');
+			if (shouldAdaptImageColors(node)) setAttribute(node, 'data-theme-image', 'adaptive');
 		}
 
 		const rawId = attribute(node, 'id');
