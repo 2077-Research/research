@@ -13,7 +13,7 @@ copied.
       JWT secret documented in `strapi-cms/README.md`, then update affected services.
 - [ ] Decide whether to rewrite the affected histories in the source repositories
       after rotation.
-- [ ] Enable secret scanning and push protection in the destination organization.
+- [x] Enable secret scanning and push protection in the destination organization.
 
 ## Open work from the source repositories
 

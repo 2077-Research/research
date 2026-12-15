@@ -1,6 +1,12 @@
-# Missing legacy image locator
+# Legacy external image recovery locator
 
-Generated from the current production Ghost HTML on 2026-12-16. Recover only exact originals; do not substitute similarly named images.
+Generated from production Ghost HTML on 2026-12-16. Recover only exact
+originals; do not substitute similarly named images. The latest production
+crawl found ten URLs still returning `404`: all five entries under
+`can-desci-save-science` and all five under
+`futures-of-ethereum-ii-improving-censorship-resistance`. The other entries
+responded during that crawl but remain on expiring Google-hosted URLs and are
+retained here for migration to Ghost-owned storage.
 
 ## a-complete-guide-to-uniswap-v4-1
 

@@ -1,6 +1,6 @@
 # Content asset audit
 
-Last audited: 2026-12-09
+Last audited: 2026-12-16
 
 The production crawl covered 61 pages and 640 unique image requests, including lazy-loaded article media. Repository-owned images, fonts, scripts, and styles were healthy.
 
@@ -19,6 +19,15 @@ same-origin article-media proxy. This is distinct from the expired Google Docs
 assets below: placeholder resolution repairs valid Ghost-owned files, whereas
 the Google-hosted failures still require recovery of the original images.
 
+A post-deployment crawl on 2026-12-16 covered 62 sitemap pages and 738 unique
+rendered image URLs. Every Ghost-owned placeholder image passed after retry.
+Ten external images still fail reproducibly: five in
+`can-desci-save-science` and five in
+`futures-of-ethereum-ii-improving-censorship-resistance`. A small number of
+Ghost image requests returned transient upstream errors during the concurrent
+crawl, then passed three sequential retries; they are not classified as
+missing assets.
+
 The crawl found 102 expired Google Docs image URLs across ten legacy articles. Forty-nine images were recovered from archived copies, validated as images, moved to Ghost-owned storage, and replaced by exact URL in both the Ghost HTML and Lexical content. The pre-change Ghost database and content backup is `/var/backups/ghost-2077/20261209T173404Z` on the VPS.
 
 ## Remaining external failures
@@ -31,10 +40,9 @@ The crawl found 102 expired Google Docs image URLs across ten legacy articles. F
 | `a-complete-guide-to-uniswap-v4-1`                                             |             18 |
 | `designing-cross-l2-interoperability-standards-the-impact-of-shared-resources` |             23 |
 
-Total previously confirmed outstanding: 53 images. A later user report described
-broader broken article media and confirmed that at least one of these known
-failures remains visible in production. The full production crawl must therefore
-be repeated before this inventory can be considered current or complete.
+Total historically confirmed outstanding: 53 images. The 2026-12-16 production
+re-crawl reduced the currently reproducible set to ten, but all 53 remain
+externally hosted and should eventually be moved to Ghost-owned storage.
 
 The current production HTML has been converted into a recovery worksheet at
 [`MISSING_IMAGE_LOCATOR.md`](./MISSING_IMAGE_LOCATOR.md). It records all 53
