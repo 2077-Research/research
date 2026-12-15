@@ -48,6 +48,9 @@ header for manual calls; Ghost webhook URLs may require the query-string form.
 
 ## Release and rollback
 
+For content releases, complete the
+[per-article publication checklist](./docs/ARTICLE_PUBLICATION_CHECKLIST.md).
+
 1. Merge a small, reviewed commit into `main` only after `pnpm check`, `pnpm lint`,
    `pnpm test:unit`, and `pnpm build` pass.
 2. Create a clean checkout of that commit, link it to the `2077-research` Vercel
