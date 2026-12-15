@@ -90,6 +90,7 @@ export type TableOfContents = z.infer<typeof TableOfContentsSchema>;
 
 export const FullArticleSchema = ArticleMetadataSchema.extend({
 	content: z.string(),
+	plaintext: z.string().optional(),
 	gpt_summary: z.string().optional(),
 	table_of_contents: z.array(TableOfContentsItemSchema)
 });
@@ -125,6 +126,7 @@ export interface ArticleMetadata {
 
 export interface Article extends ArticleMetadata {
 	content: string;
+	plaintext?: string;
 	gpt_summary?: string;
 	table_of_contents: TableOfContentsItem[];
 }

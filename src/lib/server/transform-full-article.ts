@@ -48,6 +48,7 @@ export function transformToFullArticle(articleData: PostOrPage) {
 			sponsorColor: '',
 			sponsorTextColor: '',
 			content: preparedArticle.content,
+			plaintext: articleData.plaintext || '',
 			gpt_summary: sanitizedSummary,
 			table_of_contents: preparedArticle.tableOfContents
 		};

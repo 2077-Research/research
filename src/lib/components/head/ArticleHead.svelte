@@ -25,6 +25,8 @@
 	{#if article}
 		<title>{sanitizedTitle}</title>
 		<link rel="canonical" href={sanitizedUrl} />
+		<link rel="alternate" type="text/markdown" href={`${sanitizedUrl}.md`} />
+		<link rel="alternate" type="application/rss+xml" title="2077 Research" href="/rss.xml" />
 		<meta charset="utf-8" />
 		<meta name="generator" content="2077 Research" />
 

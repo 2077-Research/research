@@ -15,6 +15,7 @@
 <svelte:head>
 	<title>{sanitizedTitle}</title>
 	<link rel="canonical" href={pageUrl} />
+	<link rel="alternate" type="application/rss+xml" title="2077 Research" href="/rss.xml" />
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<meta name="generator" content="2077 Research" />

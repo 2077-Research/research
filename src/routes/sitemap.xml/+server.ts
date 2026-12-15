@@ -6,7 +6,16 @@ interface SitemapArticle {
 	updated_at: string;
 }
 
-const staticPaths = ['/', '/reports', '/about', '/work-with-us', '/privacy-notice', '/authors'];
+const staticPaths = [
+	'/',
+	'/reports',
+	'/about',
+	'/work-with-us',
+	'/privacy-notice',
+	'/terms',
+	'/security',
+	'/authors'
+];
 
 function escapeXml(value: string): string {
 	return value.replace(/[<>&'"]/g, (character) => {
