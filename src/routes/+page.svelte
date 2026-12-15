@@ -65,9 +65,9 @@
 					class="text-base leading-[18px] md:text-[18px] md:leading-[24px] mb-[18px] text-neutral-5 max-w-[610px] font-hubot tracking-[0.18px]"
 				>
 					Navigate crypto’s evolving landscape <em>confidently</em>
-					{' '} with original research and insights that cut through the noise. At 2077 Research, we
-					explore the ideas, innovations, and breakthroughs shaping the future of crypto—so you can stay
-					ahead in an industry that never stands still
+					{' '} with original research and insights that cut through the noise. At 2077 Research, we explore
+					the ideas, innovations, and breakthroughs shaping the future of crypto—so you can stay ahead
+					in an industry that never stands still
 				</p>
 
 				<p
