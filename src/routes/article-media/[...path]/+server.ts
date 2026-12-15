@@ -1,10 +1,9 @@
 import { error } from '@sveltejs/kit';
+import { isSafeImagePath } from '#lib/server/image-path';
 import type { RequestHandler } from './$types';
 
-const safePath = /^[a-zA-Z0-9/_-]+\.[a-zA-Z0-9]+$/;
-
 export const GET: RequestHandler = async ({ fetch, params }) => {
-	if (!params.path || !safePath.test(params.path) || params.path.includes('..')) {
+	if (!isSafeImagePath(params.path)) {
 		throw error(400, 'Invalid image path');
 	}
 
