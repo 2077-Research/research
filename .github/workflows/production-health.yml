@@ -27,9 +27,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          article_response="${RUNNER_TEMP}/representative-article.html"
           curl --fail-with-body --silent --show-error \
             --header 'Accept: text/html' \
             --user-agent 'Mozilla/5.0 2077-healthcheck' \
             --max-time 20 --retry 2 --retry-all-errors \
-            https://research.2077.xyz/block-stm_vs_sealevel |
-            grep --quiet 'id="article-page"'
+            --output "${article_response}" \
+            https://research.2077.xyz/block-stm_vs_sealevel
+          grep --quiet 'id="article-page"' "${article_response}"
