@@ -36,6 +36,10 @@ broader broken article media and confirmed that at least one of these known
 failures remains visible in production. The full production crawl must therefore
 be repeated before this inventory can be considered current or complete.
 
+The current production HTML has been converted into a recovery worksheet at
+[`MISSING_IMAGE_LOCATOR.md`](./MISSING_IMAGE_LOCATOR.md). It records all 53
+remaining URLs with their article, alt text, and nearby caption/context.
+
 The August 2025 Ghost export and its 1,067-file content archive were also inspected. The affected posts retain these images only as external Google Docs URLs. Similarly named local figures in the archive are separate images already embedded elsewhere in the same articles, so they must not be substituted for the missing assets.
 
 ## Mandatory re-audit scope
