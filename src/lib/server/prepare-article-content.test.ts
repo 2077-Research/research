@@ -158,4 +158,13 @@ describe('prepareArticleContent', () => {
 		expect(result.content).toContain('src="/article-media/2026/12/chart.png"');
 		expect(result.content).toContain('width="1200" height="675"');
 	});
+
+	it('resolves Ghost export placeholders through the article media proxy', () => {
+		const result = prepareArticleContent(`
+			<img src="__GHOST_URL__/content/images/2025/03/starknet.webp" alt="Starknet diagram">
+		`);
+
+		expect(result.content).toContain('src="/article-media/2025/03/starknet.webp"');
+		expect(result.content).not.toContain('__GHOST_URL__');
+	});
 });

@@ -5,11 +5,16 @@ export const CARD_IMAGE_SIZES =
 	'(min-width: 1024px) calc((100vw - 80px) / 3), (min-width: 768px) calc((100vw - 56px) / 2), calc(100vw - 32px)';
 
 const ghostImagePrefix = 'https://ghost.2077.xyz/content/images/';
+const ghostImagePlaceholderPrefix = '__GHOST_URL__/content/images/';
 
 export function articleImageUrl(url = '') {
-	return url.startsWith(ghostImagePrefix)
-		? `/article-media/${url.slice(ghostImagePrefix.length)}`
-		: url;
+	const imagePath = url.startsWith(ghostImagePrefix)
+		? url.slice(ghostImagePrefix.length)
+		: url.startsWith(ghostImagePlaceholderPrefix)
+			? url.slice(ghostImagePlaceholderPrefix.length)
+			: undefined;
+
+	return imagePath ? `/article-media/${imagePath}` : url;
 }
 
 export function responsiveImageSrcset(
