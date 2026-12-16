@@ -87,7 +87,7 @@
 				>
 			</div>
 
-			<div class="md:min-w-[689px] md:min-h-[608px]">
+			<div class="hero-hand md:min-w-[689px] md:min-h-[608px]">
 				<enhanced:img
 					src="/static/HAND_ELEMENT.webp"
 					class="mix-blend-screen pointer-events-none select-none"
@@ -141,3 +141,29 @@
 </div>
 
 <ScrollToTopButton />
+
+<style>
+	.hero-hand {
+		-webkit-mask-image:
+			linear-gradient(to right, transparent 0%, #000 14%, #000 84%, transparent 100%),
+			linear-gradient(to bottom, transparent 0%, #000 10%, #000 72%, transparent 100%);
+		-webkit-mask-composite: source-in;
+		mask-image:
+			linear-gradient(to right, transparent 0%, #000 14%, #000 84%, transparent 100%),
+			linear-gradient(to bottom, transparent 0%, #000 10%, #000 72%, transparent 100%);
+		mask-composite: intersect;
+	}
+
+	@media (min-width: 1024px) {
+		.hero-hand {
+			-webkit-mask-image:
+				linear-gradient(to right, transparent 0%, #000 22%, #000 100%),
+				linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+			-webkit-mask-composite: source-in;
+			mask-image:
+				linear-gradient(to right, transparent 0%, #000 22%, #000 100%),
+				linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+			mask-composite: intersect;
+		}
+	}
+</style>
