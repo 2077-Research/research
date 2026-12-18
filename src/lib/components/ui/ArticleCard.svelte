@@ -73,10 +73,10 @@
 			href={`/${article.slug}`}
 			data-sveltekit-preload-data
 			class="absolute inset-0 z-20"
-			aria-label="Go to article"
+			aria-label={article.title}
 		></a> -->
 
-		<a href={`/${article.slug}`} data-sveltekit-preload-data aria-label="Go to article">
+		<a href={`/${article.slug}`} data-sveltekit-preload-data aria-label={article.title}>
 			<div class="w-full max-w-[377px] aspect-[377/165] flex-shrink-0 overflow-hidden">
 				<img
 					src={thumbnailUrl}
@@ -94,7 +94,7 @@
 		>
 
 		<div class="flex-1 space-y-2.5">
-			{#if !hideCategory}
+			{#if !hideCategory && category?.name}
 				<a
 					href={`/category/${formatCategorySlug(category?.name || '')}`}
 					data-sveltekit-preload-data
@@ -111,7 +111,7 @@
 			<a
 				href={`/${article.slug}`}
 				data-sveltekit-preload-data
-				aria-label="Go to article"
+				aria-label={article.title}
 				class="block"
 			>
 				<h3

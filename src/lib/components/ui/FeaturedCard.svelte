@@ -123,9 +123,12 @@
 
 		<a href={`/${article.slug}`} class="px-6 max-md:pb-6 block" data-sveltekit-preload-data>
 			<div>
-				<h3 class="text-[28px] md:text-[32px] font-powerGroteskBold font-bold leading-8 mt-4">
+				<svelte:element
+					this={isCategoryPage ? 'h2' : 'h3'}
+					class="text-[28px] md:text-[32px] font-powerGroteskBold font-bold leading-8 mt-4"
+				>
 					{article.title}
-				</h3>
+				</svelte:element>
 
 				<p class="md:hidden mt-2 text-sm text-neutral-40">{article.summary}</p>
 			</div>

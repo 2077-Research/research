@@ -120,37 +120,37 @@
 							{@const formattedDate = format(article.updated_at, 'dd MMM yyyy')}
 
 							<div class="relative">
-								<div class="flex items-center justify-between">
-									<a
-										href={`/category/${formatCategorySlug(category?.name || '')}`}
-										data-sveltekit-preload-data
-									>
-										<Badge
-											variant="rectangularFilled"
-											class="bg-[var(--tag)] !text-[color:var(--tag-ink)] py-1.5 px-2 mb-1 hover:bg-[var(--tag)]"
+								{#if category?.name}<div class="flex items-center justify-between">
+										<a
+											href={`/category/${formatCategorySlug(category?.name || '')}`}
+											data-sveltekit-preload-data
 										>
-											{category?.name}
-										</Badge>
-									</a>
+											<Badge
+												variant="rectangularFilled"
+												class="bg-[var(--tag)] !text-[color:var(--tag-ink)] py-1.5 px-2 mb-1 hover:bg-[var(--tag)]"
+											>
+												{category?.name}
+											</Badge>
+										</a>
 
-									<a
-										href={`/category/${formatCategorySlug(category?.name || '')}`}
-										class="flex font-mono text-neutral-20 items-center gap-1 text-xs hover:text-primary/60 transition-colors group/button"
-										data-sveltekit-preload-data
-									>
-										View all
-										<ArrowRight
-											class="w-3 h-3 group-hover/button:translate-x-1 transition-transform"
-										/>
-									</a>
-								</div>
-
+										<a
+											href={`/category/${formatCategorySlug(category?.name || '')}`}
+											class="flex font-mono text-neutral-20 items-center gap-1 text-xs hover:text-primary/60 transition-colors group/button"
+											data-sveltekit-preload-data
+										>
+											View all
+											<ArrowRight
+												class="w-3 h-3 group-hover/button:translate-x-1 transition-transform"
+											/>
+										</a>
+									</div>
+								{/if}
 								<div class="relative group">
 									<a
 										href={`/${article.slug}`}
 										data-sveltekit-preload-data
 										class="absolute inset-0 z-20"
-										aria-label="Go to article"
+										aria-label={article.title}
 									></a>
 
 									<div class="overflow-hidden">
@@ -200,7 +200,7 @@
 									href={`/${article.slug}`}
 									data-sveltekit-preload-data
 									class="absolute inset-0 z-20"
-									aria-label="Go to article"
+									aria-label={article.title}
 								></a>
 
 								<div class="w-full max-w-[377.368px] min-h-[165px] flex-shrink-0 overflow-hidden">
@@ -213,17 +213,17 @@
 								</div>
 
 								<div class="flex-1 space-y-2.5">
-									<a
-										href={`/category/${formatCategorySlug(category?.name || '')}`}
-										data-sveltekit-preload-data
-									>
-										<Badge
-											variant="rectangularFilled"
-											class="bg-[var(--tag)] !text-[color:var(--tag-ink)] py-1.5 px-2 font-mono relative z-50"
+									{#if category?.name}<a
+											href={`/category/${formatCategorySlug(category?.name || '')}`}
+											data-sveltekit-preload-data
 										>
-											{category?.name}
-										</Badge>
-									</a>
+											<Badge
+												variant="rectangularFilled"
+												class="bg-[var(--tag)] !text-[color:var(--tag-ink)] py-1.5 px-2 font-mono relative z-50"
+											>
+												{category?.name}
+											</Badge>
+										</a>{/if}
 
 									<h3
 										class="font-powerGroteskBold text-[18px] md:text-[28px] leading-tight text-neutral-20 group-hover:underline underline-offset-[3px]"
