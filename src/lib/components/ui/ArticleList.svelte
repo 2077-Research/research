@@ -2,14 +2,10 @@
 	import { page } from '$app/state';
 	import type { ArticleMetadata } from '#lib/types/article';
 
-	import { cn } from '#lib/utils/ui-components';
 	import { ArrowDown } from 'lucide-svelte';
 	import { tick, untrack } from 'svelte';
-	import { slide } from 'svelte/transition';
 	import ArticleCard from './ArticleCard.svelte';
 	import FeaturedCard from './FeaturedCard.svelte';
-	import Grid from './icons/Grid.svelte';
-	import List from './icons/List.svelte';
 	const ARTICLES_PER_PAGE = 9;
 
 	const {
@@ -27,24 +23,15 @@
 		disableCategory?: boolean;
 		hideFeatured?: boolean;
 	} = $props();
-	let search = $state('');
-	let selectedCategory = $state('');
 	let visibleArticles = $state(untrack(() => articlesPerPage));
 	let loading = $state(false);
-
+	const selectedCategory = $derived(page.url.searchParams.get('highlight'));
 	const filteredArticles = $derived(
-		articles
-			.filter((article) => {
-				const categoryMatch = selectedCategory
-					? article.categories.some((category) => category.name === selectedCategory)
-					: true;
-				return categoryMatch;
-			})
-			.filter((article) => {
-				const titleMatch = article.title.toLowerCase().includes(search.toLowerCase());
-				const summaryMatch = article.summary.toLowerCase().includes(search.toLowerCase());
-				return titleMatch || summaryMatch;
-			})
+		selectedCategory
+			? articles.filter((article) =>
+					article.categories.some((category) => category.name === selectedCategory)
+				)
+			: articles
 	);
 
 	async function loadMore() {
@@ -63,14 +50,7 @@
 		visibleArticles = selectedCategory ? Number.MAX_SAFE_INTEGER : articlesPerPage;
 	});
 
-	$effect(() => {
-		const highlightParam = page.url.searchParams.get('highlight');
-		selectedCategory = highlightParam || '';
-	});
-
 	const firstArticle = $derived(filteredArticles[0]);
-
-	let viewStyle = $state<'GRID' | 'LIST'>('GRID');
 </script>
 
 <div>
@@ -105,58 +85,17 @@
 	{/if}
 
 	<section class="reports-list py-14 bg-background">
-		{#if filteredArticles.slice(hideFeatured ? 0 : 1, visibleArticles).length > 0}
-			<div class="container flex items-center justify-between mb-10">
-				<h2 class="sr-only">Articles</h2>
-
-				<div class="max-md:hidden flex items-center gap-2">
-					<button
-						class={cn(
-							'md:bg-backgroundLighter border border-neutral-80 h-10 flex items-center justify-center gap-1 text-sm p-1.5 md:p-2.5 rounded-[8px] transition',
-							viewStyle === 'GRID' && 'bg-transparent text-neutral-40'
-						)}
-						aria-pressed={viewStyle === 'LIST'}
-						onclick={() => (viewStyle = 'LIST')}
-					>
-						<List />
-
-						<span class="max-md:hidden">List View</span>
-					</button>
-
-					<button
-						class={cn(
-							'md:bg-backgroundLighter border border-neutral-80 h-10 flex items-center justify-center gap-1 text-sm p-1.5 md:p-2.5 rounded-[8px] transition',
-							viewStyle === 'LIST' && 'bg-transparent text-neutral-40'
-						)}
-						aria-pressed={viewStyle === 'GRID'}
-						onclick={() => (viewStyle = 'GRID')}
-					>
-						<Grid />
-
-						<span class="max-md:hidden">Grid View</span>
-					</button>
-				</div>
-			</div>
-		{/if}
-
+		<h2 class="sr-only">Articles</h2>
 		<div
-			class={cn(
-				'container',
-				viewStyle === 'GRID' &&
-					'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-10 md:gap-y-[67px] gap-x-6 justify-center',
-				viewStyle === 'LIST' && 'divide-y divide-neutral-80'
-			)}
+			class="container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-10 md:gap-y-[67px] gap-x-6"
 		>
-			{#each filteredArticles.slice(hideFeatured ? 0 : 1, visibleArticles) as article, index}
-				<div transition:slide={{ delay: 100 * (index % articlesPerPage) }}>
-					<ArticleCard
-						{viewStyle}
-						{article}
-						hideInfo={false}
-						hideSummary={false}
-						hideCategory={disableCategory}
-					/>
-				</div>
+			{#each filteredArticles.slice(hideFeatured ? 0 : 1, visibleArticles) as article (article.id)}
+				<ArticleCard
+					{article}
+					hideInfo={false}
+					hideSummary={false}
+					hideCategory={disableCategory}
+				/>
 			{/each}
 
 			{#if loading}
