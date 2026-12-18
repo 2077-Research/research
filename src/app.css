@@ -292,6 +292,11 @@
 
 @layer base {
 	:root {
+		--ink-accent: #0cdee9;
+		--panel: #19191a;
+		--section: #010102;
+		--tag: #fff;
+		--tag-ink: #333;
 		--font-mono: 'Ubuntu Mono', monospace;
 		--font-power: 'Hubot Sans', sans-serif;
 		--font-hubot: 'Hubot Sans', sans-serif;
@@ -343,6 +348,11 @@
 
 	:root[data-reading-theme='white'] {
 		color-scheme: light;
+		--ink-accent: #006970;
+		--panel: #fff;
+		--section: #f2f6f6;
+		--tag: #dff3f3;
+		--tag-ink: #07565c;
 		--background: 0 0% 98%;
 		--background-lighter: 0 0% 94%;
 		--foreground: 240 4% 5%;
@@ -389,7 +399,7 @@
 	}
 
 	:root[data-reading-theme='white'] header {
-		background-color: rgb(250 250 250 / 0.92);
+		background-color: hsl(var(--background) / 0.97);
 		box-shadow: 0 1px 0 rgb(31 35 40 / 10%);
 		backdrop-filter: blur(12px);
 	}

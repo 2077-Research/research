@@ -100,7 +100,7 @@
 	}
 
 	.toc-panel {
-		@apply rounded-lg border border-white/10 bg-white/[0.025] p-3;
+		@apply rounded-lg border border-neutral-80 bg-backgroundLighter p-3;
 	}
 
 	.toc-panel summary {
@@ -121,16 +121,16 @@
 	}
 
 	.toc-panel nav {
-		@apply mt-3 border-l border-white/10 pl-3;
+		@apply mt-3 border-l border-neutral-80 pl-3;
 	}
 
 	.toc-link {
-		@apply rounded-r-md px-2 no-underline hover:bg-white/5;
+		@apply rounded-r-md px-2 no-underline hover:bg-secondary;
 		color: inherit;
 	}
 
 	.desktop-toc-panel {
-		width: 2.25rem;
+		width: 2.75rem;
 		overflow: hidden;
 		padding: 0.5rem;
 		border-color: transparent;
@@ -172,6 +172,7 @@
 		gap: 0.5rem;
 		padding-right: 0;
 		padding-left: 0;
+		min-height: 24px;
 	}
 
 	.desktop-toc .toc-link::before {
@@ -186,7 +187,7 @@
 
 	.desktop-toc .toc-link.active::before {
 		width: 1.25rem;
-		background: #0cdee9;
+		background: var(--ink-accent);
 		box-shadow: 0 0 7px rgb(12 222 233 / 0.8);
 		opacity: 1;
 	}
@@ -202,6 +203,8 @@
 	}
 
 	.desktop-toc:not(:hover):not(:focus-within) .toc-link {
+		min-height: 0;
+		pointer-events: none;
 		padding-top: 2px;
 		padding-bottom: 2px;
 		line-height: 0;
