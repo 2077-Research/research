@@ -29,6 +29,7 @@ export type Author = {
 	username: string;
 	bio: string | null;
 	twitter_username: string;
+	profile_only?: boolean;
 	articles?: ArticleMetadata[];
 };
 

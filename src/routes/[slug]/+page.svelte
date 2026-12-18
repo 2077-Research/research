@@ -41,7 +41,7 @@
 	type PrismApi = typeof import('prismjs');
 	let prism: Promise<PrismApi> | undefined;
 
-	const { data } = $props<{ data: PageData }>();
+	const { data }: { data: PageData } = $props();
 	const article = $derived(data.article ?? error(404, 'Article not found'));
 
 	function removeTrailingPeriod(str: string): string {
