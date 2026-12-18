@@ -6,18 +6,16 @@
 	type $$Props = DialogPrimitive.OverlayProps;
 
 	let className: $$Props['class'] = undefined;
-	export let transition: $$Props['transition'] = fade;
-	export let transitionConfig: $$Props['transitionConfig'] = {
-		duration: 150,
-		opacity: 0.2
-	};
 	export { className as class };
 </script>
 
 <DialogPrimitive.Overlay
-	{transition}
-	{transitionConfig}
+	forceMount
 	class={cn('bg-background/80 fixed inset-0 z-50 backdrop-blur-sm', className)}
 	aria-hidden="true"
 	{...$$restProps}
-/>
+	>{#snippet child({ props, open })}{#if open}<div
+				{...props}
+				transition:fade={{ duration: 200 }}
+			></div>{/if}{/snippet}</DialogPrimitive.Overlay
+>

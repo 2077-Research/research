@@ -9,7 +9,7 @@
 	}: { class?: string; items: { title: string; content: string | Snippet }[] } = $props();
 </script>
 
-<Accordion.Root class={className} multiple>
+<Accordion.Root class={className} type="multiple">
 	{#each items as item, i}
 		<Accordion.Item
 			value={String(i)}
@@ -30,17 +30,16 @@
 				</Accordion.Trigger>
 			</Accordion.Header>
 
-			<Accordion.Content
-				transition={slide}
-				transitionConfig={{ duration: 200 }}
-				class="pb-6 text-sm md:text-base px-4 md:px-6"
+			<Accordion.Content forceMount class="pb-6 text-sm md:text-base px-4 md:px-6">
+				{#snippet child({ props, open })}
+					{#if open}<div {...props} transition:slide={{ duration: 200 }}>
+							{#if typeof item.content === 'string'}
+								{item.content}
+							{:else}
+								{@render item.content()}
+							{/if}
+						</div>{/if}{/snippet}</Accordion.Content
 			>
-				{#if typeof item.content === 'string'}
-					{item.content}
-				{:else}
-					{@render item.content()}
-				{/if}
-			</Accordion.Content>
 		</Accordion.Item>
 	{/each}
 </Accordion.Root>

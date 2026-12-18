@@ -13,11 +13,11 @@
 		tableOfContents,
 		variant = 'both',
 		side = 'left'
-	} = $props<{
+	}: {
 		tableOfContents: TableOfContentsItem[];
 		variant?: 'desktop' | 'mobile' | 'both';
 		side?: 'left' | 'right';
-	}>();
+	} = $props();
 	let activeId = $state('');
 
 	onMount(() => {
