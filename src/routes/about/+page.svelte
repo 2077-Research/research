@@ -4,21 +4,6 @@
 	import ScrollToTopButton from '#lib/components/ui/ScrollToTopButton.svelte';
 	import TeamCard from '#lib/components/ui/TeamCard.svelte';
 	import { ArrowRight, ArrowUpRight } from 'lucide-svelte';
-
-	const metrics = [
-		{
-			number: '120+',
-			title: 'Articles Published'
-		},
-		{
-			number: '12K+',
-			title: 'Monthly Readers'
-		},
-		{
-			number: '23',
-			title: 'Contributors'
-		}
-	];
 </script>
 
 <BaseHead />
@@ -36,17 +21,6 @@
 					providing actionable insights, we empower our audience to make informed decisions across a
 					fast-moving crypto ecosystem.
 				</p>
-
-				<div class="flex items-center flex-wrap gap-2 mt-7">
-					{#each metrics as metric}
-						<div
-							class="h-[37px] bg-backgroundLighter border border-neutral-80 px-3.5 py-2.5 flex items-center justify-center gap-2 rounded-[4px] text-sm font-mono text-neutral-40"
-						>
-							<span class="text-foreground font-bold">{metric.number}</span>
-							<span class="capitalize">{metric.title}</span>
-						</div>
-					{/each}
-				</div>
 
 				<div
 					class="rounded-[100px] bg-backgroundLighter border border-neutral-80 pl-[50px] py-[18px] pr-5 mt-[56px] h-[102px] flex items-center relative group overflow-hidden max-md:hidden"
