@@ -29,7 +29,7 @@ test('privacy notice can be closed and stays closed', async ({ page }) => {
 	expect(await page.evaluate(() => localStorage.getItem('2077-cookie-consent'))).toBe('rejected');
 });
 
-test('light mode preserves the dark hero and readable navigation', async ({ page }) => {
+test('light mode uses a light hero and readable navigation', async ({ page }) => {
 	await page.addInitScript(() => {
 		localStorage.setItem('2077-cookie-consent', 'rejected');
 		localStorage.setItem('2077-reading-theme', 'white');
@@ -37,10 +37,10 @@ test('light mode preserves the dark hero and readable navigation', async ({ page
 	await page.goto('/');
 
 	await expect(page.locator('html')).toHaveAttribute('data-reading-theme', 'white');
-	await expect(page.getByLabel('Hero')).toHaveCSS('background-color', 'rgb(1, 1, 2)');
+	await expect(page.getByLabel('Hero')).toHaveCSS('background-color', 'rgb(250, 250, 250)');
 	await expect(page.getByRole('heading', { level: 1, name: /crypto research/i })).toHaveCSS(
 		'color',
-		'rgb(255, 255, 255)'
+		'rgb(12, 12, 13)'
 	);
 	await expect(
 		page
@@ -57,7 +57,7 @@ test('light mode keeps research and about page surfaces readable', async ({ page
 
 	await page.goto('/reports');
 	await expect(page.locator('.reports-list')).toHaveCSS('background-color', 'rgb(250, 250, 250)');
-	await expect(page.getByRole('heading', { level: 2, name: 'Featured Research' })).toHaveCSS(
+	await expect(page.getByRole('heading', { level: 1, name: 'Featured Research' })).toHaveCSS(
 		'color',
 		'rgb(12, 12, 13)'
 	);
@@ -127,6 +127,8 @@ test('article survives repeat navigation and exposes a revealable table of conte
 			.evaluate((panel) => getComputedStyle(panel).borderTopColor)
 	).not.toBe('rgba(0, 0, 0, 0)');
 
+	await expect(toc.locator('.toc-link').first()).toBeVisible();
+	expect((await toc.locator('.toc-link').first().boundingBox())?.height).toBeGreaterThanOrEqual(24);
 	const navThemeToggle = page.getByRole('button', { name: 'Switch to light mode' });
 	await navThemeToggle.click();
 	expect(await page.locator('html').getAttribute('data-reading-theme')).toBe('white');
@@ -139,7 +141,10 @@ test('article survives repeat navigation and exposes a revealable table of conte
 		'background-color',
 		'rgb(246, 248, 250)'
 	);
-	await expect(page.locator('#content-container img').first()).not.toHaveCSS('filter', 'none');
+	await expect(page.locator('#content-container img:not([data-theme-image])').first()).toHaveCSS(
+		'filter',
+		'none'
+	);
 	await expect(page.locator('#content-container img').first()).toHaveCSS('border-top-width', '1px');
 	await expect(page.locator('#content-container img[src*="35_pn7auw"]').first()).toHaveCSS(
 		'filter',
@@ -280,4 +285,24 @@ test('mobile footnote references open a dismissible bottom sheet', async ({ page
 	await expect(preview.getByRole('link', { name: 'Read in context' })).toBeVisible();
 	await preview.getByRole('button', { name: 'Close footnote preview' }).click();
 	await expect(preview).toBeHidden();
+});
+
+test('mobile navigation and sharing open above the page in light mode', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.addInitScript(() => {
+		localStorage.setItem('2077-reading-theme', 'white');
+		localStorage.setItem('2077-cookie-consent', 'rejected');
+	});
+	await page.goto('/collision-the-architecture-that-creates-onchain-nasdaq');
+	for (const [trigger, name] of [
+		['Open navigation menu', 'Navigation menu'],
+		['Share article', 'Share this article']
+	]) {
+		await page.getByRole('button', { name: trigger, exact: true }).click();
+		const dialog = page.getByRole('dialog', { name });
+		await expect(dialog).toBeVisible();
+		expect(await dialog.evaluate((el) => el.matches(':modal'))).toBe(true);
+		await page.keyboard.press('Escape');
+		await expect(dialog).toBeHidden();
+	}
 });
