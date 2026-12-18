@@ -88,12 +88,12 @@
 	{#if currentPage * articlesPerPage >= filteredArticles.length && filteredArticles.length > 0}
 		<div class="relative mt-10 mb-[113px]">
 			<div class="flex justify-center">
-				<span class="text-neutral-5 z-20 relative bg-[#0C0C0D] block px-[35px] text-xs font-mono"
+				<span class="text-neutral-5 z-20 relative bg-background block px-[35px] text-xs font-mono"
 					>No more articles to load :)</span
 				>
 			</div>
 
-			<div class="w-full h-px bg-[#161616] top-1/2 -translate-y-1/2 absolute"></div>
+			<div class="w-full h-px bg-neutral-80 top-1/2 -translate-y-1/2 absolute"></div>
 		</div>
 	{/if}
 </div>
