@@ -306,3 +306,42 @@ test('mobile navigation and sharing open above the page in light mode', async ({
 		await expect(dialog).toBeHidden();
 	}
 });
+
+test('library categories stay out of grid layout and reveal on focus or hover', async ({
+	page
+}) => {
+	await page.addInitScript(() => localStorage.setItem('2077-cookie-consent', 'rejected'));
+	await page.goto('/reports', { waitUntil: 'domcontentloaded' });
+	await expect(page.getByRole('button', { name: /List View|Grid View/ })).toHaveCount(0);
+	const cards = page.locator('.reports-list .article-tile');
+	const category = cards.first().getByRole('link', { name: /^View all / });
+	await expect(category).toHaveCSS('opacity', '0');
+	await category.focus();
+	await expect(category).toHaveCSS('opacity', '1');
+	await category.blur();
+	await cards.first().hover();
+	await expect(category).toHaveCSS('opacity', '1');
+	const tops = await cards
+		.locator('img')
+		.evaluateAll((images) =>
+			images.slice(0, 3).map((image) => image.parentElement!.getBoundingClientRect().top)
+		);
+	expect(tops).toHaveLength(3);
+	expect(new Set(tops).size).toBe(1);
+});
+
+test('testimonials advance on a neighboring card hover and support the previous arrow', async ({
+	page
+}) => {
+	await page.addInitScript(() => localStorage.setItem('2077-cookie-consent', 'rejected'));
+	await page.goto('/', { waitUntil: 'domcontentloaded' });
+	const carousel = page.getByRole('group', { name: 'Testimonials' });
+	const link = carousel.getByLabel('Tweet link');
+	await carousel.scrollIntoViewIfNeeded();
+	const original = await link.getAttribute('href');
+	const box = await link.boundingBox();
+	await page.mouse.move(box!.x + box!.width + 110, box!.y + box!.height / 2);
+	await expect(link).not.toHaveAttribute('href', original!);
+	await carousel.getByRole('button', { name: 'Previous slide' }).click();
+	await expect(link).toHaveAttribute('href', original!);
+});
