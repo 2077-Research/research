@@ -74,10 +74,17 @@
 				</p>
 				<p class="text-base flex items-center gap-1.5">
 					Send an e-mail to {' '}
-					<a href="mailto:research@2077.xyz" class="text-[#0BC8D2] hover:underline font-medium"
+					<a
+						href="mailto:research@2077.xyz"
+						class="text-[color:var(--ink-accent)] hover:underline font-medium"
 						>research@2077.xyz
 					</a>
-					<button onclick={handleCopyEmail} disabled={copied}>
+					<button
+						aria-label={copied ? 'Email copied' : 'Copy email address'}
+						class="inline-grid size-8 place-items-center align-middle"
+						onclick={handleCopyEmail}
+						disabled={copied}
+					>
 						{#if !copied}
 							<Copy class="size-4 text-neutral-60" />
 						{:else}
@@ -98,12 +105,12 @@
 		/>
 
 		<div class="absolute left-1/2 -translate-x-1/2 z-30 top-0 mt-6 md:mt-14">
-			<p class="text-sm font-bold text-[#0CDEE9]">Trusted by</p>
+			<p class="text-sm font-bold text-[color:var(--ink-accent)]">Trusted by</p>
 
-			<div class="mt-4 grid w-[350px] grid-cols-4 md:w-[960px] md:grid-cols-6">
+			<div class="mt-4 grid w-[min(350px,92vw)] grid-cols-4 md:w-[min(960px,92vw)] md:grid-cols-6">
 				{#each partners as PartnerIcon}
 					<div
-						class="flex h-[72px] items-center justify-center border-[0.807px] border-[#262626] bg-[#0B0B0C] p-4 text-[#A6A6A6] transition hover:bg-[#0CDEE9] hover:text-black"
+						class="flex h-[72px] items-center justify-center border-[0.807px] border-neutral-80 bg-[var(--panel)] p-4 text-neutral-20 transition hover:bg-[#0CDEE9] hover:text-black"
 					>
 						<PartnerIcon />
 					</div>
@@ -112,7 +119,7 @@
 		</div>
 	</section>
 
-	<section class="bg-[#020203] py-10 md:py-20">
+	<section class="bg-[var(--section)] py-10 md:py-20">
 		<div class="container">
 			<h2 id="faq" class="text-2xl md:text-[32px] font-bold leading-9 mb-4 font-powerGroteskBold">
 				FAQs
