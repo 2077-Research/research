@@ -2,6 +2,8 @@
 	import { page } from '$app/state';
 </script>
 
+<svelte:head><title>{page.status} | 2077 Research</title></svelte:head>
+
 <div class="flex flex-col items-center justify-center min-h-[70vh] text-center px-4">
 	<h1 class="text-9xl font-bold mb-4 font-powerGroteskBold">{page.status}</h1>
 	<p class="text-xl mb-8 font-mono text-neutral-40">

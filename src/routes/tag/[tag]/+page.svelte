@@ -59,7 +59,7 @@
 	});
 </script>
 
-<BaseHead />
+<BaseHead section={`Tag · ${formattedCategory}`} />
 
 <div class="">
 	<ArticleList

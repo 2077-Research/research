@@ -50,7 +50,7 @@
 	}
 </script>
 
-<BaseHead />
+<BaseHead section="Work with Us" />
 
 <div class="pt-32">
 	<section class="max-w-[680px] mx-auto container">

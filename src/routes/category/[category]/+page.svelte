@@ -67,7 +67,7 @@
 	});
 </script>
 
-<BaseHead />
+<BaseHead section={`Category · ${formattedCategory}`} />
 
 <div class="">
 	<ArticleList

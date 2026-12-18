@@ -6,7 +6,7 @@
 	import { ArrowRight, ArrowUpRight } from 'lucide-svelte';
 </script>
 
-<BaseHead />
+<BaseHead section="About" />
 
 <div class="flex flex-col gap-8">
 	<section class="about-overview bg-background pt-32 pb-14 md:pb-40 relative">
