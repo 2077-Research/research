@@ -41,7 +41,7 @@
 		"globals": "^17.15.0",
 		"jsdom": "31.2.0",
 		"lucide-svelte": "^0.451.0",
-		"mode-watcher": "^0.4.1",
+		"mode-watcher": "^1.1.0",
 		"prettier": "^3.10.2",
 		"prettier-plugin-svelte": "^3.1.2",
 		"svelte": "^5.57.3",
