@@ -1,15 +1,13 @@
 import { prepareArticleContent, sanitizeArticleHtml } from '#lib/server/prepare-article-content';
 import { calculateReadingTime } from '#lib/utils/calculate-read-time';
-import { CATEGORIES_COLOR, TAGS_COLOR } from '#lib/utils/tag-accent-colors';
+import { articleTopics } from '#lib/utils/tag-accent-colors';
 import type { PostOrPage } from '@tryghost/content-api';
 
 export function transformToFullArticle(articleData: PostOrPage) {
 	if (!articleData.id) return null;
-	const articleTags = articleData.tags || [];
-	const tags = articleTags.filter((tag) => (tag.accent_color || '').toLowerCase() === TAGS_COLOR);
-	const categories = articleTags.filter(
-		(tag) => (tag.accent_color || '').toLowerCase() === CATEGORIES_COLOR
-	);
+	const topics = articleTopics(articleData.tags);
+	if (!topics) return null;
+
 	try {
 		const preparedArticle = prepareArticleContent(articleData.html || '');
 		const sanitizedSummary = articleData.custom_excerpt
@@ -29,11 +27,7 @@ export function transformToFullArticle(articleData: PostOrPage) {
 				}
 			},
 			summary: articleData.excerpt || '',
-			categories: categories.map((cat) => ({
-				name: cat.name || '',
-				is_primary: categories[0]?.id === cat.id
-			})),
-			tags: tags.map((tag) => ({ name: tag.name || '' })),
+			...topics,
 			authors: (articleData.authors || []).map((author) => ({
 				username: author.slug || '',
 				id: author.id || '',

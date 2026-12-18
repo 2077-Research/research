@@ -1,6 +1,6 @@
 import type { PostOrPage } from '@tryghost/content-api';
 import { calculateReadingTime } from './calculate-read-time';
-import { CATEGORIES_COLOR, TAGS_COLOR } from './tag-accent-colors';
+import { articleTopics } from './tag-accent-colors';
 
 export const transformArticle = (articleData: PostOrPage) => {
 	if (!articleData?.id) {
@@ -10,11 +10,8 @@ export const transformArticle = (articleData: PostOrPage) => {
 
 	const { id } = articleData;
 
-	const articleTags = articleData.tags || [];
-	const tags = articleTags.filter((tag) => (tag.accent_color || '').toLowerCase() === TAGS_COLOR);
-	const categories = articleTags.filter(
-		(tag) => (tag.accent_color || '').toLowerCase() === CATEGORIES_COLOR
-	);
+	const topics = articleTopics(articleData.tags);
+	if (!topics) return null;
 
 	try {
 		return {
@@ -30,14 +27,7 @@ export const transformArticle = (articleData: PostOrPage) => {
 				}
 			},
 			summary: articleData.excerpt || '',
-			categories: categories.map((cat) => ({
-				name: cat.name || '',
-				is_primary: categories[0]?.id === cat.id
-			})),
-			tags: tags.map((tag) => ({
-				name: tag.name || ''
-				// is_primary: cat?.is_primary || false
-			})),
+			...topics,
 			authors: (articleData.authors || []).map((author) => ({
 				username: author.slug || '',
 				id: author.id || '',
