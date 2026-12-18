@@ -38,7 +38,7 @@
 <BaseHead />
 
 <div>
-	<div aria-label="Hero" class="relative hero bg-[#010102]">
+	<div aria-label="Hero" class="relative isolate hero bg-[#010102]">
 		<enhanced:img
 			src="/static/hero.webp"
 			class="absolute inset-0 size-full object-cover pointer-events-none select-none"
@@ -49,7 +49,7 @@
 			decoding="async"
 		/>
 		<div
-			class="z-10 flex items-end justify-between max-lg:justify-center max-lg:flex-wrap-reverse container relative"
+			class="flex items-end justify-between max-lg:justify-center max-lg:flex-wrap-reverse container relative"
 		>
 			<div class="z-10">
 				<h1
@@ -155,7 +155,7 @@
 	}
 	:global(:root[data-reading-theme='white']) .hero-hand {
 		mix-blend-mode: multiply;
-		filter: invert(1) hue-rotate(180deg) contrast(1.45) saturate(1.25);
+		filter: invert(1) hue-rotate(180deg) saturate(0.58) contrast(1.03);
 	}
 	:global(:root[data-reading-theme='white']) .hero-mask {
 		background: linear-gradient(transparent, hsl(var(--background)));
