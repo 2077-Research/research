@@ -48,11 +48,9 @@
 				}}
 			>
 				<div class="flex items-center justify-between md:container mb-9">
-					<h2 class="text-2xl md:text-[32px] font-soehne font-medium">Trending Articles</h2>
+					<h2 class="text-2xl md:text-[32px] font-soehne font-medium">Selected Articles</h2>
 
 					<div class="flex items-center gap-[30px] font-medium max-md:hidden">
-						<p>What everyone is reading right now</p>
-
 						<div class="relative flex items-center gap-3">
 							<Carousel.Previous
 								class="bg-transparent border-none [&_svg]:size-6 md:[&_svg]:size-8 !text-neutral-40 hover:!text-neutral-60 hover:bg-transparent relative left-0 translate-y-0"
