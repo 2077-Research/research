@@ -71,7 +71,12 @@
 		aria-label="Table of contents"
 	>
 		<div class="toc-panel desktop-toc-panel">
-			<p class="desktop-toc-title">Table of contents</p>
+			<button
+				type="button"
+				class="desktop-toc-title"
+				onclick={(event) => event.currentTarget.nextElementSibling?.querySelector('a')?.focus()}
+				>Table of contents</button
+			>
 			<nav>{@render tocItems(tableOfContents)}</nav>
 		</div>
 	</aside>
@@ -145,7 +150,7 @@
 	.desktop-toc:focus-within .desktop-toc-panel {
 		width: 100%;
 		border-color: color-mix(in srgb, currentColor 18%, transparent);
-		background: color-mix(in srgb, currentColor 3%, transparent);
+		background: hsl(var(--background));
 		box-shadow: 0 16px 40px color-mix(in srgb, currentColor 9%, transparent);
 		transform: translateY(0);
 	}
@@ -176,6 +181,7 @@
 	}
 
 	.desktop-toc .toc-link::before {
+		visibility: visible;
 		width: 1rem;
 		height: 2px;
 		flex: 0 0 auto;
@@ -204,6 +210,7 @@
 
 	.desktop-toc:not(:hover):not(:focus-within) .toc-link {
 		min-height: 0;
+		visibility: hidden;
 		pointer-events: none;
 		padding-top: 2px;
 		padding-bottom: 2px;
@@ -220,6 +227,7 @@
 	.desktop-toc:hover .desktop-toc-title,
 	.desktop-toc:focus-within .desktop-toc-title {
 		max-height: 2rem;
+		min-height: 24px;
 	}
 
 	.toc-link:target,
