@@ -1,27 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 
 import type { Config } from 'tailwindcss';
-import tailwindMotion from 'tailwindcss-motion';
-import plugin from 'tailwindcss/plugin';
-
 const config: Config = {
-	darkMode: ['class'],
-	content: ['./src/**/*.{html,js,svelte,ts}'],
-	safelist: ['dark'],
+	darkMode: 'class',
 	theme: {
-		container: {
-			center: true,
-			padding: {
-				DEFAULT: '16px',
-				sm: '2rem',
-				lg: '2rem',
-				xl: '2rem',
-				'2xl': '2rem'
-			},
-			screens: {
-				'2xl': '1400px'
-			}
-		},
 		extend: {
 			colors: {
 				border: 'hsl(var(--border) / <alpha-value>)',
@@ -112,18 +94,7 @@ const config: Config = {
 				hover: '0px 0px 28px 0px rgba(12, 222, 233, 0.50)'
 			}
 		}
-	},
-	plugins: [
-		tailwindMotion,
-		plugin(function ({ addBase, theme }) {
-			addBase({
-				body: {
-					color: theme('colors.black'),
-					backgroundColor: theme('colors.white')
-				}
-			});
-		})
-	]
+	}
 };
 
 export default config;

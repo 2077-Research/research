@@ -74,7 +74,7 @@
 			{#each Object.entries(linkGroups) as [groupTitle, links]}
 				<div>
 					<p class="text-sm uppercase text-neutral-40">{groupTitle}</p>
-					<div class="mt-[18px] space-y-3">
+					<div class="mt-[18px] flex flex-col gap-3">
 						{#each links as link}
 							{@render linkComp(link)}
 						{/each}
@@ -99,7 +99,7 @@
 {#snippet linkComp(link: Link)}
 	<a
 		href={link.href}
-		class="flex gap-1 items-center self-stretch my-auto whitespace-nowrap hover:underline hover:underline-offset-4 focus:underline focus:underline-offset-4 focus:outline-none focus:ring-2 focus:ring-offset-2 text-neutral-20 font-ibm text-sm group"
+		class="flex gap-1 items-center self-stretch whitespace-nowrap hover:underline hover:underline-offset-4 focus:underline focus:underline-offset-4 focus:outline-none focus:ring-2 focus:ring-offset-2 text-neutral-20 font-ibm text-sm group"
 		target={link.isExternal ? '_blank' : '_self'}
 		rel="noopener noreferrer"
 		data-sveltekit-preload-data
