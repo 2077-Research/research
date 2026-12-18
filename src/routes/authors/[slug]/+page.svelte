@@ -127,7 +127,7 @@
 									>
 										<Badge
 											variant="rectangularFilled"
-											class="bg-white text-neutral-80 py-1.5 px-2 mb-1 hover:bg-neutral-20"
+											class="bg-[var(--tag)] !text-[color:var(--tag-ink)] py-1.5 px-2 mb-1 hover:bg-[var(--tag)]"
 										>
 											{category?.name}
 										</Badge>
@@ -219,7 +219,7 @@
 									>
 										<Badge
 											variant="rectangularFilled"
-											class="bg-white text-neutral-80 py-1.5 px-2 font-mono relative z-50"
+											class="bg-[var(--tag)] !text-[color:var(--tag-ink)] py-1.5 px-2 font-mono relative z-50"
 										>
 											{category?.name}
 										</Badge>
