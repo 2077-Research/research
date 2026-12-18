@@ -83,9 +83,10 @@
 					{@const isActive = page.url.pathname === link.href}
 					<a
 						href={link.href}
+						aria-current={isActive ? 'page' : undefined}
 						class={cn(
 							'text-neutral-20 hover:text-neutral-40 transition-colors flex items-center gap-1 group',
-							isActive && 'text-[#0CDEE9] hover:text-[#0CDEE9] font-bold'
+							isActive && 'text-[color:var(--ink-accent)] font-bold'
 						)}
 						data-sveltekit-preload-data
 					>
@@ -164,9 +165,10 @@
 					<a
 						class={cn(
 							'flex items-center gap-1 group',
-							isActive && 'text-[#0CDEE9] hover:text-[#0CDEE9] font-bold'
+							isActive && 'text-[color:var(--ink-accent)] font-bold'
 						)}
 						href={link.href}
+						aria-current={isActive ? 'page' : undefined}
 						onclick={() => {
 							mobileMenu.close();
 						}}
