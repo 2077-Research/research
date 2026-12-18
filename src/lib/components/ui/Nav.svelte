@@ -3,12 +3,12 @@
 	import { cn } from '#lib/utils/ui-components';
 	import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-svelte';
 	import { onMount } from 'svelte';
-	import { fade } from 'svelte/transition';
+
 	import Button from './button/button.svelte';
 	import Research from './icons/Research.svelte';
 	import Search from './Search.svelte';
 
-	let mobileMenuOpen = $state(false);
+	let mobileMenu: HTMLDialogElement;
 	let lightMode = $state(false);
 
 	type LinkType = {
@@ -83,9 +83,10 @@
 					{@const isActive = page.url.pathname === link.href}
 					<a
 						href={link.href}
+						aria-current={isActive ? 'page' : undefined}
 						class={cn(
 							'text-neutral-20 hover:text-neutral-40 transition-colors flex items-center gap-1 group',
-							isActive && 'text-[#0CDEE9] hover:text-[#0CDEE9] font-bold'
+							isActive && 'text-[color:var(--ink-accent)] font-bold'
 						)}
 						data-sveltekit-preload-data
 					>
@@ -119,71 +120,73 @@
 
 			<!-- Mobile Menu Toggle -->
 			<div class="lg:hidden">
-				{@render mobileMenu()}
+				{@render navigationMenu()}
 			</div>
 		</div>
 	</nav>
 </header>
 
 <!-- Mobile Menu Snippet -->
-{#snippet mobileMenu()}
+{#snippet navigationMenu()}
 	<div class="lg:hidden">
 		<button
 			class="flex size-11 items-center justify-center"
 			aria-label="Open navigation menu"
-			onclick={() => (mobileMenuOpen = true)}
+			onclick={() => mobileMenu.showModal()}
 		>
 			<Menu class="size-6" />
 		</button>
 	</div>
 
 	<!-- Mobile Menu Overlay -->
-	{#if mobileMenuOpen}
-		<div
-			class="fixed inset-0 bg-background/90 backdrop-blur-sm z-[99999999999]"
-			role="dialog"
-			aria-modal="true"
-			aria-label="Navigation menu"
-			in:fade={{ duration: 200 }}
-			out:fade={{ duration: 150 }}
-		>
-			<div class="flex flex-col gap-4 p-4">
-				<!-- Header with Close Button -->
-				<div class="flex justify-between items-center">
-					<a href="/" aria-label="2077 Research home"><Research /></a>
-					<Button
-						variant="ghost"
-						class="size-11 p-0"
-						aria-label="Close navigation menu"
-						onclick={() => (mobileMenuOpen = false)}
-					>
-						<X class="size-6" />
-					</Button>
-				</div>
+	<dialog
+		bind:this={mobileMenu}
+		class="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-background text-foreground"
+		aria-label="Navigation menu"
+	>
+		<div class="flex flex-col gap-4 p-4">
+			<!-- Header with Close Button -->
+			<div class="flex justify-between items-center">
+				<a href="/" aria-label="2077 Research home"><Research /></a>
+				<Button
+					variant="ghost"
+					class="size-11 p-0"
+					aria-label="Close navigation menu"
+					onclick={() => mobileMenu.close()}
+				>
+					<X class="size-6" />
+				</Button>
+			</div>
 
-				<!-- Mobile Menu Links -->
-				<div class="flex flex-col gap-6 items-center pt-10 font-mono">
-					{#each links as link}
-						{@const isActive = page.url.pathname === link.href}
-						<a
-							class={cn(
-								'flex items-center gap-1 group',
-								isActive && 'text-[#0CDEE9] hover:text-[#0CDEE9] font-bold'
-							)}
-							href={link.href}
-							onclick={() => {
-								mobileMenuOpen = false;
-							}}
-							>{link.name}
-							{#if link.isExternal}
-								<ArrowUpRight
-									class="size-5 group-hover:-translate-y-px group-hover:translate-x-px transition will-change-transform"
-								/>
-							{/if}
-						</a>
-					{/each}
-				</div>
+			<!-- Mobile Menu Links -->
+			<div class="flex flex-col gap-6 items-center pt-10 font-mono">
+				{#each links as link}
+					{@const isActive = page.url.pathname === link.href}
+					<a
+						class={cn(
+							'flex items-center gap-1 group',
+							isActive && 'text-[color:var(--ink-accent)] font-bold'
+						)}
+						href={link.href}
+						aria-current={isActive ? 'page' : undefined}
+						onclick={() => {
+							mobileMenu.close();
+						}}
+						>{link.name}
+						{#if link.isExternal}
+							<ArrowUpRight
+								class="size-5 group-hover:-translate-y-px group-hover:translate-x-px transition will-change-transform"
+							/>
+						{/if}
+					</a>
+				{/each}
 			</div>
 		</div>
-	{/if}
+	</dialog>
 {/snippet}
+
+<style>
+	:global(body:has(dialog[open])) {
+		overflow: hidden;
+	}
+</style>

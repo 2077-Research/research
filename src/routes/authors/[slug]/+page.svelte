@@ -26,14 +26,14 @@
 	let viewStyle = $state<'GRID' | 'LIST'>('GRID');
 </script>
 
-<BaseHead />
+<BaseHead section={author.full_name || 'Author'} />
 
 <div class="flex flex-col gap-8">
-	<section class="bg-[#010102] pt-32 pb-14 md:pb-20 relative">
+	<section class="bg-background pt-32 pb-14 md:pb-20 relative">
 		<div class="container z-20 relative">
 			<div class="">
 				<span
-					class="text-sm font-mono text-[#0CDEE9] block md:inline-block align-middle max-md:mb-3"
+					class="text-sm font-mono text-[color:var(--ink-accent)] block md:inline-block align-middle max-md:mb-3"
 					>{`</Author>`}</span
 				>
 
@@ -41,19 +41,7 @@
 					{author.full_name}
 				</h1>
 
-				<p
-					class={cn(
-						'text-lg mt-[15px] font-light',
-						!author.bio && 'font-mono text-neutral-20 text-sm'
-					)}
-				>
-					{#if author.bio}
-						{author.bio}
-					{:else}
-						No bio available
-					{/if}
-				</p>
-
+				{#if author.bio}<p class="mt-4 text-lg">{author.bio}</p>{/if}
 				{#if author.twitter_username}
 					<div class="mt-10">
 						<p class="text-sm font-mono text-neutral-40">Author on the Interwebs</p>
@@ -61,9 +49,10 @@
 						<div class="mt-4 flex items-center gap-6">
 							{#if author.twitter_username}
 								<a
-									href={author.twitter_username}
+									href={`https://x.com/${author.twitter_username.replace(/^@/, '')}`}
+									aria-label={`${author.full_name} on X`}
 									target="_blank"
-									class="transition hover:text-[#0CDEE9]"
+									class="grid size-11 place-items-center transition hover:text-[color:var(--ink-accent)]"
 								>
 									<X size="16px" />
 								</a>
@@ -82,7 +71,7 @@
 		/>
 	</section>
 
-	<section class="bg-[#0C0C0D] md:pt-16 pb-28">
+	<section class="bg-background md:pt-16 pb-28">
 		{#if articles.length > 0}
 			<div class="container">
 				<div
@@ -98,8 +87,8 @@
 					<div class="hidden md:flex items-center gap-2">
 						<button
 							class={cn(
-								'md:bg-[#19191A] h-10 flex items-center justify-center gap-1 text-sm p-1.5 md:p-2.5 rounded-[8px] transition',
-								viewStyle === 'GRID' && 'opacity-50'
+								'md:bg-backgroundLighter h-10 flex items-center justify-center gap-1 text-sm p-1.5 md:p-2.5 rounded-[8px] transition',
+								viewStyle === 'GRID' && 'text-neutral-40 bg-transparent'
 							)}
 							aria-label="Switch to list view"
 							onclick={() => (viewStyle = 'LIST')}
@@ -111,10 +100,10 @@
 
 						<button
 							class={cn(
-								'md:bg-[#19191A] h-10 flex items-center justify-center gap-1 text-sm p-1.5 md:p-2.5 rounded-[8px] transition',
-								viewStyle === 'LIST' && 'opacity-50'
+								'md:bg-backgroundLighter h-10 flex items-center justify-center gap-1 text-sm p-1.5 md:p-2.5 rounded-[8px] transition',
+								viewStyle === 'LIST' && 'text-neutral-40 bg-transparent'
 							)}
-							aria-label="Switch to list view"
+							aria-label="Switch to grid view"
 							onclick={() => (viewStyle = 'GRID')}
 						>
 							<Grid />
@@ -131,37 +120,37 @@
 							{@const formattedDate = format(article.updated_at, 'dd MMM yyyy')}
 
 							<div class="relative">
-								<div class="flex items-center justify-between">
-									<a
-										href={`/category/${formatCategorySlug(category?.name || '')}`}
-										data-sveltekit-preload-data
-									>
-										<Badge
-											variant="rectangularFilled"
-											class="bg-white text-neutral-80 py-1.5 px-2 mb-1 hover:bg-neutral-20"
+								{#if category?.name}<div class="flex items-center justify-between">
+										<a
+											href={`/category/${formatCategorySlug(category?.name || '')}`}
+											data-sveltekit-preload-data
 										>
-											{category?.name}
-										</Badge>
-									</a>
+											<Badge
+												variant="rectangularFilled"
+												class="bg-[var(--tag)] !text-[color:var(--tag-ink)] py-1.5 px-2 mb-1 hover:bg-[var(--tag)]"
+											>
+												{category?.name}
+											</Badge>
+										</a>
 
-									<a
-										href={`/category/${formatCategorySlug(category?.name || '')}`}
-										class="flex font-mono text-neutral-20 items-center gap-1 text-xs hover:text-primary/60 transition-colors group/button"
-										data-sveltekit-preload-data
-									>
-										View all
-										<ArrowRight
-											class="w-3 h-3 group-hover/button:translate-x-1 transition-transform"
-										/>
-									</a>
-								</div>
-
+										<a
+											href={`/category/${formatCategorySlug(category?.name || '')}`}
+											class="flex font-mono text-neutral-20 items-center gap-1 text-xs hover:text-primary/60 transition-colors group/button"
+											data-sveltekit-preload-data
+										>
+											View all
+											<ArrowRight
+												class="w-3 h-3 group-hover/button:translate-x-1 transition-transform"
+											/>
+										</a>
+									</div>
+								{/if}
 								<div class="relative group">
 									<a
 										href={`/${article.slug}`}
 										data-sveltekit-preload-data
 										class="absolute inset-0 z-20"
-										aria-label="Go to article"
+										aria-label={article.title}
 									></a>
 
 									<div class="overflow-hidden">
@@ -211,7 +200,7 @@
 									href={`/${article.slug}`}
 									data-sveltekit-preload-data
 									class="absolute inset-0 z-20"
-									aria-label="Go to article"
+									aria-label={article.title}
 								></a>
 
 								<div class="w-full max-w-[377.368px] min-h-[165px] flex-shrink-0 overflow-hidden">
@@ -224,17 +213,17 @@
 								</div>
 
 								<div class="flex-1 space-y-2.5">
-									<a
-										href={`/category/${formatCategorySlug(category?.name || '')}`}
-										data-sveltekit-preload-data
-									>
-										<Badge
-											variant="rectangularFilled"
-											class="bg-white text-neutral-80 py-1.5 px-2 font-mono relative z-50"
+									{#if category?.name}<a
+											href={`/category/${formatCategorySlug(category?.name || '')}`}
+											data-sveltekit-preload-data
 										>
-											{category?.name}
-										</Badge>
-									</a>
+											<Badge
+												variant="rectangularFilled"
+												class="bg-[var(--tag)] !text-[color:var(--tag-ink)] py-1.5 px-2 font-mono relative z-50"
+											>
+												{category?.name}
+											</Badge>
+										</a>{/if}
 
 									<h3
 										class="font-powerGroteskBold text-[18px] md:text-[28px] leading-tight text-neutral-20 group-hover:underline underline-offset-[3px]"

@@ -1,10 +1,10 @@
 import { dev } from '$app/env';
 import { fetchGhostArticles } from '#lib/services/ghost.service';
 import { formatCategorySlug, unformatCategorySlug } from '#lib/utils/format';
-import { error } from '@sveltejs/kit';
-import type { PageLoad } from './$types';
+import { error, isHttpError } from '@sveltejs/kit';
+import type { PageServerLoad } from './$types';
 
-export const load: PageLoad = async ({ params }) => {
+export const load: PageServerLoad = async ({ params }) => {
 	if (!params.category) {
 		if (dev) console.error('Category parameter is missing');
 		throw error(404, 'Category not found');
@@ -30,6 +30,7 @@ export const load: PageLoad = async ({ params }) => {
 
 		return { category, articles };
 	} catch (e) {
+		if (isHttpError(e)) throw e;
 		if (dev) console.error('Failed to fetch articles:', e);
 		throw error(500, 'Failed to fetch articles');
 	}

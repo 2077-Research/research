@@ -10,7 +10,9 @@
 </script>
 
 {#snippet card(fullName: string | null, hasTwitter: boolean)}
-	<div class="dark-surface flex flex-col bg-[#0E0E0E] rounded-[8px] w-full relative group">
+	<div
+		class="flex flex-col bg-[var(--panel)] border border-neutral-80 shadow-sm rounded-[8px] w-full relative group"
+	>
 		<!-- {#if hasTwitter}
 			<div class="absolute -inset-1 rounded-[8px] opacity-0 group-hover:opacity-100 transition">
 				<div class="size-full relative">
@@ -65,7 +67,7 @@
 			<div class="flex flex-row w-full justify-between items-center">
 				<div class="flex items-center gap-2">
 					<p
-						class="font-powerGroteskBold text-xl md:text-xl font-medium leading-9 text-neutral-40 group-hover:text-white transition"
+						class="font-powerGroteskBold text-xl md:text-xl font-medium leading-9 text-neutral-10 group-hover:text-[color:var(--ink-accent)] transition"
 					>
 						{fullName}
 					</p>
@@ -78,7 +80,9 @@
 				</div>
 
 				{#if hasTwitter}
-					<div class="text-[#333333] group-hover:text-[#0CDEE9] transition delay-300">
+					<div
+						class="text-neutral-40 group-hover:text-[color:var(--ink-accent)] transition delay-300"
+					>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
 							width="23"

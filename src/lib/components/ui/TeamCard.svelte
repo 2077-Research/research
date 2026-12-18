@@ -32,7 +32,7 @@
 </script>
 
 <div
-	class="dark-surface flex flex-col bg-[#19191A] rounded-[8px] w-full h-[400px] relative overflow-hidden group"
+	class="flex flex-col border border-neutral-80 shadow-sm bg-[var(--panel)] rounded-[8px] w-full h-[400px] relative overflow-hidden group"
 >
 	<div class="absolute inset-0">
 		<div class="size-full relative">
@@ -64,7 +64,7 @@
 
 			<div
 				class={cn(
-					'w-full bg-neutral-80 group-hover:bg-white p-4 rounded-[8px] md:scale-x-[0.97] group-hover:scale-x-100 transition will-change-transform flex items-center justify-between',
+					'w-full bg-[var(--panel)] group-hover:bg-white p-4 rounded-[8px] md:scale-x-[0.97] group-hover:scale-x-100 transition will-change-transform flex items-center justify-between',
 					showDetails && 'bg-white md:scale-x-100 rounded-t-none group-hover:rounded-t-none'
 				)}
 			>
@@ -79,7 +79,7 @@
 					</p>
 
 					<div
-						class="h-[22px] bg-[#19191A] rounded-[2px] px-1.5 py-1 w-fit flex items-center justify-center text-xs text-neutral-10"
+						class="h-[22px] bg-[#19191A] rounded-[2px] px-1.5 py-1 w-fit flex items-center justify-center text-xs text-white"
 					>
 						{role}
 					</div>
