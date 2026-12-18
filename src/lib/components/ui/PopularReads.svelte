@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
+	import { formatCategorySlug } from '#lib/utils/format';
 	import * as Carousel from '#lib/components/ui/carousel/index.js';
 	import type { ArticleMetadata } from '#lib/types/article';
 	import {
@@ -13,16 +13,6 @@
 
 	export let articles: ArticleMetadata[];
 
-	function handleCategoryClick(categoryName: string) {
-		goto(`/category/${categoryName}`);
-	}
-
-	function handleKeydown(event: CustomEvent<KeyboardEvent>, categoryName: string) {
-		if (event.detail.key === 'Enter') {
-			handleCategoryClick(categoryName);
-		}
-	}
-
 	function getPrimaryCategory(article: ArticleMetadata) {
 		return article.categories.find((category) => category.is_primary);
 	}
@@ -30,7 +20,7 @@
 
 <div class="flex max-md:flex-col">
 	<div
-		class="dark-surface bg-[#010102] flex-1 overflow-hidden pt-10 md:pt-[70px] max-md:px-5 max-md:pb-28"
+		class="bg-[var(--section)] flex-1 overflow-hidden pt-10 md:pt-[70px] max-md:px-5 max-md:pb-28"
 	>
 		<div class="flex flex-col w-full">
 			<Carousel.Root
@@ -48,11 +38,9 @@
 				}}
 			>
 				<div class="flex items-center justify-between md:container mb-9">
-					<h2 class="text-2xl md:text-[32px] font-soehne font-medium">Trending Articles</h2>
+					<h2 class="text-2xl md:text-[32px] font-soehne font-medium">Selected Articles</h2>
 
 					<div class="flex items-center gap-[30px] font-medium max-md:hidden">
-						<p>What everyone is reading right now</p>
-
 						<div class="relative flex items-center gap-3">
 							<Carousel.Previous
 								class="bg-transparent border-none [&_svg]:size-6 md:[&_svg]:size-8 !text-neutral-40 hover:!text-neutral-60 hover:bg-transparent relative left-0 translate-y-0"
@@ -65,7 +53,7 @@
 					</div>
 				</div>
 
-				<hr class="border-[#202020] max-md:hidden" />
+				<hr class="border-neutral-80 max-md:hidden" />
 
 				<Carousel.Content class="gap-0 md:mx-5">
 					{#each articles as article, i}
@@ -76,24 +64,22 @@
 						<Carousel.Item
 							class="relative md:flex-none lg:w-[calc(100%/5)] md:w-[calc(100%/3)] overflow-hidden md:px-5 border-[#07494B] md:pt-7 md:pb-20"
 						>
-							<div class="h-full w-px bg-[#202020] absolute left-0 top-0 max-md:hidden"></div>
+							<div class="h-full w-px bg-neutral-80 absolute left-0 top-0 max-md:hidden"></div>
 
 							{#if articles.length - 1 === i}
-								<div class="h-full w-px bg-[#202020] absolute right-0 top-0 max-md:hidden"></div>
+								<div class="h-full w-px bg-neutral-80 absolute right-0 top-0 max-md:hidden"></div>
 							{/if}
 
 							{#if primaryCategory}
 								<div class="max-md:px-1 max-md:pt-1">
-									<Badge
-										variant="rectangularFilled"
-										class="bg-white text-neutral-80 hover:!bg-neutral-20 py-1.5 px-2 relative z-50 cursor-pointer mb-1"
-										role="link"
-										tabindex="0"
-										on:click={() => handleCategoryClick(primaryCategory)}
-										on:keydown={(event) => handleKeydown(event, primaryCategory)}
+									<a href={`/category/${formatCategorySlug(primaryCategory)}`}
+										><Badge
+											variant="rectangularFilled"
+											class="bg-[var(--tag)] !text-[color:var(--tag-ink)] hover:!bg-[var(--tag)] py-1.5 px-2 relative z-50 cursor-pointer mb-1"
+										>
+											{primaryCategory}
+										</Badge></a
 									>
-										{primaryCategory}
-									</Badge>
 								</div>
 							{/if}
 
@@ -115,7 +101,7 @@
 									/>
 								</div>
 
-								<div class="max-md:bg-[#19191A] max-md:p-6 max-md:rounded-b-[8px]">
+								<div class="max-md:bg-[var(--panel)] max-md:p-6 max-md:rounded-b-[8px]">
 									<h3
 										class="text-lg md:text-[20px] font-powerGroteskBold font-bold leading-[22px] mt-2.5 group-hover:underline underline-offset-[3px] !tracking-normal"
 									>

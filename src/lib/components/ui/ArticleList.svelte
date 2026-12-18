@@ -78,12 +78,12 @@
 		<section class="pt-32 bg-background relative overflow-hidden pb-40">
 			<div class="container relative z-20">
 				<div>
-					<h2
+					<h1
 						id="latest-research"
 						class="text-3xl md:text-[40px] font-bold md:leading-9 font-powerGroteskBold"
 					>
 						{title}
-					</h2>
+					</h1>
 				</div>
 			</div>
 
@@ -107,13 +107,13 @@
 	<section class="reports-list py-14 bg-background">
 		{#if filteredArticles.slice(hideFeatured ? 0 : 1, visibleArticles).length > 0}
 			<div class="container flex items-center justify-between mb-10">
-				<h3 class="text-3xl md:text-[40px] font-bold md:leading-9 font-powerGroteskBold">{''}</h3>
+				<h2 class="sr-only">Articles</h2>
 
 				<div class="max-md:hidden flex items-center gap-2">
 					<button
 						class={cn(
 							'md:bg-backgroundLighter border border-neutral-80 h-10 flex items-center justify-center gap-1 text-sm p-1.5 md:p-2.5 rounded-[8px] transition',
-							viewStyle === 'GRID' && 'opacity-50'
+							viewStyle === 'GRID' && 'bg-transparent text-neutral-40'
 						)}
 						aria-pressed={viewStyle === 'LIST'}
 						onclick={() => (viewStyle = 'LIST')}
@@ -126,7 +126,7 @@
 					<button
 						class={cn(
 							'md:bg-backgroundLighter border border-neutral-80 h-10 flex items-center justify-center gap-1 text-sm p-1.5 md:p-2.5 rounded-[8px] transition',
-							viewStyle === 'LIST' && 'opacity-50'
+							viewStyle === 'LIST' && 'bg-transparent text-neutral-40'
 						)}
 						aria-pressed={viewStyle === 'GRID'}
 						onclick={() => (viewStyle = 'GRID')}

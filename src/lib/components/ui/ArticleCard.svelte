@@ -73,10 +73,10 @@
 			href={`/${article.slug}`}
 			data-sveltekit-preload-data
 			class="absolute inset-0 z-20"
-			aria-label="Go to article"
+			aria-label={article.title}
 		></a> -->
 
-		<a href={`/${article.slug}`} data-sveltekit-preload-data aria-label="Go to article">
+		<a href={`/${article.slug}`} data-sveltekit-preload-data aria-label={article.title}>
 			<div class="w-full max-w-[377px] aspect-[377/165] flex-shrink-0 overflow-hidden">
 				<img
 					src={thumbnailUrl}
@@ -94,14 +94,14 @@
 		>
 
 		<div class="flex-1 space-y-2.5">
-			{#if !hideCategory}
+			{#if !hideCategory && category?.name}
 				<a
 					href={`/category/${formatCategorySlug(category?.name || '')}`}
 					data-sveltekit-preload-data
 				>
 					<Badge
 						variant="rectangularFilled"
-						class="bg-white !text-[#333] py-1.5 px-2 font-mono relative z-50"
+						class="bg-[var(--tag)] !text-[color:var(--tag-ink)] py-1.5 px-2 font-mono relative z-50"
 					>
 						{category?.name}
 					</Badge>
@@ -111,7 +111,7 @@
 			<a
 				href={`/${article.slug}`}
 				data-sveltekit-preload-data
-				aria-label="Go to article"
+				aria-label={article.title}
 				class="block"
 			>
 				<h3
@@ -157,7 +157,7 @@
 				>
 					<Badge
 						variant="rectangularFilled"
-						class="bg-white !text-[#333] hover:bg-neutral-20 py-1.5 px-2 mb-1"
+						class="bg-[var(--tag)] !text-[color:var(--tag-ink)] hover:bg-[var(--tag)] py-1.5 px-2 mb-1"
 					>
 						{displayCategory.name}
 					</Badge>

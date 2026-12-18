@@ -64,25 +64,25 @@
 		<h2 class="text-2xl font-semibold">Information we process</h2>
 		<ul class="mt-4 list-disc space-y-3 pl-6 leading-7 text-neutral-20">
 			<li>
-				<strong class="text-white">Information you provide:</strong> your email address, name, and anything
-				else you include when contacting us.
+				<strong class="text-foreground">Information you provide:</strong> your email address, name, and
+				anything else you include when contacting us.
 			</li>
 			<li>
-				<strong class="text-white">Technical and security data:</strong> IP address, request time, URL,
-				referrer, browser and device information, and server diagnostics processed by our infrastructure
+				<strong class="text-foreground">Technical and security data:</strong> IP address, request time,
+				URL, referrer, browser and device information, and server diagnostics processed by our infrastructure
 				providers.
 			</li>
 			<li>
-				<strong class="text-white">Search data:</strong> search terms sent to Algolia when site search
+				<strong class="text-foreground">Search data:</strong> search terms sent to Algolia when site search
 				is configured and you use it.
 			</li>
 			<li>
-				<strong class="text-white">Aggregate readership data:</strong> Vercel Web Analytics records cookieless
-				page views and produces a request-derived daily visitor hash that Vercel says is discarded after
-				24 hours. Query strings and URL fragments are removed before collection.
+				<strong class="text-foreground">Aggregate readership data:</strong> Vercel Web Analytics records
+				cookieless page views and produces a request-derived daily visitor hash that Vercel says is discarded
+				after 24 hours. Query strings and URL fragments are removed before collection.
 			</li>
 			<li>
-				<strong class="text-white">Optional Google Analytics data:</strong> pages viewed, approximate
+				<strong class="text-foreground">Optional Google Analytics data:</strong> pages viewed, approximate
 				location, referrer, device, browser, and interaction information, but only after you accept analytics.
 			</li>
 		</ul>
@@ -93,7 +93,7 @@
 		<div class="mt-4 overflow-x-auto">
 			<table class="w-full min-w-[680px] border-collapse text-left text-sm leading-6">
 				<thead
-					><tr class="border-b border-neutral-80 text-white"
+					><tr class="border-b border-neutral-80 text-foreground"
 						><th class="p-3">Purpose</th><th class="p-3">Information</th><th class="p-3"
 							>Basis where applicable</th
 						></tr
@@ -116,7 +116,7 @@
 		</p>
 		<ul class="mt-4 list-disc space-y-3 pl-6 leading-7 text-neutral-20">
 			{#each services as service}<li>
-					<strong class="text-white">{service[0]}</strong> — {service[1]}.
+					<strong class="text-foreground">{service[0]}</strong> — {service[1]}.
 				</li>{/each}
 		</ul>
 		<p class="mt-4 leading-7 text-neutral-20">
@@ -135,7 +135,7 @@
 		<div class="mt-4 overflow-x-auto">
 			<table class="w-full min-w-[680px] border-collapse text-left text-sm leading-6">
 				<thead
-					><tr class="border-b border-neutral-80 text-white"
+					><tr class="border-b border-neutral-80 text-foreground"
 						><th class="p-3">Name</th><th class="p-3">Provider</th><th class="p-3">Purpose</th><th
 							class="p-3">Duration</th
 						></tr

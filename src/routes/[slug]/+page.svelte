@@ -21,7 +21,7 @@
 	import { downloadPDF } from '#lib/utils/pdf-generator';
 	import { cn } from '#lib/utils/ui-components';
 	import { error } from '@sveltejs/kit';
-	import { FileDown, Link, Link2, Printer, Share2, X } from 'lucide-svelte';
+	import { FileDown, Link2, Printer, Share2, X } from 'lucide-svelte';
 	import ArrowLeft from 'lucide-svelte/icons/arrow-left';
 	import BrainCog from 'lucide-svelte/icons/brain-cog';
 	import XIcon from 'lucide-svelte/icons/x';
@@ -272,6 +272,7 @@
 	let dropdownPosition = $state('bottom');
 
 	function handleMouseEnter(event: MouseEvent) {
+		if (window.matchMedia('(max-width: 767px)').matches) return;
 		clearTimeout(closeTimeout);
 		const button = (event.currentTarget as HTMLElement)?.querySelector('button');
 		if (button) {
@@ -352,7 +353,7 @@
 		}
 	}
 
-	let showShareModal = $state(false);
+	let shareSheet: HTMLDialogElement;
 </script>
 
 <ArticleHead article={data.article} />
@@ -367,112 +368,27 @@
 	></div>
 </div>
 
-<!-- Share Modal mobile -->
-{#if showShareModal}
-	<div
-		class="fixed w-dvw h-dvh bg-black/50 top-0 left-0 z-[9999999] flex items-center justify-center md:hidden"
-	>
-		<div class="container flex items-center justify-center">
-			<div
-				class="p-6 bg-[#131314] rounded-[8px] max-w-full w-[500px] relative space-y-4 max-h-[90vh] overflow-y-auto"
-			>
-				<div class="flex items-center justify-between">
-					<h5 class="font-powerGroteskBold text-2xl font-bold leading-0">Share this article</h5>
-					<button
-						class="text-white hover:text-neutral-40 transition"
-						onclick={() => {
-							showShareModal = false;
-						}}
-					>
-						<X />
-					</button>
-				</div>
-				<div class="space-y-4">
-					<div class="w-full aspect-[1/0.35] flex-shrink-0 overflow-hidden">
-						<img
-							src={articleImageUrl(data.article.thumb_url)}
-							alt={data.article.title}
-							class="w-full h-full object-cover pointer-events-none select-none object-top"
-							decoding="async"
-						/>
-					</div>
-					<div>
-						<h6 class="font-bold font-powerGroteskBold text-xl leading-[22px]">
-							{data.article.title}
-						</h6>
-						<p class="text-xs text-neutral-20 mt-2">{data.article.summary}</p>
-						{#if data.article.authors}
-							<div class="font-mono text-xs mt-4">
-								<span class="text-neutral-40">By</span>
-								{#each data.article.authors as author, index}
-									<a
-										class="underline underline-offset-[3px] text-neutral-5 hover:text-neutral-20 transition"
-										href={author.username ? `/authors/${author.username}` : null}
-										data-sveltekit-preload-data
-									>
-										{(author.full_name || author.username || '').trim()}
-									</a>
-									{#if index < data.article.authors.length - 2}
-										<span>,</span>
-									{:else if index < data.article.authors.length - 1}
-										<span> and </span>
-									{/if}
-								{/each}
-							</div>
-						{/if}
-					</div>
-				</div>
-				<div class="py-[14px] border-y border-[#2D2D2D]">
-					<p class="font-mono font-normal text-neutral-20 -tracking-[0.8px] mb-2">Share to:</p>
-					<div class="flex items-center gap-5 flex-wrap [&_svg]:!size-[22.505px]">
-						{#each shareOptions as option}
-							{@const IconComponent = option.icon}
-							<a
-								href={option.url}
-								target="_blank"
-								rel="noopener noreferrer"
-								role="menuitem"
-								data-sveltekit-preload-data
-								class="text-[#E6E6E6] hover:text-neutral-40 transition"
-							>
-								<IconComponent />
-							</a>
-						{/each}
-					</div>
-				</div>
-				<ul class="text-neutral-20 space-y-3 text-base">
-					<li>
-						<button
-							onclick={copyShareLink}
-							role="menuitem"
-							class={cn(
-								'w-full text-left flex items-center gap-2 transition !font-mono -tracking-[1px]',
-								!copySuccess && 'hover:text-neutral-40',
-								copySuccess && 'pointer-events-none text-special-blue'
-							)}
-						>
-							<Link class="size-4" />
-							{#if copySuccess}
-								<span>Link copied</span>
-							{:else}
-								<span>Copy link</span>
-							{/if}
-						</button>
-					</li>
-					<li>
-						<button
-							class="hover:text-neutral-40 transition !font-mono -tracking-[1px] flex items-center gap-2"
-							onclick={() => handlePdfDownload(data.article)}
-						>
-							<FileDown class="size-5" />
-							{isDownloading ? 'Downloading...' : 'Download PDF'}
-						</button>
-					</li>
-				</ul>
-			</div>
-		</div>
+<dialog
+	bind:this={shareSheet}
+	aria-label="Share this article"
+	class="fixed inset-x-0 bottom-0 top-auto m-auto w-full max-w-md max-h-[90dvh] rounded-t-2xl bg-background text-foreground p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-xl backdrop:bg-black/50"
+>
+	<div class="flex items-center justify-between pl-4">
+		<strong>Share this article</strong>
+		<button
+			class="grid size-11 place-items-center"
+			aria-label="Close share options"
+			onclick={() => shareSheet.close()}><X /></button
+		>
 	</div>
-{/if}
+	{@render shareButtons()}
+	<button
+		class="flex w-full items-center gap-2 px-4 py-3 text-sm hover:bg-secondary"
+		onclick={() => handlePdfDownload(data.article)}
+	>
+		<FileDown class="size-5" />{isDownloading ? 'Downloading...' : 'Download PDF'}
+	</button>
+</dialog>
 
 <div id="article-page" class="overflow-x-clip">
 	<div class="container min-w-0 gap-8 md:flex">
@@ -506,6 +422,10 @@
 		>
 			<button
 				onclick={(event) => {
+					if (window.matchMedia('(max-width: 767px)').matches) {
+						shareSheet.showModal();
+						return;
+					}
 					dropdownPosition = getDropdownPosition(event.currentTarget as HTMLElement);
 					showShareDropdown = true;
 				}}
@@ -527,33 +447,7 @@
 						: 'bottom-full mb-2'} 
 						left-0 w-40 max-w-[calc(100vw-2rem)] bg-backgroundLighter shadow-lg z-50 transition-opacity duration-200 font-mono"
 				>
-					{#each shareOptions as option}
-						{@const IconComponent = option.icon}
-						<a
-							href={option.url}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="px-4 py-2 hover:bg-neutral-80 flex items-center gap-2 [&_svg]:!size-5"
-							data-sveltekit-preload-data
-						>
-							<IconComponent />
-							<span class="text-sm">{option.name}</span>
-						</a>
-					{/each}
-					<button
-						onclick={copyShareLink}
-						class={cn(
-							'w-full px-4 py-2 hover:bg-neutral-80 text-left flex items-center gap-2 !font-mono transition',
-							copySuccess && 'text-[#0BC8D2]'
-						)}
-					>
-						<Link2 class="w-5 h-5" />
-						{#if copySuccess}
-							<span class="text-sm">Link copied</span>
-						{:else}
-							<span class="text-sm">Copy link</span>
-						{/if}
-					</button>
+					{@render shareButtons()}
 				</div>
 			{/if}
 		</div>
@@ -777,7 +671,7 @@
 						{#each article.tags as tag}
 							<a href={`/tag/${formatCategorySlug(tag.name)}`} data-sveltekit-preload-data>
 								<div
-									class="h-8 py-2 pl-3 pr-4 rounded-[36px] border border-[#1C1C1C] flex items-center justify-center hover:bg-[#1C1C1C] transition"
+									class="h-8 py-2 pl-3 pr-4 rounded-[36px] border border-neutral-80 flex items-center justify-center hover:bg-backgroundLighter transition"
 								>
 									<p class="font-mono text-neutral-40 -tracking-[0.64px]">{tag.name}</p>
 								</div>
@@ -813,8 +707,7 @@
 			href={option.url}
 			target="_blank"
 			rel="noopener noreferrer"
-			role="menuitem"
-			class="px-4 py-2 hover:bg-neutral-80 flex items-center gap-2 [&_svg]:!size-5"
+			class="px-4 py-2 max-md:py-3 hover:bg-neutral-80 flex items-center gap-2 [&_svg]:!size-5"
 			data-sveltekit-preload-data
 		>
 			<IconComponent />
@@ -823,9 +716,8 @@
 	{/each}
 	<button
 		onclick={copyShareLink}
-		role="menuitem"
 		class={cn(
-			'w-full px-4 py-2 hover:bg-neutral-80 text-left flex items-center gap-2 !font-mono transition',
+			'w-full px-4 py-2 max-md:py-3 hover:bg-neutral-80 text-left flex items-center gap-2 !font-mono transition',
 			copySuccess && 'text-[#0BC8D2]'
 		)}
 	>
