@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { ArticleMetadata } from '#lib/types/article';
+	import { formatCategorySlug } from '#lib/utils/format';
 	import { getAuthorsText } from '#lib/utils/authors';
 	import {
 		ARTICLE_IMAGE_WIDTHS,
@@ -82,17 +83,17 @@
 		{#each categoryArticles as { category, articles }}
 			<div class="flex flex-col">
 				<div class="flex items-center justify-between">
-					<a href={`/category/${category.toLowerCase()}`} data-sveltekit-preload-data>
+					<a href={`/category/${formatCategorySlug(category)}`} data-sveltekit-preload-data>
 						<Badge
 							variant="rectangularFilled"
-							class="bg-white text-neutral-80 hover:bg-neutral-20 py-1.5 px-2 mb-1"
+							class="bg-[var(--tag)] !text-[color:var(--tag-ink)] hover:bg-[var(--tag)] py-1.5 px-2 mb-1"
 						>
 							{category}
 						</Badge>
 					</a>
 
 					<a
-						href={`/category/${category.toLowerCase()}`}
+						href={`/category/${formatCategorySlug(category)}`}
 						class="flex font-mono text-neutral-20 items-center gap-1 text-xs hover:text-primary/60 transition-colors group/button"
 						data-sveltekit-preload-data
 					>
@@ -126,7 +127,7 @@
 								{article.title}
 							</h3>
 
-							<a href={`/${article.slug}`} class="absolute inset-0" aria-label="Go to article"></a>
+							<a href={`/${article.slug}`} class="absolute inset-0" aria-label={article.title}></a>
 						</div>
 
 						<p class="text-xs font-mono text-neutral-40">

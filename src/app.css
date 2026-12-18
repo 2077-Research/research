@@ -166,54 +166,6 @@
 		text-shadow: none !important;
 	}
 
-	:root[data-reading-theme='white'] #content-container .token.comment,
-	:root[data-reading-theme='white'] #content-container .token.prolog,
-	:root[data-reading-theme='white'] #content-container .token.cdata {
-		color: #6e7781 !important;
-	}
-
-	:root[data-reading-theme='white'] #content-container .token.punctuation,
-	:root[data-reading-theme='white'] #content-container .token.entity {
-		color: #57606a !important;
-	}
-
-	:root[data-reading-theme='white'] #content-container .token.attr-name,
-	:root[data-reading-theme='white'] #content-container .token.class-name,
-	:root[data-reading-theme='white'] #content-container .token.boolean,
-	:root[data-reading-theme='white'] #content-container .token.constant,
-	:root[data-reading-theme='white'] #content-container .token.number,
-	:root[data-reading-theme='white'] #content-container .token.atrule {
-		color: #953800 !important;
-	}
-
-	:root[data-reading-theme='white'] #content-container .token.keyword {
-		color: #8250df !important;
-	}
-
-	:root[data-reading-theme='white'] #content-container .token.property,
-	:root[data-reading-theme='white'] #content-container .token.tag,
-	:root[data-reading-theme='white'] #content-container .token.symbol,
-	:root[data-reading-theme='white'] #content-container .token.deleted,
-	:root[data-reading-theme='white'] #content-container .token.important {
-		color: #cf222e !important;
-	}
-
-	:root[data-reading-theme='white'] #content-container .token.selector,
-	:root[data-reading-theme='white'] #content-container .token.string,
-	:root[data-reading-theme='white'] #content-container .token.char,
-	:root[data-reading-theme='white'] #content-container .token.builtin,
-	:root[data-reading-theme='white'] #content-container .token.inserted,
-	:root[data-reading-theme='white'] #content-container .token.regex,
-	:root[data-reading-theme='white'] #content-container .token.attr-value {
-		color: #116329 !important;
-	}
-
-	:root[data-reading-theme='white'] #content-container .token.variable,
-	:root[data-reading-theme='white'] #content-container .token.operator,
-	:root[data-reading-theme='white'] #content-container .token.function {
-		color: #0550ae !important;
-	}
-
 	:root[data-reading-theme='white'] #content-container [class~='copy-to-clipboard-button'] {
 		border-color: rgb(31 35 40 / 16%) !important;
 		background: #ffffff !important;
@@ -292,6 +244,11 @@
 
 @layer base {
 	:root {
+		--ink-accent: #0cdee9;
+		--panel: #19191a;
+		--section: #010102;
+		--tag: #fff;
+		--tag-ink: #333;
 		--font-mono: 'Ubuntu Mono', monospace;
 		--font-power: 'Hubot Sans', sans-serif;
 		--font-hubot: 'Hubot Sans', sans-serif;
@@ -343,6 +300,11 @@
 
 	:root[data-reading-theme='white'] {
 		color-scheme: light;
+		--ink-accent: #006970;
+		--panel: #fff;
+		--section: #f2f6f6;
+		--tag: #dff3f3;
+		--tag-ink: #07565c;
 		--background: 0 0% 98%;
 		--background-lighter: 0 0% 94%;
 		--foreground: 240 4% 5%;
@@ -389,7 +351,7 @@
 	}
 
 	:root[data-reading-theme='white'] header {
-		background-color: rgb(250 250 250 / 0.92);
+		background-color: hsl(var(--background) / 0.97);
 		box-shadow: 0 1px 0 rgb(31 35 40 / 10%);
 		backdrop-filter: blur(12px);
 	}
@@ -465,4 +427,56 @@
 		background-color: #fef5eb;
 		color: #171717;
 	} */
+}
+
+/* Prism adds token classes at runtime. Keep them outside Tailwind's purged layers. */
+:root[data-reading-theme='white'] #content-container .token {
+	color: #24292f !important;
+}
+:root[data-reading-theme='white'] #content-container .token.comment,
+:root[data-reading-theme='white'] #content-container .token.prolog,
+:root[data-reading-theme='white'] #content-container .token.cdata {
+	color: #58616a !important;
+}
+
+:root[data-reading-theme='white'] #content-container .token.punctuation,
+:root[data-reading-theme='white'] #content-container .token.entity {
+	color: #57606a !important;
+}
+
+:root[data-reading-theme='white'] #content-container .token.attr-name,
+:root[data-reading-theme='white'] #content-container .token.class-name,
+:root[data-reading-theme='white'] #content-container .token.boolean,
+:root[data-reading-theme='white'] #content-container .token.constant,
+:root[data-reading-theme='white'] #content-container .token.number,
+:root[data-reading-theme='white'] #content-container .token.atrule {
+	color: #953800 !important;
+}
+
+:root[data-reading-theme='white'] #content-container .token.keyword {
+	color: #6733b5 !important;
+}
+
+:root[data-reading-theme='white'] #content-container .token.property,
+:root[data-reading-theme='white'] #content-container .token.tag,
+:root[data-reading-theme='white'] #content-container .token.symbol,
+:root[data-reading-theme='white'] #content-container .token.deleted,
+:root[data-reading-theme='white'] #content-container .token.important {
+	color: #cf222e !important;
+}
+
+:root[data-reading-theme='white'] #content-container .token.selector,
+:root[data-reading-theme='white'] #content-container .token.string,
+:root[data-reading-theme='white'] #content-container .token.char,
+:root[data-reading-theme='white'] #content-container .token.builtin,
+:root[data-reading-theme='white'] #content-container .token.inserted,
+:root[data-reading-theme='white'] #content-container .token.regex,
+:root[data-reading-theme='white'] #content-container .token.attr-value {
+	color: #116329 !important;
+}
+
+:root[data-reading-theme='white'] #content-container .token.variable,
+:root[data-reading-theme='white'] #content-container .token.operator,
+:root[data-reading-theme='white'] #content-container .token.function {
+	color: #0550ae !important;
 }

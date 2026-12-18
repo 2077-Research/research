@@ -22,7 +22,9 @@
 	};
 </script>
 
-<footer class="dark-surface w-full bg-[#040405] max-md:pt-12 max-md:pb-28 md:py-16">
+<footer
+	class="w-full border-t border-neutral-80 bg-[var(--section)] max-md:pt-12 max-md:pb-28 md:py-16"
+>
 	<div class="flex flex-col gap-6 px-6 md:container md:flex-row md:justify-between md:px-0">
 		<!-- Logo Section -->
 		<div class="flex min-w-0 items-center justify-between gap-6 md:gap-12">
@@ -83,7 +85,7 @@
 				<p class="text-sm uppercase text-neutral-40">Preferences</p>
 				<button
 					type="button"
-					class="mt-[18px] text-left font-ibm text-sm text-neutral-20 hover:underline hover:underline-offset-4 focus:outline-none focus:ring-2 focus:ring-white"
+					class="mt-[18px] text-left font-ibm text-sm text-neutral-20 hover:underline hover:underline-offset-4 focus:outline-none focus:ring-2 focus:ring-foreground"
 					onclick={() => window.dispatchEvent(new CustomEvent('2077:open-cookie-settings'))}
 				>
 					Cookie settings

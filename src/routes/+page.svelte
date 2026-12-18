@@ -38,7 +38,7 @@
 <BaseHead />
 
 <div>
-	<div aria-label="Hero" class="dark-surface relative hero bg-[#010102]">
+	<div aria-label="Hero" class="relative isolate hero bg-[#010102]">
 		<enhanced:img
 			src="/static/hero.webp"
 			class="absolute inset-0 size-full object-cover pointer-events-none select-none"
@@ -49,11 +49,11 @@
 			decoding="async"
 		/>
 		<div
-			class="z-10 flex items-end justify-between max-lg:justify-center max-lg:flex-wrap-reverse container relative"
+			class="flex items-end justify-between max-lg:justify-center max-lg:flex-wrap-reverse container relative"
 		>
 			<div class="z-10">
 				<h1
-					class="font-powerGroteskBold text-[30px] leading-9 md:leading-[48px] md:text-[48px] font-bold md:mb-3 mb-4 text-white"
+					class="font-powerGroteskBold text-[30px] leading-9 md:leading-[48px] md:text-[48px] font-bold md:mb-3 mb-4 text-foreground"
 				>
 					Cutting-edge <br class="md:hidden" /> crypto <br class="max-md:hidden" /> research for
 					<br class="max-md:hidden" />
@@ -77,21 +77,21 @@
 					articles on the cutting edge of crypto.
 				</p>
 
-				<a href="/reports" data-sveltekit-preload-data>
-					<button
-						class="h-[46px] py-3 px-4 inline-flex items-center justify-center gap-2 bg-[#19191A] rounded-[3.88px] font-semibold text-[#B4B4B4] text-[15px] group font-ibm tracking-[0.18px] hover:bg-white hover:text-black transition hover:shadow-hover"
-						aria-label="Read Research"
-						>Read research
-						<ArrowRight class="group-hover:translate-x-1 transition will-change-transform size-5" />
-					</button></a
-				>
+				<a
+					href="/reports"
+					data-sveltekit-preload-data
+					class="h-[46px] py-3 px-4 inline-flex items-center justify-center gap-2 bg-[#19191A] rounded-[3.88px] font-semibold text-[#B4B4B4] text-[15px] group font-ibm tracking-[0.18px] hover:bg-white hover:text-black transition hover:shadow-hover"
+					aria-label="Read Research"
+					>Read research
+					<ArrowRight class="group-hover:translate-x-1 transition will-change-transform size-5" />
+				</a>
 			</div>
 
 			<div class="hero-hand md:min-w-[689px] md:min-h-[608px]">
 				<enhanced:img
 					src="/static/HAND_ELEMENT.webp"
 					class="mix-blend-screen pointer-events-none select-none"
-					alt="hand-element"
+					alt=""
 					width="689"
 					height="608"
 					loading="eager"
@@ -143,6 +143,31 @@
 <ScrollToTopButton />
 
 <style>
+	:global(:root[data-reading-theme='white']) .hero {
+		background:
+			radial-gradient(ellipse at 74% 48%, #dcf4f4, transparent 50%), hsl(var(--background));
+	}
+	:global(:root[data-reading-theme='white']) .hero > :global(picture),
+	:global(:root[data-reading-theme='white']) .hero > :global(img) {
+		mix-blend-mode: multiply;
+		filter: invert(1) hue-rotate(180deg);
+		opacity: 0.35;
+	}
+	:global(:root[data-reading-theme='white']) .hero-hand {
+		mix-blend-mode: multiply;
+		filter: invert(1) hue-rotate(180deg) saturate(0.58) contrast(1.03);
+	}
+	:global(:root[data-reading-theme='white']) .hero-mask {
+		background: linear-gradient(transparent, hsl(var(--background)));
+	}
+	:global(:root[data-reading-theme='white']) .hero a {
+		background: #101516;
+		color: white;
+	}
+	:global(:root[data-reading-theme='white']) .hero a:hover {
+		background: var(--ink-accent);
+	}
+
 	.hero-hand {
 		-webkit-mask-image:
 			linear-gradient(to right, transparent 0%, #000 14%, #000 84%, transparent 100%),
