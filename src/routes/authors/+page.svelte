@@ -1,17 +1,17 @@
 <script lang="ts">
 	import X from '#lib/components/ui/icons/X.svelte';
 	import ScrollToTopButton from '#lib/components/ui/ScrollToTopButton.svelte';
-	import { cn } from '#lib/utils/ui-components';
-	import { ArrowRight, ChevronDown, ChevronUp } from 'lucide-svelte';
+	import BaseHead from '#lib/components/head/BaseHead.svelte';
+	import { ArrowRight, ChevronDown } from 'lucide-svelte';
 	import type { PageData } from '../$types';
-
-	let activeContributor = $state('');
 
 	const { data } = $props<{ data: PageData }>();
 	const contributors = $derived(data.authors);
 </script>
 
-<section class="bg-[#010102] pt-32 pb-16 relative overflow-hidden">
+<BaseHead section="Contributors" />
+
+<section class="bg-background pt-32 pb-16 relative overflow-hidden">
 	<div class="container">
 		<div class="max-w-[750px]">
 			<h1 class="text-[24px] md:text-[32px] font-powerGroteskBold leading-9 font-bold">
@@ -33,126 +33,30 @@
 	/>
 </section>
 
-<section class="divide-y divide-[#202020] border-b border-[#202020]">
+<section class="container divide-y divide-neutral-80">
 	{#each contributors as contributor}
-		{@const isActive = contributor.id === activeContributor}
-
-		<div
-			class={cn('pt-7 md:pt-[51px] pb-7 md:pb-[46px] transition', isActive && 'bg-[#161617]')}
-			role="button"
-			onclick={() => {
-				if (isActive) {
-					activeContributor = '';
-				} else {
-					activeContributor = contributor.id;
-				}
-			}}
-			onkeydown={() => {
-				if (isActive) {
-					activeContributor = '';
-				} else {
-					activeContributor = contributor.id;
-				}
-			}}
-			tabindex="0"
-		>
-			<div class="container">
-				<div class="flex items-center justify-between">
-					<div>
-						<h3 class="text-2xl font-powerGroteskBold font-bold capitalize">
-							{contributor.full_name}
-						</h3>
-
-						{#if isActive && contributor.twitter_username}
-							<div class="flex items-center gap-3 md:hidden mt-[18px]">
-								<a
-									href={`https://x.com/${contributor.twitter_username}`}
-									class="hover:text-[#0CDEE9] transition"
-								>
-									<X size="20px" />
-								</a>
-							</div>{/if}
-					</div>
-
-					{#if isActive && contributor.twitter_username}
-						<div class="flex items-center gap-3 max-md:hidden">
-							<a
-								href={`https://x.com/${contributor.twitter_username}`}
-								class="hover:text-[#0CDEE9] transition"
-							>
-								<X size="20px" />
-							</a>
-						</div>
-					{/if}
-
-					{#if !isActive}
-						<button
-							class="text-sm text-[#0CDEE9] !font-mono flex items-center gap-2 max-md:hidden"
-							onclick={(e) => {
-								e.stopPropagation();
-								activeContributor = contributor.id;
-							}}
-						>
-							See more
-							<ChevronDown class="size-4" />
-						</button>
-					{/if}
-				</div>
-
-				{#if !isActive && contributor.twitter_username}
-					<div class="flex items-center gap-3 mt-[18px]">
-						<a
-							href={`https://x.com/${contributor.twitter_username}`}
-							class="hover:text-[#0CDEE9] transition"
-						>
-							<X size="20px" />
-						</a>
-					</div>
+		<details class="group py-6" name="contributor">
+			<summary class="flex cursor-pointer items-center justify-between gap-4">
+				<h2 class="text-2xl font-bold">{contributor.full_name}</h2>
+				<ChevronDown class="size-6 text-[color:var(--ink-accent)] group-open:rotate-180" />
+			</summary>
+			{#if contributor.bio}<p class="mt-4 max-w-2xl text-neutral-20">{contributor.bio}</p>{/if}
+			<div class="mt-3 flex flex-wrap items-center gap-5 text-[color:var(--ink-accent)]">
+				{#if !contributor.profile_only}
+					<a class="flex min-h-11 items-center gap-2" href={`/authors/${contributor.username}`}
+						>View articles by {contributor.full_name} <ArrowRight class="size-4" /></a
+					>
 				{/if}
-
-				{#if isActive}
-					<div class="overflow-hidden mt-4 md:mt-2">
-						<p
-							class={cn(
-								'max-w-[692px] text-neutral-10 max-md:text-sm',
-								!contributor.bio && 'font-mono'
-							)}
-						>
-							{contributor.bio || 'No bio'}
-						</p>
-
-						<div class="flex items-end justify-between mt-4">
-							{#if !contributor.profile_only}
-								<a
-									href={`/authors/${contributor.username}`}
-									class="h-9 flex items-center gap-2 rounded-[4px] bg-neutral-80 text-neutral-10 py-1.5 px-4 group text-sm !font-mono hover:opacity-80 transition"
-									onclick={(e) => e.stopPropagation()}
-									data-sveltekit-preload-data
-								>
-									View all articles by {contributor.full_name}
-
-									<ArrowRight
-										class="group-hover:translate-x-[2px] transition will-change-transform size-4"
-									/>
-								</a>
-							{/if}
-
-							<button
-								class="text-sm text-[#0CDEE9] !font-mono flex items-center gap-2 max-md:hidden"
-								onclick={(e) => {
-									e.stopPropagation();
-									activeContributor = '';
-								}}
-							>
-								Hide details
-								<ChevronUp class="size-4" />
-							</button>
-						</div>
-					</div>
+				{#if contributor.twitter_username}
+					<a
+						class="grid size-11 place-items-center"
+						aria-label={`${contributor.full_name} on X`}
+						href={`https://x.com/${contributor.twitter_username.replace(/^@/, '')}`}
+						><X size="20px" /></a
+					>
 				{/if}
 			</div>
-		</div>
+		</details>
 	{/each}
 </section>
-
 <ScrollToTopButton />
