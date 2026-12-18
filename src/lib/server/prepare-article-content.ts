@@ -352,6 +352,12 @@ export function prepareArticleContent(html: string) {
 			);
 		}
 
+		// Legacy posts start at h1. Reserve that level for the page title,
+		// after deriving stable fragments and the outline from the original markup.
+		if (hasLevelOneHeading && node.tagName && /^h[1-5]$/.test(node.tagName)) {
+			node.nodeName = node.tagName = 'h' + (Number(node.tagName[1]) + 1);
+		}
+
 		for (const child of node.childNodes ?? []) {
 			visit(child, shareableAncestor || isAnchorable);
 		}

@@ -17,9 +17,9 @@ describe('prepareArticleContent', () => {
 		expect(result.content).not.toContain('onclick');
 		expect(result.content).not.toContain('onerror');
 		expect(result.content).toContain('src="https://example.com/image.png"');
-		expect(result.content).toContain('<h1 id="execution-engines" class="shareable-block">');
-		expect(result.content).toContain('<h2 id="benchmarks" class="shareable-block">');
-		expect(result.content).toContain('<h2 id="benchmarks-2" class="shareable-block">');
+		expect(result.content).toContain('<h2 id="execution-engines" class="shareable-block">');
+		expect(result.content).toContain('<h3 id="benchmarks" class="shareable-block">');
+		expect(result.content).toContain('<h3 id="benchmarks-2" class="shareable-block">');
 		expect(result.tableOfContents).toEqual([
 			{
 				id: 'execution-engines',

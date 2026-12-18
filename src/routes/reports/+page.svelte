@@ -16,7 +16,7 @@
 	});
 </script>
 
-<BaseHead />
+<BaseHead section="Research Library" />
 
 <div class="flex flex-col gap-10">
 	<ArticleList {articles} articlesPerPage={100} />
