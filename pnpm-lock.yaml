@@ -162,8 +162,8 @@ importers:
         specifier: ^0.451.0
         version: 0.451.0(svelte@5.61.1(@typescript-eslint/types@8.76.0))
       mode-watcher:
-        specifier: ^0.4.1
-        version: 0.4.1(svelte@5.61.1(@typescript-eslint/types@8.76.0))
+        specifier: ^1.1.0
+        version: 1.1.0(svelte@5.61.1(@typescript-eslint/types@8.76.0))
       prettier:
         specifier: ^3.10.3
         version: 3.10.3
@@ -2461,10 +2461,10 @@ packages:
   mitt@3.0.1:
     resolution: {integrity: sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==}
 
-  mode-watcher@0.4.1:
-    resolution: {integrity: sha512-bNC+1NXmwEFZtziCdZSgP7HFQTpqJPcQn9GwwJQGSf6SBF3neEPYV1uRwkYuAQwbsvsXIYtzaqgedDzJ7D1mhg==}
+  mode-watcher@1.1.0:
+    resolution: {integrity: sha512-mUT9RRGPDYenk59qJauN1rhsIMKBmWA3xMF+uRwE8MW/tjhaDSCCARqkSuDTq8vr4/2KcAxIGVjACxTjdk5C3g==}
     peerDependencies:
-      svelte: ^4.0.0 || ^5.0.0-next.1
+      svelte: ^5.27.0
 
   modern-tar@0.8.7:
     resolution: {integrity: sha512-q17gyzLiCw2wf/Rcl5c3EA5ynB2hOHb5+qMpbaILOQBaTiBx9bumfXC5sMk0wQrVoLtlBhW77dJTnLArlczsGg==}
@@ -2883,6 +2883,11 @@ packages:
 
   runed@0.23.4:
     resolution: {integrity: sha512-9q8oUiBYeXIDLWNK5DfCWlkL0EW3oGbk845VdKlPeia28l751VpfesaB/+7pI6rnbx1I6rqoZ2fZxptOJLxILA==}
+    peerDependencies:
+      svelte: ^5.7.0
+
+  runed@0.25.0:
+    resolution: {integrity: sha512-7+ma4AG9FT2sWQEA0Egf6mb7PBT2vHyuHail1ie8ropfSjvZGtEAx8YTmUjv/APCsdRRxEVvArNjALk9zFSOrg==}
     peerDependencies:
       svelte: ^5.7.0
 
@@ -5679,9 +5684,11 @@ snapshots:
 
   mitt@3.0.1: {}
 
-  mode-watcher@0.4.1(svelte@5.61.1(@typescript-eslint/types@8.76.0)):
+  mode-watcher@1.1.0(svelte@5.61.1(@typescript-eslint/types@8.76.0)):
     dependencies:
+      runed: 0.25.0(svelte@5.61.1(@typescript-eslint/types@8.76.0))
       svelte: 5.61.1(@typescript-eslint/types@8.76.0)
+      svelte-toolbelt: 0.7.1(svelte@5.61.1(@typescript-eslint/types@8.76.0))
 
   modern-tar@0.8.7: {}
 
@@ -6098,6 +6105,11 @@ snapshots:
       queue-microtask: 1.2.3
 
   runed@0.23.4(svelte@5.61.1(@typescript-eslint/types@8.76.0)):
+    dependencies:
+      esm-env: 1.2.2
+      svelte: 5.61.1(@typescript-eslint/types@8.76.0)
+
+  runed@0.25.0(svelte@5.61.1(@typescript-eslint/types@8.76.0)):
     dependencies:
       esm-env: 1.2.2
       svelte: 5.61.1(@typescript-eslint/types@8.76.0)
