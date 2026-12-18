@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { formatCategorySlug } from '#lib/utils/format';
+	import CategoryLink from './CategoryLink.svelte';
 	import * as Carousel from '#lib/components/ui/carousel/index.js';
 	import type { ArticleMetadata } from '#lib/types/article';
 	import {
@@ -9,7 +9,6 @@
 		responsiveImageSrcset
 	} from '#lib/utils/image';
 	import { format } from 'date-fns';
-	import Badge from './badge/badge.svelte';
 
 	export let articles: ArticleMetadata[];
 
@@ -70,56 +69,46 @@
 								<div class="h-full w-px bg-neutral-80 absolute right-0 top-0 max-md:hidden"></div>
 							{/if}
 
-							{#if primaryCategory}
-								<div class="max-md:px-1 max-md:pt-1">
-									<a href={`/category/${formatCategorySlug(primaryCategory)}`}
-										><Badge
-											variant="rectangularFilled"
-											class="bg-[var(--tag)] !text-[color:var(--tag-ink)] hover:!bg-[var(--tag)] py-1.5 px-2 relative z-50 cursor-pointer mb-1"
-										>
-											{primaryCategory}
-										</Badge></a
-									>
-								</div>
-							{/if}
-
-							<a href={`/${article.slug}`} class="!size-full group" data-sveltekit-preload-data>
-								<div
-									class="flex max-md:aspect-[1/0.6] 2xl:aspect-[1/1] md:aspect-[15/17] items-center justify-center overflow-hidden"
-								>
-									<img
-										src={thumbnailUrl}
-										srcset={responsiveImageSrcset(thumbnailUrl, ARTICLE_IMAGE_WIDTHS)}
-										sizes={CARD_IMAGE_SIZES}
-										alt={`Thumbnail for article: ${article.title}`}
-										loading="lazy"
-										fetchpriority="low"
-										decoding="async"
-										width="640"
-										height="640"
-										class="!size-full object-cover group-hover:scale-105 transition will-change-transform"
-									/>
-								</div>
-
-								<div class="max-md:bg-[var(--panel)] max-md:p-6 max-md:rounded-b-[8px]">
-									<h3
-										class="text-lg md:text-[20px] font-powerGroteskBold font-bold leading-[22px] mt-2.5 group-hover:underline underline-offset-[3px] !tracking-normal"
-									>
-										{article.title}
-									</h3>
-
+							<div class="article-tile relative">
+								{#if primaryCategory}<CategoryLink name={primaryCategory} />{/if}
+								<a href={`/${article.slug}`} class="!size-full group" data-sveltekit-preload-data>
 									<div
-										class="flex items-center gap-2 text-xs mt-[9px] text-neutral-40 divide-x-[1px] divide-neutral-40 !font-mono max-md:mt-5"
+										class="flex max-md:aspect-[1/0.6] 2xl:aspect-[1/1] md:aspect-[15/17] items-center justify-center overflow-hidden"
 									>
-										<p>{formattedDate}</p>
-
-										{#if article.min_read}
-											<p class="pl-2">{article.min_read} min read</p>
-										{/if}
+										<img
+											src={thumbnailUrl}
+											srcset={responsiveImageSrcset(thumbnailUrl, ARTICLE_IMAGE_WIDTHS)}
+											sizes={CARD_IMAGE_SIZES}
+											alt={`Thumbnail for article: ${article.title}`}
+											loading="lazy"
+											fetchpriority="low"
+											decoding="async"
+											width="640"
+											height="640"
+											class="!size-full object-cover group-hover:scale-105 transition will-change-transform"
+										/>
 									</div>
-								</div>
-							</a>
-						</Carousel.Item>
+
+									<div class="max-md:bg-[var(--panel)] max-md:p-6 max-md:rounded-b-[8px]">
+										<h3
+											class="text-lg md:text-[20px] font-powerGroteskBold font-bold leading-[22px] mt-2.5 group-hover:underline underline-offset-[3px] !tracking-normal"
+										>
+											{article.title}
+										</h3>
+
+										<div
+											class="flex items-center gap-2 text-xs mt-[9px] text-neutral-40 divide-x-[1px] divide-neutral-40 !font-mono max-md:mt-5"
+										>
+											<p>{formattedDate}</p>
+
+											{#if article.min_read}
+												<p class="pl-2">{article.min_read} min read</p>
+											{/if}
+										</div>
+									</div>
+								</a>
+							</div></Carousel.Item
+						>
 					{/each}
 				</Carousel.Content>
 
