@@ -2,13 +2,16 @@
 	import { page } from '$app/state';
 	import { sanitizeTitle } from '#lib/utils/sanitise';
 
-	const pageUrl = `${page.url.origin}${page.url.pathname}`;
+	let { section }: { section?: string } = $props();
+	const pageUrl = $derived(`${page.url.origin}${page.url.pathname}`);
 	const image = `${page.url.origin}/preview-image.jpg`;
-	const title = '2077 Research: Cutting-Edge Crypto Research';
+	const title = $derived(
+		section ? `${section} | 2077 Research` : '2077 Research: Cutting-Edge Crypto Research'
+	);
 	const description =
 		'2077 Research delivers high-signal research and insights on crypto protocols, scaling, interoperability, privacy, infrastructure, DeFi, and more.';
 
-	const sanitizedTitle = sanitizeTitle(title ?? '');
+	const sanitizedTitle = $derived(sanitizeTitle(title));
 	const sanitizedDescription = sanitizeTitle(description ?? '');
 </script>
 
