@@ -3,9 +3,9 @@
 	import ScrollToTopButton from '#lib/components/ui/ScrollToTopButton.svelte';
 	import BaseHead from '#lib/components/head/BaseHead.svelte';
 	import { ArrowRight, ChevronDown } from 'lucide-svelte';
-	import type { PageData } from '../$types';
+	import type { PageData } from './$types';
 
-	const { data } = $props<{ data: PageData }>();
+	const { data }: { data: PageData } = $props();
 	const contributors = $derived(data.authors);
 </script>
 

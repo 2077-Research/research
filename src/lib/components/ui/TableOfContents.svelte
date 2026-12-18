@@ -13,11 +13,11 @@
 		tableOfContents,
 		variant = 'both',
 		side = 'left'
-	} = $props<{
+	}: {
 		tableOfContents: TableOfContentsItem[];
 		variant?: 'desktop' | 'mobile' | 'both';
 		side?: 'left' | 'right';
-	}>();
+	} = $props();
 	let activeId = $state('');
 
 	onMount(() => {
@@ -92,6 +92,7 @@
 {/if}
 
 <style lang="postcss">
+	@reference "../../../app.css";
 	.desktop-toc {
 		scrollbar-width: none;
 	}
@@ -203,7 +204,7 @@
 		margin-left: 0;
 	}
 
-	.desktop-toc:not(:hover):not(:focus-within) ul > :not([hidden]) ~ :not([hidden]) {
+	.desktop-toc:not(:hover):not(:focus-within) ul > li {
 		margin-top: 0;
 		margin-bottom: 0;
 	}

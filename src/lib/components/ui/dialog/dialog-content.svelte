@@ -6,18 +6,13 @@
 	type $$Props = DialogPrimitive.ContentProps;
 
 	let className: $$Props['class'] = undefined;
-	export let transition: $$Props['transition'] = flyAndScale;
-	export let transitionConfig: $$Props['transitionConfig'] = {
-		duration: 200
-	};
 	export { className as class };
 </script>
 
 <Dialog.Portal>
 	<Dialog.Overlay />
 	<DialogPrimitive.Content
-		{transition}
-		{transitionConfig}
+		forceMount
 		class={cn(
 			'bg-background fixed left-[50%] top-[50%] grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border p-6 shadow-lg sm:rounded-lg md:w-full z-[9999]',
 			className
@@ -26,6 +21,11 @@
 		aria-modal="true"
 		{...$$restProps}
 	>
-		<slot />
+		{#snippet child({ props, open })}{#if open}<div
+					{...props}
+					transition:flyAndScale={{ duration: 200 }}
+				>
+					<slot />
+				</div>{/if}{/snippet}
 	</DialogPrimitive.Content>
 </Dialog.Portal>
