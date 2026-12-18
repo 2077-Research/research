@@ -155,7 +155,7 @@
 	}
 	:global(:root[data-reading-theme='white']) .hero-hand {
 		mix-blend-mode: multiply;
-		filter: invert(1) hue-rotate(180deg) saturate(0.58) contrast(1.03);
+		filter: brightness(1.85) invert(1) hue-rotate(180deg) saturate(0.83);
 	}
 	:global(:root[data-reading-theme='white']) .hero-mask {
 		background: linear-gradient(transparent, hsl(var(--background)));
