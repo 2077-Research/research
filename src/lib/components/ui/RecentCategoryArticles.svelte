@@ -85,7 +85,7 @@
 					<a href={`/category/${category.toLowerCase()}`} data-sveltekit-preload-data>
 						<Badge
 							variant="rectangularFilled"
-							class="bg-white text-neutral-80 hover:bg-neutral-20 py-1.5 px-2 mb-1"
+							class="bg-[var(--tag)] !text-[color:var(--tag-ink)] hover:bg-[var(--tag)] py-1.5 px-2 mb-1"
 						>
 							{category}
 						</Badge>

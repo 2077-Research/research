@@ -60,7 +60,7 @@
 </script>
 
 <div
-	class="relative group md:rounded-[16px] overflow-hidden md:border border-[#171717]"
+	class="relative group md:rounded-[16px] overflow-hidden md:border border-neutral-80"
 	onmouseenter={expand}
 	onmouseleave={collapse}
 	role="group"
@@ -97,14 +97,14 @@
 	</a>
 
 	<div
-		class="dark-surface relative md:absolute md:w-[440px] max-w-full bg-[#19191A] md:bottom-0 md:left-[93px] rounded-t-[8px] max-md:rounded-t-none max-md:rounded-b-[8px] pt-6 md:pb-3 group-hover:translate-y-0 transition duration-300 will-change-transform"
+		class="relative md:absolute md:w-[440px] max-w-full bg-[var(--panel)] shadow-xl md:bottom-0 md:left-[93px] rounded-t-[8px] max-md:rounded-t-none max-md:rounded-b-[8px] pt-6 md:pb-3 group-hover:translate-y-0 transition duration-300 will-change-transform"
 	>
 		{#if primaryCategory && !hideCategory}
 			<div class="px-6">
 				{#if isCategoryPage}
 					<Badge
 						variant="rectangularFilled"
-						class="font-mono font-normal text-xs cursor-pointer focus:ring-2 focus:ring-offset-2 rounded-[34px] !bg-[#0CDEE9] border-none px-3 py-1.5 capitalize !text-neutral-80 !pointer-events-none select-none z-0"
+						class="font-mono font-normal text-xs cursor-pointer focus:ring-2 focus:ring-offset-2 rounded-[34px] !bg-[#0CDEE9] border-none px-3 py-1.5 capitalize !text-[#172728] !pointer-events-none select-none z-0"
 					>
 						Featured
 					</Badge>
@@ -112,9 +112,7 @@
 					<a href={`/category/${formatCategorySlug(primaryCategory)}`} data-sveltekit-preload-data>
 						<Badge
 							variant="rectangularFilled"
-							class="font-mono font-normal text-xs cursor-pointer focus:ring-2 focus:ring-offset-2 rounded-[34px] !bg-[#0CDEE9] border-none px-3 py-1.5 !text-neutral-80"
-							role="link"
-							tabindex="0"
+							class="font-mono font-normal text-xs cursor-pointer focus:ring-2 focus:ring-offset-2 rounded-[34px] !bg-[#0CDEE9] border-none px-3 py-1.5 !text-[#172728]"
 						>
 							{isCategoryPage ? 'Featured' : primaryCategory}
 						</Badge>
@@ -133,7 +131,7 @@
 			</div>
 
 			<div
-				class="flex items-center gap-2 text-xs text-neutral-40 font-mono mt-5 md:mt-2.5 divide-x-[1px] divide-[#333]"
+				class="flex items-center gap-2 text-xs text-neutral-40 font-mono mt-5 md:mt-2.5 divide-x-[1px] divide-neutral-80"
 			>
 				<p>{formattedDate}</p>
 
@@ -148,7 +146,7 @@
 				</p>
 
 				{#if formattedAuthorText}
-					<hr class="my-4 border-[#262626]" />
+					<hr class="my-4 border-neutral-80" />
 
 					<p class="text-sm font-mono">
 						By
