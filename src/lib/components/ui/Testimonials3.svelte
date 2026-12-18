@@ -287,6 +287,7 @@
 	>
 		<a
 			href={testimonial.link}
+			draggable="false"
 			target="_blank"
 			rel="noopener noreferrer nofollow"
 			class={cn('absolute inset-0 z-50')}

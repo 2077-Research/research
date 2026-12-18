@@ -3,18 +3,53 @@
 	import { sanitizeTitle } from '#lib/utils/sanitise';
 	import { cn } from '#lib/utils/ui-components';
 	import { AnimateSharedLayout, Motion } from 'svelte-motion';
+	import { onDestroy } from 'svelte';
 	import type { CarouselAPI } from './carousel/context';
 
 	let api: CarouselAPI | undefined;
-	let current = 0;
+	let current = 13;
+	let preview: ReturnType<typeof setTimeout> | undefined;
+	let hovered = -1;
+
+	function resetPointer() {
+		clearTimeout(preview);
+		hovered = -1;
+		api?.containerNode().style.removeProperty('translate');
+	}
+
+	function followPointer(event: PointerEvent) {
+		if (!api || event.buttons || event.pointerType !== 'mouse') return;
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		const slide = (event.target as Element).closest('[data-embla-slide]');
+		if (!slide) return resetPointer();
+		const { left, width } = api.rootNode().getBoundingClientRect();
+		const offset = (event.clientX - left) / width - 0.5;
+		api.containerNode().style.translate = `${-48 * offset}px 0`;
+
+		// A deliberate hover over a neighboring card advances once. Never autoplay.
+		const index = api.slideNodes().indexOf(slide as HTMLElement);
+		if (index === hovered) return;
+		clearTimeout(preview);
+		hovered = index;
+		if (index >= 0 && index !== api.selectedScrollSnap()) {
+			preview = setTimeout(() => api?.scrollTo(index), 320);
+		}
+	}
+
+	function select(carousel: CarouselAPI) {
+		current = carousel.selectedScrollSnap() + 1;
+		resetPointer();
+	}
 
 	$: if (api) {
-		current = (api.selectedScrollSnap?.() ?? 0) + 1;
-
-		api.on?.('select', () => {
-			current = (api?.selectedScrollSnap?.() ?? 0) + 1;
-		});
+		select(api);
+		api.on('select', select);
 	}
+
+	onDestroy(() => {
+		clearTimeout(preview);
+		api?.off('select', select);
+	});
 
 	interface Testimonial {
 		text: string;
@@ -264,7 +299,14 @@
 			</h2>
 
 			<div class="overflow-hidden">
-				<div class="relative">
+				<div
+					class="relative testimonials"
+					role="group"
+					aria-label="Testimonials"
+					on:pointermove={followPointer}
+					on:pointerleave={resetPointer}
+					on:pointerdown={resetPointer}
+				>
 					<Carousel.Root
 						bind:api
 						class="w-full relative"
@@ -301,12 +343,13 @@
 		class={cn(
 			'w-full bg-[var(--panel)] rounded-[4px] border border-neutral-80 relative transition will-change-transform md:px-8 md:py-6 max-md:p-5',
 			current !== i + 1 &&
-				'bg-backgroundLighter border-transparent select-none cursor-default md:scale-[0.85]'
+				'bg-backgroundLighter border-transparent select-none cursor-grab md:scale-[0.85]'
 		)}
 	>
 		{#if current === i + 1}
 			<a
 				href={testimonial.link}
+				draggable="false"
 				target="_blank"
 				rel="noopener noreferrer nofollow"
 				class={cn('absolute inset-0 z-50')}
@@ -338,6 +381,7 @@
 
 			<div class="flex gap-2 items-center">
 				<img
+					draggable="false"
 					src={testimonial.avatar || ''}
 					alt={testimonial.author}
 					class="size-9 md:size-[54px] rounded-full object-cover object-top"
@@ -411,6 +455,15 @@
 {/snippet}
 
 <style>
+	.testimonials :global([data-embla-container]) {
+		touch-action: pan-y pinch-zoom;
+		transition: translate 180ms ease-out;
+	}
+	.testimonials :global([data-embla-container]:active) {
+		cursor: grabbing;
+		transition: none;
+	}
+
 	.testimonial-text :global(a) {
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
