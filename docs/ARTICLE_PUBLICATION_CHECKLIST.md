@@ -6,7 +6,7 @@
 - [ ] Spelling, grammar, and punctuation are reviewed.
 - [ ] Title and subtitle are finalized.
 - [ ] Summary or excerpt is written and reviewed.
-- [ ] Author, publication date, tags, and categories are correct.
+- [ ] Confirm author, publication date, and topic tags. Add at least one public category (white accent in Ghost). Research withholds uncategorized posts, including direct URLs.
 - [ ] Heading hierarchy is valid.
 - [ ] Code is formatted as inline or block code.
 - [ ] Captions render as captions, not body paragraphs.
