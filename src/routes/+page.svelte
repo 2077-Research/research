@@ -87,17 +87,6 @@
 				</a>
 			</div>
 
-			<!-- Map the teal stippling to paper, ink and highlights in light mode. -->
-			<svg class="absolute size-0" aria-hidden="true">
-				<filter id="hand-ink" color-interpolation-filters="sRGB">
-					<feColorMatrix type="matrix" values="0 1.4 0 0 0  0 1.4 0 0 0  0 1.4 0 0 0  0 0 0 1 0" />
-					<feComponentTransfer>
-						<feFuncR type="table" tableValues="1 .88 .63 .36 .18 .03 0 .40 1" />
-						<feFuncG type="table" tableValues="1 .95 .82 .61 .44 .30 .20 .70 1" />
-						<feFuncB type="table" tableValues="1 .96 .85 .66 .48 .34 .24 .77 1" />
-					</feComponentTransfer>
-				</filter>
-			</svg>
 			<div class="hero-hand w-full max-w-[689px] lg:w-1/2 lg:shrink-0">
 				<enhanced:img
 					src="/static/HAND_ELEMENT.webp?w=480;1080;1378&quality=82"
@@ -156,18 +145,21 @@
 
 <style>
 	:global(:root[data-reading-theme='white']) .hero {
-		background:
-			radial-gradient(ellipse at 74% 48%, #e9f7f8, transparent 46%), hsl(var(--background));
+		background: hsl(var(--background));
 	}
 	:global(:root[data-reading-theme='white']) .hero > :global(picture),
-	:global(:root[data-reading-theme='white']) .hero > :global(img) {
-		mix-blend-mode: multiply;
-		filter: invert(1) hue-rotate(180deg);
-		opacity: 0.35;
+	:global(:root[data-reading-theme='white']) .hero > :global(img),
+	:global(:root[data-reading-theme='white']) .hero-hand :global(img) {
+		visibility: hidden;
 	}
 	:global(:root[data-reading-theme='white']) .hero-hand {
+		background: image-set(
+				url('./research-hands-light-1x.webp') 1x,
+				url('./research-hands-light-2x.webp') 2x
+			)
+			center / contain no-repeat;
 		mix-blend-mode: multiply;
-		filter: url(#hand-ink);
+		mask-image: linear-gradient(transparent, black 12%, black 85%, transparent);
 	}
 	:global(:root[data-reading-theme='white']) .hero-mask {
 		background: linear-gradient(transparent, hsl(var(--background)));
