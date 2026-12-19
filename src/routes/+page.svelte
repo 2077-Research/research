@@ -49,11 +49,11 @@
 			decoding="async"
 		/>
 		<div
-			class="flex items-end justify-between max-lg:justify-center max-lg:flex-wrap-reverse container relative"
+			class="flex items-center lg:pt-10 justify-between max-lg:justify-center max-lg:flex-wrap-reverse container relative"
 		>
 			<div class="z-10">
 				<h1
-					class="font-powerGroteskBold text-[30px] leading-9 md:leading-[48px] md:text-[48px] font-bold md:mb-3 mb-4 text-foreground"
+					class="font-powerGroteskBold text-[30px] leading-9 md:leading-none md:text-[48px] lg:text-[min(3.6vw,48px)] font-bold md:mb-3 mb-4 text-foreground"
 				>
 					Cutting-edge <br class="md:hidden" /> crypto <br class="max-md:hidden" /> research for
 					<br class="max-md:hidden" />
@@ -87,10 +87,22 @@
 				</a>
 			</div>
 
-			<div class="hero-hand md:min-w-[689px] md:min-h-[608px]">
+			<!-- Map the teal stippling to paper, ink and highlights in light mode. -->
+			<svg class="absolute size-0" aria-hidden="true">
+				<filter id="hand-ink" color-interpolation-filters="sRGB">
+					<feColorMatrix type="matrix" values="0 1.4 0 0 0  0 1.4 0 0 0  0 1.4 0 0 0  0 0 0 1 0" />
+					<feComponentTransfer>
+						<feFuncR type="table" tableValues="1 .88 .63 .36 .18 .03 0 .40 1" />
+						<feFuncG type="table" tableValues="1 .95 .82 .61 .44 .30 .20 .70 1" />
+						<feFuncB type="table" tableValues="1 .96 .85 .66 .48 .34 .24 .77 1" />
+					</feComponentTransfer>
+				</filter>
+			</svg>
+			<div class="hero-hand w-full max-w-[689px] lg:w-1/2 lg:shrink-0">
 				<enhanced:img
-					src="/static/HAND_ELEMENT.webp"
-					class="mix-blend-screen pointer-events-none select-none"
+					src="/static/HAND_ELEMENT.webp?w=480;1080;1378&quality=82"
+					sizes="(min-width: 1440px) 689px, (min-width: 1024px) 50vw, (min-width: 768px) 689px, 100vw"
+					class="w-full mix-blend-screen pointer-events-none select-none"
 					alt=""
 					width="689"
 					height="608"
@@ -145,7 +157,7 @@
 <style>
 	:global(:root[data-reading-theme='white']) .hero {
 		background:
-			radial-gradient(ellipse at 74% 48%, #dcf4f4, transparent 50%), hsl(var(--background));
+			radial-gradient(ellipse at 74% 48%, #e9f7f8, transparent 46%), hsl(var(--background));
 	}
 	:global(:root[data-reading-theme='white']) .hero > :global(picture),
 	:global(:root[data-reading-theme='white']) .hero > :global(img) {
@@ -155,7 +167,7 @@
 	}
 	:global(:root[data-reading-theme='white']) .hero-hand {
 		mix-blend-mode: multiply;
-		filter: brightness(1.85) invert(1) hue-rotate(180deg) saturate(0.83);
+		filter: url(#hand-ink);
 	}
 	:global(:root[data-reading-theme='white']) .hero-mask {
 		background: linear-gradient(transparent, hsl(var(--background)));
