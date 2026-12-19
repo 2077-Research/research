@@ -8,5 +8,6 @@ export const variables = defineEnvVars({
 	ALGOLIA_APP_ID: { schema: optional },
 	ALGOLIA_ADMIN_KEY: { schema: optional },
 	ALGOLIA_INDEX_NAME: { schema: optional },
-	ALGOLIA_WEBHOOK_SECRET: { schema: optional }
+	ALGOLIA_WEBHOOK_SECRET: { schema: optional },
+	INDEXNOW_WEBHOOK_SECRET: { schema: optional }
 });
