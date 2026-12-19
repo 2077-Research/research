@@ -159,7 +159,7 @@
 			)
 			center / contain no-repeat;
 		mix-blend-mode: multiply;
-		mask-image: linear-gradient(transparent, black 12%, black 85%, transparent);
+		mask-image: none;
 	}
 	:global(:root[data-reading-theme='white']) .hero-mask {
 		background: linear-gradient(transparent, hsl(var(--background)));
