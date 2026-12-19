@@ -35,21 +35,16 @@
 </script>
 
 <div
-	class="h-full overflow-hidden rounded-xl md:rounded-2xl border border-neutral-80 bg-[var(--panel)]"
+	class="group relative isolate h-full overflow-hidden rounded-xl md:rounded-2xl border border-neutral-80 bg-[var(--panel)]"
 	role="group"
 	aria-label={`Featured article: ${article.title}`}
 >
-	<a
-		href={`/${article.slug}`}
-		class="block aspect-[5/2] bg-black"
-		data-sveltekit-preload-data
-		aria-label={`Thumbnail for article: ${article.title}`}
-	>
+	<div class="aspect-[5/2] bg-black">
 		<img
 			src={thumbnailUrl}
 			srcset={thumbnailSrcset}
 			sizes={FEATURE_IMAGE_SIZES}
-			alt={`Thumbnail for article: ${article.title}`}
+			alt=""
 			loading={isCategoryPage ? 'eager' : 'lazy'}
 			fetchpriority={isCategoryPage ? 'high' : 'low'}
 			decoding="async"
@@ -57,7 +52,7 @@
 			height="563"
 			class="size-full object-contain"
 		/>
-	</a>
+	</div>
 
 	<div class="grid gap-4 p-5 md:grid-cols-2 md:gap-x-12 md:p-8 lg:p-10">
 		<div class="flex flex-wrap items-center gap-3 font-mono text-xs text-neutral-40 md:col-span-2">
@@ -66,7 +61,7 @@
 					<span class="category">Featured</span>
 				{:else}
 					<a
-						class="category hover:underline"
+						class="category relative z-10 hover:underline"
 						href={`/category/${formatCategorySlug(primaryCategory)}`}>{primaryCategory}</a
 					>
 				{/if}
@@ -82,14 +77,17 @@
 				this={isCategoryPage ? 'h2' : 'h3'}
 				class="text-2xl md:text-[32px] font-powerGroteskBold leading-[1.1] text-balance"
 			>
-				<a href={`/${article.slug}`} class="hover:underline underline-offset-4">{article.title}</a>
+				<a
+					href={`/${article.slug}`}
+					class="after:absolute after:inset-0 hover:underline underline-offset-4">{article.title}</a
+				>
 			</svelte:element>
 			{#if article.authors?.length}
 				<p class="mt-3 font-mono text-sm text-neutral-40">
 					By
 					{#each article.authors as author, i}
 						{#if i > 0}{i === article.authors.length - 1 ? ' and ' : ', '}{/if}<a
-							class="hover:underline underline-offset-4"
+							class="relative z-10 hover:underline underline-offset-4"
 							href={`/authors/${author.username}`}>{getAuthorDisplayName(author)}</a
 						>
 					{/each}
@@ -101,13 +99,10 @@
 			{#if article.summary}
 				<p class="featured-summary text-base leading-relaxed text-neutral-20">{article.summary}</p>
 			{/if}
-			<a
-				href={`/${article.slug}`}
-				class="group inline-flex items-center gap-2 font-ibm text-sm font-semibold hover:underline underline-offset-4"
-			>
+			<span class="inline-flex items-center gap-2 font-ibm text-sm font-semibold">
 				Read Article
 				<ArrowRight class="size-5 group-hover:translate-x-1 transition" />
-			</a>
+			</span>
 		</div>
 	</div>
 </div>
