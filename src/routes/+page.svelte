@@ -1,4 +1,8 @@
 <script lang="ts">
+	import backdrop from '../../static/hero.webp?w=718&format=avif';
+	import backdrop2x from '../../static/hero.webp?w=1436&format=avif';
+	import hands from '../../static/HAND_ELEMENT.webp?w=1080&quality=82&format=avif';
+	import hands2x from '../../static/HAND_ELEMENT.webp?w=1378&quality=82&format=avif';
 	import BaseHead from '#lib/components/head/BaseHead.svelte';
 	import FeaturedArticles from '#lib/components/ui/FeaturedArticles.svelte';
 	import PopularReads from '#lib/components/ui/PopularReads.svelte';
@@ -6,29 +10,18 @@
 	import ScrollToTopButton from '#lib/components/ui/ScrollToTopButton.svelte';
 	import Testimonials4 from '#lib/components/ui/Testimonials4.svelte';
 	import { setArticles } from '#lib/stores/articles.svelte';
-	import type { Article } from '#lib/types/article';
 	import { ArrowRight } from 'lucide-svelte';
 	import { onMount } from 'svelte';
 	import type { PageData } from './$types';
 
 	const { data }: { data: PageData } = $props();
-	const articles = $derived(data.articles as Article[]);
+	const articles = $derived(data.articles);
 	const recentPosts = $derived(data.recentPosts);
 
 	const FEATURED_COUNT = 5;
 	const POPULAR_COUNT = 10;
-	const orderedArticles = $derived(
-		data.featuredArticle
-			? [
-					data.featuredArticle,
-					...articles.filter((article) => article.slug !== data.featuredArticle?.slug)
-				]
-			: articles
-	);
-	const featuredArticles = $derived(orderedArticles.slice(0, FEATURED_COUNT));
-	const popularReads = $derived(
-		orderedArticles.slice(FEATURED_COUNT, FEATURED_COUNT + POPULAR_COUNT)
-	);
+	const featuredArticles = $derived(articles.slice(0, FEATURED_COUNT));
+	const popularReads = $derived(articles.slice(FEATURED_COUNT, FEATURED_COUNT + POPULAR_COUNT));
 
 	onMount(() => {
 		setArticles(data.articles);
@@ -38,16 +31,14 @@
 <BaseHead />
 
 <div>
-	<div aria-label="Hero" class="relative isolate hero bg-[#010102]">
-		<enhanced:img
-			src="/static/hero.webp"
-			class="absolute inset-0 size-full object-cover pointer-events-none select-none"
-			alt=""
-			aria-hidden="true"
-			loading="eager"
-			fetchpriority="high"
-			decoding="async"
-		/>
+	<div
+		aria-label="Hero"
+		class="relative isolate hero bg-[#010102]"
+		style:--backdrop={`url("${backdrop}")`}
+		style:--backdrop-2x={`url("${backdrop2x}")`}
+		style:--hands={`url("${hands}")`}
+		style:--hands-2x={`url("${hands2x}")`}
+	>
 		<div
 			class="flex items-center lg:pt-10 justify-between max-lg:justify-center max-lg:flex-wrap-reverse container relative"
 		>
@@ -87,19 +78,7 @@
 				</a>
 			</div>
 
-			<div class="hero-hand w-full max-w-[689px] lg:w-1/2 lg:shrink-0">
-				<enhanced:img
-					src="/static/HAND_ELEMENT.webp?w=480;1080;1378&quality=82"
-					sizes="(min-width: 1440px) 689px, (min-width: 1024px) 50vw, (min-width: 768px) 689px, 100vw"
-					class="w-full mix-blend-screen pointer-events-none select-none"
-					alt=""
-					width="689"
-					height="608"
-					loading="eager"
-					fetchpriority="high"
-					decoding="async"
-				/>
-			</div>
+			<div class="hero-hand w-full max-w-[689px] lg:w-1/2 lg:shrink-0" aria-hidden="true"></div>
 		</div>
 
 		<div class="absolute bottom-0 h-[40%] w-full pointer-events-none hero-mask"></div>
@@ -144,13 +123,31 @@
 <ScrollToTopButton />
 
 <style>
+	/* Match Hubot's line wrapping while the variable font is still in flight. */
+	@font-face {
+		font-family: 'Hero fallback';
+		src: local('Arial'), local('Liberation Sans'), local('Roboto');
+		size-adjust: 109%;
+	}
+
+	.hero p,
+	:global([aria-labelledby='cookie-consent-title'] p) {
+		font-family: 'Hubot Sans', 'Hero fallback', sans-serif;
+	}
+
+	.hero {
+		background-image: url('../../static/hero.webp');
+		background-image: image-set(
+			var(--backdrop) type('image/avif') 1x,
+			var(--backdrop-2x) type('image/avif') 2x,
+			url('../../static/hero.webp') type('image/webp') 1x
+		);
+		background-size: cover;
+		background-position: center;
+	}
+
 	:global(:root[data-reading-theme='white']) .hero {
 		background: hsl(var(--background));
-	}
-	:global(:root[data-reading-theme='white']) .hero > :global(picture),
-	:global(:root[data-reading-theme='white']) .hero > :global(img),
-	:global(:root[data-reading-theme='white']) .hero-hand :global(img) {
-		visibility: hidden;
 	}
 	:global(:root[data-reading-theme='white']) .hero-hand {
 		background: image-set(
@@ -173,6 +170,13 @@
 	}
 
 	.hero-hand {
+		aspect-ratio: 689 / 608;
+		background: url('../../static/HAND_ELEMENT.webp') center / contain no-repeat;
+		background-image: image-set(
+			var(--hands) type('image/avif') 1x,
+			var(--hands-2x) type('image/avif') 2x,
+			url('../../static/HAND_ELEMENT.webp') type('image/webp') 1x
+		);
 		-webkit-mask-image:
 			linear-gradient(to right, transparent 0%, #000 14%, #000 84%, transparent 100%),
 			linear-gradient(to bottom, transparent 0%, #000 10%, #000 72%, transparent 100%);
@@ -181,6 +185,27 @@
 			linear-gradient(to right, transparent 0%, #000 14%, #000 84%, transparent 100%),
 			linear-gradient(to bottom, transparent 0%, #000 10%, #000 72%, transparent 100%);
 		mask-composite: intersect;
+	}
+
+	@media (max-width: 540px) {
+		.hero {
+			background-image: image-set(
+				url('/hero.mobile.avif') type('image/avif'),
+				url('../../static/hero.webp') type('image/webp')
+			);
+		}
+		.hero-hand {
+			background-image: image-set(
+				url('/research-hands-dark-mobile.avif') type('image/avif'),
+				url('../../static/HAND_ELEMENT.webp') type('image/webp')
+			);
+		}
+		:global(:root[data-reading-theme='white']) .hero-hand {
+			background-image: image-set(
+				url('/research-hands-light-mobile.avif') type('image/avif'),
+				url('./research-hands-light-1x.webp') type('image/webp')
+			);
+		}
 	}
 
 	@media (min-width: 1024px) {

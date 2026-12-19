@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { inject } from '@vercel/analytics';
 	import Footer from '#lib/components/ui/Footer.svelte';
 	import Nav from '#lib/components/ui/Nav.svelte';
@@ -26,14 +27,15 @@
 	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
 
-	<!-- Fonts preload -->
-	<link
-		rel="preload"
-		href="/fonts/Hubot-Sans.woff2"
-		as="font"
-		type="font/woff2"
-		crossorigin="anonymous"
-	/>
+	{#if page.route.id !== '/'}
+		<link
+			rel="preload"
+			href="/fonts/Hubot-Sans.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin="anonymous"
+		/>
+	{/if}
 	<meta name="msapplication-TileColor" content="#da532c" />
 	<meta name="theme-color" content="#ffffff" />
 </svelte:head>

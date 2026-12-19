@@ -48,6 +48,7 @@
 	onMount(() => {
 		const storedConsent = localStorage.getItem(STORAGE_KEY);
 		consent = storedConsent === 'accepted' || storedConsent === 'rejected' ? storedConsent : null;
+		document.documentElement.classList.remove('consent-saved');
 		if (consent === 'accepted') loadAnalytics();
 
 		const openSettings = () => (settingsOpen = true);
@@ -94,3 +95,10 @@
 		</div>
 	</section>
 {/if}
+
+<style>
+	/* Don't flash the notice while the client loads for returning visitors. */
+	:global(html.consent-saved) section {
+		display: none;
+	}
+</style>
