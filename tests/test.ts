@@ -371,3 +371,31 @@ test('featured captions stay below the cover without a hover', async ({ page }) 
 		).toBe(true);
 	}
 });
+
+test('mobile loads only the selected hero and keeps its dimensions across theme changes', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.addInitScript(() => localStorage.setItem('2077-cookie-consent', 'rejected'));
+	const images: string[] = [];
+	page.on('request', (request) => {
+		const path = new URL(request.url()).pathname;
+		if (/\/(hero\.|HAND_ELEMENT|research-hands-)/.test(path)) images.push(path);
+	});
+	await page.goto('/');
+	const hands = page.locator('.hero-hand');
+	const box = await hands.boundingBox();
+	expect(box?.height).toBeGreaterThan(300);
+	expect(images.sort()).toEqual(['/hero.mobile.avif', '/research-hands-dark-mobile.avif']);
+
+	await page.getByRole('button', { name: 'Switch to light mode' }).click();
+	await expect(hands).toHaveCSS('background-image', /research-hands-light-mobile/);
+	expect(await hands.boundingBox()).toEqual(box);
+
+	images.length = 0;
+	await page.reload();
+	expect(images).toEqual(['/research-hands-light-mobile.avif']);
+	await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+	await expect(hands).toHaveCSS('background-image', /research-hands-dark-mobile/);
+	expect(await hands.boundingBox()).toEqual(box);
+});

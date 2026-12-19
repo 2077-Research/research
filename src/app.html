@@ -15,10 +15,24 @@
 		<script lang="ts" nonce="%sveltekit.nonce%">
 			document.documentElement.classList.add('dark');
 			try {
+				const consent = localStorage.getItem('2077-cookie-consent');
+				if (consent === 'accepted' || consent === 'rejected') {
+					document.documentElement.classList.add('consent-saved');
+				}
 				const readingTheme = localStorage.getItem('2077-reading-theme');
 				if (readingTheme) document.documentElement.dataset.readingTheme = readingTheme;
 			} catch {
 				// Storage can be unavailable in privacy-restricted browser contexts.
+			}
+			if (location.pathname === '/' && matchMedia('(max-width: 540px)').matches) {
+				const theme = document.documentElement.dataset.readingTheme === 'white' ? 'light' : 'dark';
+				const preload = document.createElement('link');
+				preload.rel = 'preload';
+				preload.as = 'image';
+				preload.type = 'image/avif';
+				preload.fetchPriority = 'high';
+				preload.href = '/research-hands-' + theme + '-mobile.avif';
+				document.head.append(preload);
 			}
 		</script>
 

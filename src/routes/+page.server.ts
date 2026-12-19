@@ -1,13 +1,9 @@
-import { getGhostArticleBySlug } from '#lib/services/article.service';
-import { fetchGhostArticles, fetchGhostArticlesFilters } from '#lib/services/ghost.service';
-
-const FEATURED_ARTICLE_SLUG = 'collision-the-architecture-that-creates-onchain-nasdaq';
+import { fetchFeaturedArticles, fetchGhostArticlesFilters } from '#lib/services/ghost.service';
 
 export async function load() {
 	try {
-		const [posts, featuredArticle, recentPosts] = await Promise.all([
-			fetchGhostArticles(undefined, 1, 15),
-			getGhostArticleBySlug(FEATURED_ARTICLE_SLUG),
+		const [articles, recentPosts] = await Promise.all([
+			fetchFeaturedArticles(),
 			fetchGhostArticlesFilters([
 				'Layer 1',
 				'Layer 2',
@@ -18,9 +14,9 @@ export async function load() {
 			])
 		]);
 
-		return { articles: posts, featuredArticle, recentPosts, contentUnavailable: false };
+		return { articles, recentPosts, contentUnavailable: false };
 	} catch (err) {
 		console.error('Error loading articles:', err);
-		return { articles: [], featuredArticle: null, recentPosts: [], contentUnavailable: true };
+		return { articles: [], recentPosts: [], contentUnavailable: true };
 	}
 }

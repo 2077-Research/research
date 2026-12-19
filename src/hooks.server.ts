@@ -8,7 +8,10 @@ const securityHeaders = {
 } as const;
 
 export const handle: Handle = async ({ event, resolve }) => {
-	const response = await resolve(event);
+	const response = await resolve(event, {
+		// On the homepage, let the hero start before hydration competes for bandwidth.
+		preload: ({ type }) => type === 'css' || (type === 'js' && event.route.id !== '/')
+	});
 
 	for (const [name, value] of Object.entries(securityHeaders)) {
 		response.headers.set(name, value);
