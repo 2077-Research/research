@@ -24,6 +24,7 @@ Configure these in Vercel for Production and Preview. Never commit their values.
 - `PUBLIC_GHOST_URL`
 - `PUBLIC_GHOST_KEY`
 - `VITE_BASE_URL`
+- `INDEXNOW_WEBHOOK_SECRET` (server only; generate a high-entropy value)
 - `VITE_ALGOLIA_APP_ID` (optional)
 - `VITE_ALGOLIA_SEARCH_KEY` (optional, search-only key)
 - `ALGOLIA_APP_ID` (server only)
@@ -45,6 +46,22 @@ After adding the Algolia values, deploy once, then:
 
 The endpoint never logs webhook bodies or credentials. Prefer the Authorization
 header for manual calls; Ghost webhook URLs may require the query-string form.
+
+### IndexNow
+
+After setting `INDEXNOW_WEBHOOK_SECRET`, deploy once, then:
+
+1. send an authenticated `POST` to `/api/indexnow?action=reindex` with
+   `Authorization: Bearer <INDEXNOW_WEBHOOK_SECRET>` to submit every published article;
+2. add Ghost webhooks for post published, edited, unpublished, and deleted; and
+3. point them at `/api/indexnow?event=<published|edited|unpublished|deleted>&key=<INDEXNOW_WEBHOOK_SECRET>`,
+   using the event that corresponds to each webhook.
+
+The public IndexNow verification key is intentionally committed at
+`/2784d19fa1c5aa1aecbae6e494ecc3fc.txt`; it is not a credential. The webhook
+secret is private and must never be committed or logged. Unpublish and delete
+events submit the former article URL so participating search engines can recrawl
+the resulting `404`.
 
 ## Release and rollback
 
