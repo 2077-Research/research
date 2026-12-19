@@ -345,3 +345,29 @@ test('testimonials advance on a neighboring card hover and support the previous 
 	await carousel.getByRole('button', { name: 'Previous slide' }).click();
 	await expect(link).toHaveAttribute('href', original!);
 });
+
+test('featured captions stay below the cover without a hover', async ({ page }) => {
+	await page.goto('/');
+	const card = page.getByRole('group', { name: /^Featured article:/ }).first();
+	await expect(card.getByRole('heading')).toBeVisible();
+	await expect(
+		page.locator('footer').getByRole('button', { name: 'Cookie settings' })
+	).toBeVisible();
+	await expect(page.locator('footer').getByLabel('2077 Research home')).toHaveCount(0);
+
+	for (const width of [1440, 390]) {
+		await page.setViewportSize({ width, height: 900 });
+		await expect(card.locator('.featured-summary')).toBeVisible();
+		expect(
+			await card.evaluate((el) => {
+				const cover = el.querySelector('img')!.getBoundingClientRect();
+				const title = el.querySelector('h3')!.getBoundingClientRect();
+				const summary = el.querySelector('.featured-summary')!.getBoundingClientRect();
+				return (
+					Math.min(title.top, summary.top) >= cover.bottom &&
+					summary.bottom <= el.getBoundingClientRect().bottom
+				);
+			})
+		).toBe(true);
+	}
+});
