@@ -20,7 +20,6 @@
 	let selectedSize = $state(18);
 	let selectedFont = $state('hubot-sans');
 	let selectedTheme = $state(1);
-	const THEME_STORAGE_KEY = '2077-reading-theme';
 
 	const FONT_SIZES = [16, 17, 18, 19, 20];
 	const FONT_FAMILIES = [
@@ -105,13 +104,7 @@
 		selectedSize = size;
 	};
 
-	const handleThemeChange = (themeId: number, value: string) => {
-		const page = document.getElementById('article-page');
-		if (!page) return;
-
-		document.documentElement.dataset.readingTheme = value;
-		selectedTheme = themeId;
-		localStorage.setItem(THEME_STORAGE_KEY, value);
+	const handleThemeChange = (value: string) => {
 		window.dispatchEvent(new CustomEvent('2077:reading-theme', { detail: value }));
 	};
 
@@ -189,7 +182,7 @@
 									selectedTheme === theme.id && 'ring-1 ring-[#07858C]'
 								)}
 								style={`background-color:${theme.bg_color}; border:1px solid ${selectedTheme === theme.id ? '#07858C' : theme.bg_color}; color:${theme.text_color}`}
-								onclick={() => handleThemeChange(theme.id, theme.value)}
+								onclick={() => handleThemeChange(theme.value)}
 								aria-label={`Use ${theme.label.toLowerCase()} reading theme`}
 								aria-pressed={selectedTheme === theme.id}
 							>

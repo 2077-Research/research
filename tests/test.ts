@@ -372,9 +372,31 @@ test('featured captions stay below the cover without a hover', async ({ page }) 
 	}
 });
 
-test('mobile loads only the selected hero and keeps its dimensions across theme changes', async ({
-	page
-}) => {
+for (const path of ['/', '/reports']) {
+	test(`featured card opens from the summary on ${path}`, async ({ page }) => {
+		await page.addInitScript(() => localStorage.setItem('2077-cookie-consent', 'rejected'));
+		await page.goto(path);
+		const card = page.getByRole('group', { name: /^Featured article:/ }).first();
+		const article = await card.getByRole('heading').getByRole('link').getAttribute('href');
+		const summary = card.locator('.featured-summary');
+		await summary.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+		const box = (await summary.boundingBox())!;
+		await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+		await expect(page).toHaveURL(article!);
+	});
+}
+
+test('the theme switch works before the app bundle arrives', async ({ page }) => {
+	await page.route('**/_app/immutable/**/*.js', (route) => route.abort());
+	await page.goto('/');
+	await page.getByRole('button', { name: 'Switch to light mode' }).click();
+	await expect(page.locator('html')).toHaveAttribute('data-reading-theme', 'white');
+	await page.reload();
+	await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+	await expect(page.locator('html')).toHaveAttribute('data-reading-theme', 'default');
+});
+
+test('mobile loads both heroes before switching and keeps their dimensions', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.addInitScript(() => localStorage.setItem('2077-cookie-consent', 'rejected'));
 	const images: string[] = [];
@@ -386,15 +408,21 @@ test('mobile loads only the selected hero and keeps its dimensions across theme 
 	const hands = page.locator('.hero-hand');
 	const box = await hands.boundingBox();
 	expect(box?.height).toBeGreaterThan(300);
-	expect(images.sort()).toEqual(['/hero.mobile.avif', '/research-hands-dark-mobile.avif']);
+	const expected = [
+		'/hero.mobile.avif',
+		'/research-hands-dark-mobile.avif',
+		'/research-hands-light-mobile.avif'
+	];
+	expect(images.sort()).toEqual(expected);
 
 	await page.getByRole('button', { name: 'Switch to light mode' }).click();
 	await expect(hands).toHaveCSS('background-image', /research-hands-light-mobile/);
 	expect(await hands.boundingBox()).toEqual(box);
 
+	expect(images.sort()).toEqual(expected);
 	images.length = 0;
 	await page.reload();
-	expect(images).toEqual(['/research-hands-light-mobile.avif']);
+	expect(images.sort()).toEqual(expected);
 	await page.getByRole('button', { name: 'Switch to dark mode' }).click();
 	await expect(hands).toHaveCSS('background-image', /research-hands-dark-mobile/);
 	expect(await hands.boundingBox()).toEqual(box);

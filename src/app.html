@@ -13,25 +13,50 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 
 		<script lang="ts" nonce="%sveltekit.nonce%">
-			document.documentElement.classList.add('dark');
+			const root = document.documentElement;
+			root.classList.add('dark');
 			try {
 				const consent = localStorage.getItem('2077-cookie-consent');
 				if (consent === 'accepted' || consent === 'rejected') {
-					document.documentElement.classList.add('consent-saved');
+					root.classList.add('consent-saved');
 				}
 				const readingTheme = localStorage.getItem('2077-reading-theme');
-				if (readingTheme) document.documentElement.dataset.readingTheme = readingTheme;
+				if (readingTheme) root.dataset.readingTheme = readingTheme;
 			} catch {
 				// Storage can be unavailable in privacy-restricted browser contexts.
 			}
+			const themeColor = document.querySelector('meta[name="theme-color"]');
+			if (root.dataset.readingTheme === 'white') themeColor.content = '#ffffff';
+
+			// Make the server-rendered switch usable before Svelte has loaded.
+			document.addEventListener('click', (event) => {
+				if (!event.target.closest?.('[data-theme-toggle]')) return;
+				const theme = root.dataset.readingTheme === 'white' ? 'default' : 'white';
+				window.dispatchEvent(new CustomEvent('2077:reading-theme', { detail: theme }));
+			});
+			window.addEventListener('2077:reading-theme', ({ detail: theme }) => {
+				root.dataset.readingTheme = theme;
+				themeColor.content = theme === 'white' ? '#ffffff' : '#0a0a0a';
+				try {
+					localStorage.setItem('2077-reading-theme', theme);
+				} catch {
+					// The theme still works for this page when storage is disabled.
+				}
+			});
+
 			if (location.pathname === '/' && matchMedia('(max-width: 540px)').matches) {
-				const theme = document.documentElement.dataset.readingTheme === 'white' ? 'light' : 'dark';
+				const theme = root.dataset.readingTheme === 'white' ? 'light' : 'dark';
 				const preload = document.createElement('link');
 				preload.rel = 'preload';
 				preload.as = 'image';
 				preload.type = 'image/avif';
 				preload.fetchPriority = 'high';
 				preload.href = '/research-hands-' + theme + '-mobile.avif';
+				// On light-mode phones, keep both dark layers out of the visible image's way.
+				if (theme === 'light') {
+					root.classList.add('loading-light-hero');
+					preload.onload = preload.onerror = () => root.classList.remove('loading-light-hero');
+				}
 				document.head.append(preload);
 			}
 		</script>

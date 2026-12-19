@@ -97,12 +97,12 @@
 										</h3>
 
 										<div
-											class="flex items-center gap-2 text-xs mt-[9px] text-neutral-40 divide-x-[1px] divide-neutral-40 !font-mono max-md:mt-5"
+											class="flex items-center gap-2 text-xs mt-[9px] text-neutral-40 !font-mono max-md:mt-5"
 										>
 											<p>{formattedDate}</p>
 
 											{#if article.min_read}
-												<p class="pl-2">{article.min_read} min read</p>
+												<p class="border-l border-neutral-40 pl-2">{article.min_read} min read</p>
 											{/if}
 										</div>
 									</div>

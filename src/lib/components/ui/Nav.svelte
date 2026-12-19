@@ -2,14 +2,12 @@
 	import { page } from '$app/state';
 	import { cn } from '#lib/utils/ui-components';
 	import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-svelte';
-	import { onMount } from 'svelte';
 
 	import Button from './button/button.svelte';
 	import Research from './icons/Research.svelte';
 	import Search from './Search.svelte';
 
 	let mobileMenu: HTMLDialogElement;
-	let lightMode = $state(false);
 
 	type LinkType = {
 		name: string;
@@ -44,24 +42,6 @@
 	function handleScroll() {
 		addBackgroundColor = scrollContainer().scrollTop > 50;
 	}
-
-	function applyTheme(theme: 'default' | 'white') {
-		document.documentElement.dataset.readingTheme = theme;
-		localStorage.setItem('2077-reading-theme', theme);
-		document
-			.querySelector('meta[name="theme-color"]')
-			?.setAttribute('content', theme === 'white' ? '#ffffff' : '#0a0a0a');
-		window.dispatchEvent(new CustomEvent('2077:reading-theme', { detail: theme }));
-	}
-
-	onMount(() => {
-		lightMode = document.documentElement.dataset.readingTheme === 'white';
-		const syncTheme = (event: Event) => {
-			lightMode = (event as CustomEvent<string>).detail === 'white';
-		};
-		window.addEventListener('2077:reading-theme', syncTheme);
-		return () => window.removeEventListener('2077:reading-theme', syncTheme);
-	});
 </script>
 
 <svelte:window on:scroll={handleScroll} />
@@ -106,16 +86,16 @@
 			<button
 				type="button"
 				class="flex size-11 shrink-0 items-center justify-center rounded-full border border-neutral-80 bg-background/80 text-neutral-40 transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0CDEE9] md:size-9"
-				onclick={() => applyTheme(lightMode ? 'default' : 'white')}
-				aria-label={lightMode ? 'Switch to dark mode' : 'Switch to light mode'}
-				aria-pressed={lightMode}
-				title={lightMode ? 'Dark mode' : 'Light mode'}
+				data-theme-toggle
 			>
-				{#if lightMode}
-					<Moon class="size-5" strokeWidth={1.8} />
-				{:else}
+				<span class="to-light" title="Light mode">
 					<Sun class="size-5" strokeWidth={1.8} />
-				{/if}
+					<span class="sr-only">Switch to light mode</span>
+				</span>
+				<span class="to-dark" title="Dark mode">
+					<Moon class="size-5" strokeWidth={1.8} />
+					<span class="sr-only">Switch to dark mode</span>
+				</span>
 			</button>
 
 			<!-- Mobile Menu Toggle -->
@@ -186,6 +166,11 @@
 {/snippet}
 
 <style>
+	:global(:root[data-reading-theme='white']) .to-light,
+	:global(:root:not([data-reading-theme='white'])) .to-dark {
+		display: none;
+	}
+
 	:global(body:has(dialog[open])) {
 		overflow: hidden;
 	}

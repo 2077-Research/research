@@ -136,25 +136,41 @@
 	}
 
 	.hero {
-		background-image: url('../../static/hero.webp');
-		background-image: image-set(
+		--dark-backdrop: image-set(
 			var(--backdrop) type('image/avif') 1x,
 			var(--backdrop-2x) type('image/avif') 2x,
 			url('../../static/hero.webp') type('image/webp') 1x
 		);
+		--dark-hands: image-set(
+			var(--hands) type('image/avif') 1x,
+			var(--hands-2x) type('image/avif') 2x,
+			url('../../static/HAND_ELEMENT.webp') type('image/webp') 1x
+		);
+		--light-hands: image-set(
+			url('./research-hands-light-1x.webp') 1x,
+			url('./research-hands-light-2x.webp') 2x
+		);
+		background-image: var(--dark-backdrop);
 		background-size: cover;
 		background-position: center;
+	}
+
+	/* Start the other theme's matching assets with the first style pass, before hydration. */
+	.hero::after {
+		content: '';
+		position: absolute;
+		visibility: hidden;
+		background-image: var(--light-hands);
+	}
+	:global(:root[data-reading-theme='white']:not(.loading-light-hero)) .hero::after {
+		background-image: var(--dark-hands), var(--dark-backdrop);
 	}
 
 	:global(:root[data-reading-theme='white']) .hero {
 		background: hsl(var(--background));
 	}
 	:global(:root[data-reading-theme='white']) .hero-hand {
-		background: image-set(
-				url('./research-hands-light-1x.webp') 1x,
-				url('./research-hands-light-2x.webp') 2x
-			)
-			center / contain no-repeat;
+		background-image: var(--light-hands);
 		mix-blend-mode: multiply;
 		mask-image: none;
 	}
@@ -172,11 +188,7 @@
 	.hero-hand {
 		aspect-ratio: 689 / 608;
 		background: url('../../static/HAND_ELEMENT.webp') center / contain no-repeat;
-		background-image: image-set(
-			var(--hands) type('image/avif') 1x,
-			var(--hands-2x) type('image/avif') 2x,
-			url('../../static/HAND_ELEMENT.webp') type('image/webp') 1x
-		);
+		background-image: var(--dark-hands);
 		-webkit-mask-image:
 			linear-gradient(to right, transparent 0%, #000 14%, #000 84%, transparent 100%),
 			linear-gradient(to bottom, transparent 0%, #000 10%, #000 72%, transparent 100%);
@@ -189,19 +201,15 @@
 
 	@media (max-width: 540px) {
 		.hero {
-			background-image: image-set(
+			--dark-backdrop: image-set(
 				url('/hero.mobile.avif') type('image/avif'),
 				url('../../static/hero.webp') type('image/webp')
 			);
-		}
-		.hero-hand {
-			background-image: image-set(
+			--dark-hands: image-set(
 				url('/research-hands-dark-mobile.avif') type('image/avif'),
 				url('../../static/HAND_ELEMENT.webp') type('image/webp')
 			);
-		}
-		:global(:root[data-reading-theme='white']) .hero-hand {
-			background-image: image-set(
+			--light-hands: image-set(
 				url('/research-hands-light-mobile.avif') type('image/avif'),
 				url('./research-hands-light-1x.webp') type('image/webp')
 			);
