@@ -156,8 +156,8 @@ importers:
         specifier: 31.3.0
         version: 31.3.0
       lucide-svelte:
-        specifier: ^0.451.0
-        version: 0.451.0(svelte@5.61.1(@typescript-eslint/types@8.76.0))
+        specifier: ^1.0.1
+        version: 1.0.1(svelte@5.61.1(@typescript-eslint/types@8.76.0))
       mode-watcher:
         specifier: ^1.1.0
         version: 1.1.0(svelte@5.61.1(@typescript-eslint/types@8.76.0))
@@ -2357,8 +2357,8 @@ packages:
     resolution: {integrity: sha512-jumlc0BIUrS3qJGgIkWZsyfAM7NCWiBcCDhnd+3NNM5KbBmLTgHVfWBcg6W+rLUsIpzpERPsvwUP7CckAQSOoA==}
     engines: {node: '>=12'}
 
-  lucide-svelte@0.451.0:
-    resolution: {integrity: sha512-aia5ytiruEtdaisEJR/4eF5HFPj+LzyHa412pygern87f2CoOO/6gYqKpmy8UD1rH9VaL2RnEkgWPWxxTVMcKw==}
+  lucide-svelte@1.0.1:
+    resolution: {integrity: sha512-WvzZgk0pqzgda+AErLvgWxHkfg/+GgUwqKMRHvzt0IqyMdmyEDzDCk3Z+Wo/3y753oIgx8u9Q4eUbWkghFa8Jg==}
     deprecated: Package deprecated. Please use @lucide/svelte instead.
     peerDependencies:
       svelte: ^3 || ^4 || ^5.0.0-next.42
@@ -5429,7 +5429,7 @@ snapshots:
 
   lru-cache@7.18.3: {}
 
-  lucide-svelte@0.451.0(svelte@5.61.1(@typescript-eslint/types@8.76.0)):
+  lucide-svelte@1.0.1(svelte@5.61.1(@typescript-eslint/types@8.76.0)):
     dependencies:
       svelte: 5.61.1(@typescript-eslint/types@8.76.0)
 
