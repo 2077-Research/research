@@ -8,21 +8,31 @@ describe('article image helpers', () => {
 		);
 	});
 
-	it('builds deterministic Vercel image candidates', () => {
+	it('uses the original as the fallback for an already sized Ghost URL', () => {
+		expect(
+			articleImageUrl('__GHOST_URL__/content/images/size/w600/format/webp/2025/02/figure.jpg')
+		).toBe('/article-media/2025/02/figure.jpg');
+	});
+
+	it('builds deterministic Ghost WebP candidates for supported widths', () => {
 		const srcset = responsiveImageSrcset(
 			'https://ghost.2077.xyz/content/images/2026/12/benchmark.png',
-			[640, 320, 640],
-			82,
-			true
+			[640, 320, 640, 999]
 		);
 
 		expect(srcset).toBe(
-			'/_vercel/image?url=%2Farticle-media%2F2026%2F12%2Fbenchmark.png&w=320&q=82 320w, ' +
-				'/_vercel/image?url=%2Farticle-media%2F2026%2F12%2Fbenchmark.png&w=640&q=82 640w'
+			'/article-media/size/w320/format/webp/2026/12/benchmark.png 320w, ' +
+				'/article-media/size/w640/format/webp/2026/12/benchmark.png 640w'
 		);
 	});
 
-	it('leaves unconfigured third-party images to the browser', () => {
-		expect(responsiveImageSrcset('https://example.com/image.png', [320], 82, true)).toBeUndefined();
+	it.each([
+		'https://example.com/image.png',
+		'/logo.png',
+		'/article-media/animated.gif',
+		'/article-media/diagram.svg',
+		'/article-media/size/w600/diagram.png'
+	])('leaves %s alone', (src) => {
+		expect(responsiveImageSrcset(src)).toBeUndefined();
 	});
 });

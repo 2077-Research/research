@@ -157,6 +157,12 @@ describe('prepareArticleContent', () => {
 
 		expect(result.content).toContain('src="/article-media/2026/12/chart.png"');
 		expect(result.content).toContain('width="1200" height="675"');
+		expect(result.content).toContain(
+			'srcset="/article-media/size/w320/format/webp/2026/12/chart.png 320w'
+		);
+		expect(result.content).toContain(
+			'/article-media/size/w1280/format/webp/2026/12/chart.png 1280w'
+		);
 	});
 
 	it('resolves Ghost export placeholders through the article media proxy', () => {
